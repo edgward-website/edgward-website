@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-11-28T22:41:17.074Z",
-  "total": 515,
+  "compileLe": "2026-11-29T18:36:10.508Z",
+  "total": 516,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6181,6 +6181,18 @@
       "heure": "26 nov. 11:41",
       "source": "République et Canton du Jura",
       "dateVue": "2026-11-28T18:01:41.428Z"
+    },
+    {
+      "titre": "Incendie et eau du robinet altérée",
+      "resume": "Après un incendie, l'eau du robinet peut être altérée dans la commune. Des précautions sont recommandées à la population.",
+      "commune": "Bex",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 7.0107,
+      "lat": 46.2517,
+      "heure": "29 nov. 14:50",
+      "source": "24 Heures",
+      "dateVue": "2026-11-29T18:36:10.508Z"
     }
   ]
 }
