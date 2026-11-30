@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-11-29T22:59:57.783Z",
-  "total": 516,
+  "compileLe": "2026-11-30T23:12:36.979Z",
+  "total": 522,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6193,6 +6193,78 @@
       "heure": "29 nov. 14:50",
       "source": "24 Heures",
       "dateVue": "2026-11-29T18:36:10.508Z"
+    },
+    {
+      "titre": "Collision frontale sur la route",
+      "resume": "Un dépassement dangereux d'un tracteur a provoqué une collision frontale entre deux véhicules.",
+      "commune": "Delémont",
+      "canton": "JU",
+      "categorie": "accident",
+      "lon": 7.343,
+      "lat": 47.366,
+      "heure": "30 nov. 21:35",
+      "source": "20 Minuten",
+      "dateVue": "2026-11-30T23:12:36.979Z"
+    },
+    {
+      "titre": "Agressions via une application de rencontre",
+      "resume": "Plusieurs personnes ont été piégées puis agressées après des rendez-vous fixés via une application à Genève.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "agression",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "30 nov. 19:16",
+      "source": "rts.ch",
+      "dateVue": "2026-11-30T23:12:36.979Z"
+    },
+    {
+      "titre": "Feu de cuisine dans un appartement",
+      "resume": "Quatorze pompiers ont été mobilisés pour un incendie domestique maîtrisé rapidement.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 6.632,
+      "lat": 46.519,
+      "heure": "30 nov. 17:34",
+      "source": "24 Heures",
+      "dateVue": "2026-11-30T23:12:36.979Z"
+    },
+    {
+      "titre": "Cyberattaque contre les TPG",
+      "resume": "Les Transports publics genevois ont subi une cyberattaque avec fuite de données et identifié la faille exploitée.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "30 nov. 11:41",
+      "source": "20 Minuten",
+      "dateVue": "2026-11-30T23:12:36.979Z"
+    },
+    {
+      "titre": "Chute mortelle dans une crevasse",
+      "resume": "Un alpiniste a perdu la vie après une chute dans une crevasse en altitude.",
+      "commune": "Zermatt",
+      "canton": "VS",
+      "categorie": "accident",
+      "lon": 7.749,
+      "lat": 46.02,
+      "heure": "30 nov. 10:33",
+      "source": "Police cantonale valaisanne",
+      "dateVue": "2026-11-30T23:12:36.979Z"
+    },
+    {
+      "titre": "Accident mortel de moto",
+      "resume": "Un motard a perdu la vie dans un accident de la route.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.632,
+      "lat": 46.519,
+      "heure": "28 nov. 09:00",
+      "source": "Watson",
+      "dateVue": "2026-11-30T23:12:36.979Z"
     }
   ]
 }
