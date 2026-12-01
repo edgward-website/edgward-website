@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-11-30T23:12:36.979Z",
-  "total": 522,
+  "compileLe": "2026-12-01T07:31:14.938Z",
+  "total": 524,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6265,6 +6265,30 @@
       "heure": "28 nov. 09:00",
       "source": "Watson",
       "dateVue": "2026-11-30T23:12:36.979Z"
+    },
+    {
+      "titre": "Collision frontale lors d'un dépassement",
+      "resume": "Une automobiliste a été blessée en dépassant un convoi agricole, provoquant une collision frontale.",
+      "commune": "Saint-Brais",
+      "canton": "JU",
+      "categorie": "accident",
+      "lon": 7.004,
+      "lat": 46.216,
+      "heure": "30 nov. 21:01",
+      "source": "La Télé",
+      "dateVue": "2026-12-01T07:31:14.938Z"
+    },
+    {
+      "titre": "Motard mortellement accidenté",
+      "resume": "Un motard a perdu la vie dans un accident de la route dans le canton de Vaud.",
+      "commune": "Vaud",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.5,
+      "lat": 46.55,
+      "heure": "28 nov. 09:00",
+      "source": "Watson",
+      "dateVue": "2026-12-01T07:31:14.938Z"
     }
   ]
 }
