@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-02T07:42:03.549Z",
-  "total": 527,
+  "compileLe": "2026-12-02T14:19:23.906Z",
+  "total": 530,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6325,6 +6325,42 @@
       "heure": "29 nov. 09:00",
       "source": "Rhône FM",
       "dateVue": "2026-12-02T07:42:03.549Z"
+    },
+    {
+      "titre": "Agression à Cologny",
+      "resume": "Une violente agression survenue à Cologny fait l'objet d'une enquête. Un suspect a été identifié.",
+      "commune": "Cologny",
+      "canton": "GE",
+      "categorie": "agression",
+      "lon": 6.18,
+      "lat": 46.21,
+      "heure": "02 déc. 14:55",
+      "source": "Watson",
+      "dateVue": "2026-12-02T14:19:23.906Z"
+    },
+    {
+      "titre": "Arrestations pour une série de vols",
+      "resume": "Trois personnes ont été arrêtées, soupçonnées d'une trentaine de vols à la tire et à l'astuce dans la région fribourgeoise.",
+      "commune": "Fribourg",
+      "canton": "FR",
+      "categorie": "cambriolage",
+      "lon": 7.16,
+      "lat": 46.8,
+      "heure": "02 déc. 10:27",
+      "source": "La Télé",
+      "dateVue": "2026-12-02T14:19:23.906Z"
+    },
+    {
+      "titre": "Agression d'un élève",
+      "resume": "Un élève d'un cycle d'orientation de la région de la Gruyère a été violemment agressé, suscitant l'inquiétude de parents.",
+      "commune": "La Tour-de-Trême",
+      "canton": "FR",
+      "categorie": "agression",
+      "lon": 7.07,
+      "lat": 46.6,
+      "heure": "30 nov. 21:21",
+      "source": "La Liberté",
+      "dateVue": "2026-12-02T14:19:23.906Z"
     }
   ]
 }
