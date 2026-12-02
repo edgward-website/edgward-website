@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-01T07:31:14.938Z",
-  "total": 524,
+  "compileLe": "2026-12-02T07:42:03.549Z",
+  "total": 527,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6289,6 +6289,42 @@
       "heure": "28 nov. 09:00",
       "source": "Watson",
       "dateVue": "2026-12-01T07:31:14.938Z"
+    },
+    {
+      "titre": "Accident de la route mortel",
+      "resume": "Un accident de voiture a fait un mort. Le conducteur impliqué a été placé en détention.",
+      "commune": "Nyon",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.239,
+      "lat": 46.383,
+      "heure": "1 déc. 12:00",
+      "source": "La Côte",
+      "dateVue": "2026-12-02T07:42:03.549Z"
+    },
+    {
+      "titre": "Accident sur l'A1",
+      "resume": "Un accident a perturbé la circulation sur l'autoroute A1 entre Nyon et Gland.",
+      "commune": "Gland",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.269,
+      "lat": 46.42,
+      "heure": "1 déc. 08:28",
+      "source": "La Côte",
+      "dateVue": "2026-12-02T07:42:03.549Z"
+    },
+    {
+      "titre": "Collision entre un camion et un piéton",
+      "resume": "Une collision entre un camion et un piéton a fait un blessé grave.",
+      "commune": "Sion",
+      "canton": "VS",
+      "categorie": "accident",
+      "lon": 7.359,
+      "lat": 46.233,
+      "heure": "29 nov. 09:00",
+      "source": "Rhône FM",
+      "dateVue": "2026-12-02T07:42:03.549Z"
     }
   ]
 }
