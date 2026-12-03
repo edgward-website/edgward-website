@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-02T14:19:23.906Z",
-  "total": 530,
+  "compileLe": "2026-12-03T12:23:09.660Z",
+  "total": 533,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6361,6 +6361,42 @@
       "heure": "30 nov. 21:21",
       "source": "La Liberté",
       "dateVue": "2026-12-02T14:19:23.906Z"
+    },
+    {
+      "titre": "Appel à témoins après une disparition",
+      "resume": "La police cantonale valaisanne lance un appel à témoins pour retrouver un homme de 71 ans porté disparu à Fully.",
+      "commune": "Fully",
+      "canton": "VS",
+      "categorie": "disparition",
+      "lon": 7.1133,
+      "lat": 46.1403,
+      "heure": "02 déc. 17:51",
+      "source": "policevalais.ch",
+      "dateVue": "2026-12-03T12:23:09.660Z"
+    },
+    {
+      "titre": "Homme agressé à son domicile",
+      "resume": "Un habitant a été frappé et ligoté chez lui dans les hauts de Blonay.",
+      "commune": "Blonay",
+      "canton": "VD",
+      "categorie": "agression",
+      "lon": 6.9003,
+      "lat": 46.4597,
+      "heure": "02 déc. 06:38",
+      "source": "24 Heures",
+      "dateVue": "2026-12-03T12:23:09.660Z"
+    },
+    {
+      "titre": "Comportements à risque sur la route",
+      "resume": "Deux motards ont été flashés à plusieurs reprises en excès de vitesse sur la route du Marchairuz.",
+      "commune": "Le Chenit",
+      "canton": "VD",
+      "categorie": "ordre",
+      "lon": 6.2167,
+      "lat": 46.6,
+      "heure": "01 déc. 16:40",
+      "source": "La Côte",
+      "dateVue": "2026-12-03T12:23:09.660Z"
     }
   ]
 }
