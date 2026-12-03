@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-03T12:23:09.660Z",
-  "total": 533,
+  "compileLe": "2026-12-03T18:38:17.553Z",
+  "total": 535,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6397,6 +6397,30 @@
       "heure": "01 déc. 16:40",
       "source": "La Côte",
       "dateVue": "2026-12-03T12:23:09.660Z"
+    },
+    {
+      "titre": "Casse d'une bijouterie",
+      "resume": "Un suspect lié au braquage d'une bijouterie comparaît devant la justice.",
+      "commune": "Crans-Montana",
+      "canton": "VS",
+      "categorie": "cambriolage",
+      "lon": 7.478,
+      "lat": 46.308,
+      "heure": "03 déc. 12:00",
+      "source": "Le Nouvelliste",
+      "dateVue": "2026-12-03T18:38:17.553Z"
+    },
+    {
+      "titre": "Véhicule en travers de l'autoroute",
+      "resume": "Un véhicule immobilisé en travers de la voie de gauche a perturbé le trafic sur l'A12.",
+      "commune": "Fribourg",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 7.161,
+      "lat": 46.806,
+      "heure": "03 déc. 08:07",
+      "source": "Frapp",
+      "dateVue": "2026-12-03T18:38:17.553Z"
     }
   ]
 }
