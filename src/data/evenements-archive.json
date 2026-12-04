@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-04T18:50:57.894Z",
-  "total": 542,
+  "compileLe": "2026-12-04T23:39:45.681Z",
+  "total": 543,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6505,6 +6505,18 @@
       "heure": "02 déc. 09:45",
       "source": "FR.ch",
       "dateVue": "2026-12-04T18:50:57.894Z"
+    },
+    {
+      "titre": "Base de données piratée chez un hébergeur",
+      "resume": "Un hébergeur informatique genevois a été victime d'un piratage ayant compromis des bases de données.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "4 déc. 23:11",
+      "source": "French Breaches",
+      "dateVue": "2026-12-04T23:39:45.681Z"
     }
   ]
 }
