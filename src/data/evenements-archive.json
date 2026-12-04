@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-03T18:38:17.553Z",
-  "total": 535,
+  "compileLe": "2026-12-04T18:50:57.894Z",
+  "total": 542,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6421,6 +6421,90 @@
       "heure": "03 déc. 08:07",
       "source": "Frapp",
       "dateVue": "2026-12-03T18:38:17.553Z"
+    },
+    {
+      "titre": "Débordements après un match de football",
+      "resume": "Violences et dégradations signalées en marge d'une rencontre de football, impliquant des supporters. La police a diffusé des images pour identifier les auteurs.",
+      "commune": "Neuchâtel",
+      "canton": "NE",
+      "categorie": "ordre",
+      "lon": 6.9306,
+      "lat": 46.9948,
+      "heure": "04 déc. 13:33",
+      "source": "Le Matin / Police neuchâteloise",
+      "dateVue": "2026-12-04T18:50:57.894Z"
+    },
+    {
+      "titre": "Accident à contresens sur l'A1",
+      "resume": "Deux personnes ont été blessées lors d'un accident impliquant un véhicule circulant à contresens sur l'autoroute A1.",
+      "commune": "Cugy",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.65,
+      "lat": 46.57,
+      "heure": "04 déc. 11:53",
+      "source": "La Télé",
+      "dateVue": "2026-12-04T18:50:57.894Z"
+    },
+    {
+      "titre": "Piétonne grièvement blessée",
+      "resume": "Une piétonne a été grièvement blessée après avoir été renversée par une voiture.",
+      "commune": "Bulle",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 7.0569,
+      "lat": 46.6193,
+      "heure": "04 déc. 10:29",
+      "source": "FR.ch",
+      "dateVue": "2026-12-04T18:50:57.894Z"
+    },
+    {
+      "titre": "Cycliste renversé, appel à témoins",
+      "resume": "Un cycliste a été renversé sur le pont du Mont-Blanc et l'auteur a pris la fuite. La police lance un appel à témoins.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.1489,
+      "lat": 46.2062,
+      "heure": "04 déc. 10:06",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-04T18:50:57.894Z"
+    },
+    {
+      "titre": "Disparition d'un homme",
+      "resume": "Un homme est porté disparu depuis novembre dans la région. Un appel à témoins est en cours.",
+      "commune": "Penthalaz",
+      "canton": "VD",
+      "categorie": "disparition",
+      "lon": 6.53,
+      "lat": 46.6,
+      "heure": "04 déc. 09:41",
+      "source": "24 Heures",
+      "dateVue": "2026-12-04T18:50:57.894Z"
+    },
+    {
+      "titre": "Agression d'un élève dans un établissement scolaire",
+      "resume": "L'agression d'un élève dans un cycle d'orientation suscite l'émoi. Les autorités scolaires réagissent.",
+      "commune": "La Tour-de-Trême",
+      "canton": "FR",
+      "categorie": "agression",
+      "lon": 7.07,
+      "lat": 46.6,
+      "heure": "04 déc. 03:11",
+      "source": "rts.ch",
+      "dateVue": "2026-12-04T18:50:57.894Z"
+    },
+    {
+      "titre": "Trois auteurs présumés de vols interpellés",
+      "resume": "Trois personnes soupçonnées de vols à la tire et à l'astuce pour un important montant ont été interpellées.",
+      "commune": "Granges-Paccot",
+      "canton": "FR",
+      "categorie": "cambriolage",
+      "lon": 6.93,
+      "lat": 46.77,
+      "heure": "02 déc. 09:45",
+      "source": "FR.ch",
+      "dateVue": "2026-12-04T18:50:57.894Z"
     }
   ]
 }
