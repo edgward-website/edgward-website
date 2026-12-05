@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-04T23:39:45.681Z",
-  "total": 543,
+  "compileLe": "2026-12-05T18:41:52.709Z",
+  "total": 544,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6517,6 +6517,18 @@
       "heure": "4 déc. 23:11",
       "source": "French Breaches",
       "dateVue": "2026-12-04T23:39:45.681Z"
+    },
+    {
+      "titre": "Chute de moto, un jeune grièvement blessé",
+      "resume": "Un motard de 18 ans a été grièvement blessé après une chute.",
+      "commune": "Mont-la-Ville",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.37,
+      "lat": 46.65,
+      "heure": "5 déc. 11:55",
+      "source": "24 Heures",
+      "dateVue": "2026-12-05T18:41:52.709Z"
     }
   ]
 }
