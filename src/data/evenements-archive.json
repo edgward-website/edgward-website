@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-05T22:55:59.305Z",
-  "total": 544,
+  "compileLe": "2026-12-06T18:25:56.937Z",
+  "total": 548,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6529,6 +6529,54 @@
       "heure": "5 déc. 11:55",
       "source": "24 Heures",
       "dateVue": "2026-12-05T18:41:52.709Z"
+    },
+    {
+      "titre": "Véhicule en feu dans le tunnel de La Vue-des-Alpes",
+      "resume": "Un début d'incendie d'une voiture a entraîné la fermeture du tunnel et de la N20.",
+      "commune": "Les Hauts-Geneveys",
+      "canton": "NE",
+      "categorie": "incendie",
+      "lon": 6.867,
+      "lat": 47.085,
+      "heure": "6 déc. 17:54",
+      "source": "ArcInfo",
+      "dateVue": "2026-12-06T18:25:56.937Z"
+    },
+    {
+      "titre": "Incendie d'une toiture",
+      "resume": "Le toit d'une maison a pris feu, nécessitant le bouclage du quartier et le relogement des habitants. Pas de blessé.",
+      "commune": "Fribourg",
+      "canton": "FR",
+      "categorie": "incendie",
+      "lon": 7.151,
+      "lat": 46.806,
+      "heure": "6 déc. 10:43",
+      "source": "SWI swissinfo.ch",
+      "dateVue": "2026-12-06T18:25:56.937Z"
+    },
+    {
+      "titre": "Sortie de route contre un arbre",
+      "resume": "Un conducteur a dévalé un talus et percuté un arbre.",
+      "commune": "Neuchâtel",
+      "canton": "NE",
+      "categorie": "accident",
+      "lon": 6.931,
+      "lat": 46.992,
+      "heure": "6 déc. 15:43",
+      "source": "ArcInfo",
+      "dateVue": "2026-12-06T18:25:56.937Z"
+    },
+    {
+      "titre": "Accident mortel de la circulation",
+      "resume": "Deux personnes ont perdu la vie dans un accident de la route.",
+      "commune": "Nax",
+      "canton": "VS",
+      "categorie": "accident",
+      "lon": 7.433,
+      "lat": 46.228,
+      "heure": "5 déc. 07:23",
+      "source": "Rhône FM",
+      "dateVue": "2026-12-06T18:25:56.937Z"
     }
   ]
 }
