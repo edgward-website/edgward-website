@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-06T18:25:56.937Z",
-  "total": 548,
+  "compileLe": "2026-12-06T18:37:10.150Z",
+  "total": 551,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6577,6 +6577,42 @@
       "heure": "5 déc. 07:23",
       "source": "Rhône FM",
       "dateVue": "2026-12-06T18:25:56.937Z"
+    },
+    {
+      "titre": "Adolescent agressé à Yverdon",
+      "resume": "Un jeune de 17 ans a été roué de coups sans motif apparent à Yverdon.",
+      "commune": "Yverdon-les-Bains",
+      "canton": "VD",
+      "categorie": "agression",
+      "lon": 6.641,
+      "lat": 46.778,
+      "heure": "06 déc. 12:12",
+      "source": "24 Heures",
+      "dateVue": "2026-12-06T18:37:10.150Z"
+    },
+    {
+      "titre": "Piéton mortellement percuté sur la route de Vessy",
+      "resume": "Un piéton est décédé après avoir été heurté par un véhicule.",
+      "commune": "Veyrier",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.167,
+      "lat": 46.172,
+      "heure": "06 déc. 12:04",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-06T18:37:10.150Z"
+    },
+    {
+      "titre": "Automobiliste à contresens sur l'A1",
+      "resume": "Une conductrice en état d'ébriété a circulé à contresens et percuté une voiture, faisant deux blessés. Appel à témoins lancé.",
+      "commune": "Cugy (FR)",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 6.895,
+      "lat": 46.843,
+      "heure": "04 déc. 10:52",
+      "source": "FR.ch",
+      "dateVue": "2026-12-06T18:37:10.150Z"
     }
   ]
 }
