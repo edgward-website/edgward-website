@@ -1,0 +1,384 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import BenefitsGrid from '../components/BenefitsGrid.astro';
+import Steps from '../components/Steps.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import Testimonials from '../components/Testimonials.astro';
+import EdSonar from '../components/EdSonar.astro';
+
+// --- QUAND DEMANDER UNE INTERVENTION ---
+const situations = [
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
+    title: 'Votre alarme se déclenche',
+    description: "Vous êtes loin et la sirène sonne. Un agent se rend sur place pour la levée de doute : il identifie la cause, vérifie les accès et vous dit ce qu'il a trouvé.",
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
+    title: 'Votre caméra signale un mouvement',
+    description: "Une silhouette dans le jardin, une détection en pleine nuit. Plutôt que de rester devant l'écran, vous envoyez un agent vérifier sur place.",
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    title: 'Un doute pendant votre absence',
+    description: "Une porte que vous pensez avoir laissée ouverte, un voisin qui signale du bruit, une lumière allumée. Un agent passe et vous fait un compte-rendu.",
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 5.66"/></svg>',
+    title: 'Vous ne vous sentez pas en sécurité',
+    description: "Un bruit suspect la nuit, une présence insistante devant chez vous. Un agent professionnel vient sur place, sécurise les lieux et reste le temps nécessaire.",
+  },
+];
+
+// --- COMMENT ÇA MARCHE ---
+const steps = [
+  {
+    num: 1,
+    title: 'Abonnez-vous',
+    description: "Téléchargez l'app et activez l'abonnement : premier mois offert, puis CHF 15 par mois, résiliable à tout moment.",
+  },
+  {
+    num: 2,
+    title: 'Enregistrez vos lieux',
+    description: "Votre domicile, votre bureau : adresse, étage, codes d'accès et consignes pour l'agent, enregistrés une fois pour toutes et chiffrés.",
+  },
+  {
+    num: 3,
+    title: "Demandez l'intervention",
+    description: "En cas de besoin, un clic. Les patrouilles disponibles autour de chez vous s'affichent avec leur prix et leur temps d'arrivée estimé. Vous choisissez.",
+  },
+];
+
+// --- PENDANT ET APRÈS ---
+const suivi = [
+  {
+    eyebrow: 'Avant de confirmer',
+    title: 'Vous voyez le prix et le temps estimé',
+    description: "Chaque entreprise disponible annonce son prix et son temps d'intervention estimé. Vous choisissez selon ce qui compte pour vous, rien n'est engagé avant votre confirmation.",
+  },
+  {
+    eyebrow: 'Pendant',
+    title: "Vous suivez l'intervention en temps réel",
+    description: "Les étapes s'affichent dans l'app, de la prise en charge à la fin de la mission. L'agent vous appelle une fois sur place si vous le souhaitez.",
+  },
+  {
+    eyebrow: 'Après',
+    title: 'Vous recevez un rapport',
+    description: "Heure d'arrivée et de départ, constatations, actions effectuées et recommandations : le rapport arrive dans l'app après chaque mission.",
+  },
+];
+
+// --- TÉMOIGNAGES ---
+const testimonials = [
+  {
+    quote: "Intervention très rapide, l'agent m'a appelée une fois sur place pour me rassurer. Le sérieux d'une vraie entreprise de sécurité, la simplicité d'une app.",
+    name: 'Hélène T.',
+    role: 'Cologny GE',
+    initials: 'HT',
+    stars: 5,
+  },
+  {
+    quote: "J'ai eu peur qu'il soit arrivé quelque chose à mon chien, j'ai demandé une intervention. Plus de peur que de mal, l'agent a été rapide et rassurant.",
+    name: 'Sandy C.',
+    role: 'Carouge GE',
+    initials: 'SC',
+    stars: 5,
+  },
+];
+
+// --- FAQ ---
+const faq = [
+  {
+    question: 'Combien coûte une intervention ?',
+    answer: "Chaque entreprise partenaire fixe son prix selon votre commune, la date et l'heure : comptez environ CHF 105 à 170. Le prix comprend le déplacement et jusqu'à 60 minutes sur place, et il s'affiche dans l'app avant que vous confirmiez.",
+  },
+  {
+    question: "Faut-il un abonnement pour demander une intervention ?",
+    answer: "Oui. L'abonnement à CHF 15 par mois (ou CHF 150 par an) donne accès au réseau d'entreprises partenaires. Le premier mois est offert et vous pouvez résilier à tout moment, sans frais. Les interventions sont payées à part, uniquement quand vous en demandez une.",
+  },
+  {
+    question: "En combien de temps l'agent arrive-t-il ?",
+    answer: "Cela dépend de l'entreprise que vous choisissez et de la position de sa patrouille au moment de votre demande. Chaque entreprise disponible annonce son temps d'intervention estimé, que vous voyez avant de confirmer. En zone urbaine, les délais constatés sont le plus souvent de l'ordre du quart d'heure.",
+  },
+  {
+    question: 'Qui sont les agents ?',
+    answer: "Des agents d'entreprises de sécurité privée agréées par les autorités cantonales, formés et assurés. Edgward n'est pas une entreprise de sécurité : la plateforme sélectionne ces entreprises et vous met en relation avec elles.",
+  },
+  {
+    question: "En cas d'urgence vitale, dois-je appeler Edgward ?",
+    answer: "Non. En cas d'agression en cours, d'incendie ou de malaise, appelez d'abord le 117 (police), le 118 (pompiers) ou le 144 (ambulance). Edgward intervient pour les situations qui ne nécessitent pas les secours d'urgence.",
+  },
+  {
+    question: 'Faut-il installer du matériel ?',
+    answer: "Non. Il suffit de l'app sur votre téléphone. Si vous avez déjà une alarme ou des caméras, vous pouvez demander une intervention quand elles vous alertent.",
+  },
+  {
+    question: "Que deviennent mes codes d'accès ?",
+    answer: "Ils sont chiffrés dans l'app et transmis à l'agent seulement au moment où vous demandez une intervention. Vous pouvez les modifier ou les supprimer à tout moment.",
+  },
+  {
+    question: 'Où le service est-il disponible ?',
+    answer: "Dans les cantons de Genève, Vaud et Neuchâtel, et en partie dans ceux de Fribourg et du Valais.",
+  },
+  {
+    question: "Les interventions sont-elles gratuites pendant l'essai ?",
+    answer: "Non. Le premier mois d'abonnement est offert, mais chaque intervention reste payante, au prix affiché au moment de la commande.",
+  },
+];
+---
+
+<Base
+  title="Intervention de sécurité à la demande, 24h/24 | Edgward"
+  description="Alarme, caméra, doute pendant votre absence : demandez dans l'app l'intervention d'un agent de sécurité près de chez vous. Prix et temps estimé affichés avant de confirmer."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badges">
+            <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>24h/24, 7j/7</div>
+            <div class="hero-badge hero-badge--sub">Abonnement dès CHF 15/mois</div>
+          </div>
+          <h1>Intervention à la demande : <em>un agent chez vous en cas de doute</em></h1>
+          <p>Alarme qui sonne, caméra qui détecte, bruit suspect : en un clic dans l'app, vous voyez les patrouilles disponibles autour de chez vous, avec leur prix et leur temps estimé. Vous choisissez, l'agent se met en route.</p>
+          <div class="hero-ctas">
+            <a href="#telecharger" class="btn-primary">
+              Essayer un mois gratuitement
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#tarifs" class="btn-secondary">Voir les tarifs</a>
+          </div>
+          <p class="hero-reassurance">1 mois offert · Résiliable à tout moment · Sans installation</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <EdSonar />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITUATIONS -->
+  <section class="section situations-section" id="situations">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Quand l'utiliser"
+        title="Les moments où <em>vous ne pouvez pas aller voir</em>"
+        subtitle="Vous êtes au travail, en vacances ou simplement pas rassuré : un professionnel se déplace à votre place."
+      />
+      <BenefitsGrid benefits={situations} cols={2} />
+      <p class="situations-links">
+        À lire aussi : <a href="/intervention-alarme">Intervention sur alarme</a> · <a href="/intervention-apres-alerte-camera">Alerte caméra : qui intervient ?</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="section steps-section" id="comment-ca-marche">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Comment ça marche"
+        title="Prêt à l'emploi <em>en trois étapes</em>"
+      />
+      <Steps steps={steps} />
+    </div>
+  </section>
+
+  <!-- POURQUOI VITE -->
+  <section class="section rapidite-section" id="rapidite">
+    <div class="container">
+      <div class="rapidite">
+        <div>
+          <span class="eyebrow-light">Pourquoi une patrouille arrive vite</span>
+          <h2>Pas un chrono promis : <em>la patrouille la mieux placée</em></h2>
+        </div>
+        <div>
+          <p>À chaque demande, Edgward interroge les entreprises de sécurité dont une patrouille peut se rendre à votre adresse. Celles qui sont disponibles se positionnent, chacune avec son prix et son temps d'intervention estimé.</p>
+          <p>Vous ne dépendez pas d'une seule entreprise et de sa seule voiture : vous choisissez parmi plusieurs, en connaissant le temps annoncé avant de confirmer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUIVI -->
+  <section class="section suivi-section" id="suivi">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Avant, pendant, après"
+        title="Vous savez <em>tout ce qui se passe</em>"
+      />
+      <BenefitsGrid benefits={suivi} cols={3} />
+    </div>
+  </section>
+
+  <!-- TARIFS -->
+  <section class="section tarifs-section" id="tarifs">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Tarifs"
+        title="Un abonnement léger, <em>des interventions à l'usage</em>"
+        subtitle="Vous payez l'accès au réseau chaque mois, et une intervention seulement quand vous en demandez une."
+      />
+      <div class="tarifs">
+        <div class="tarif">
+          <span class="tarif-label">Abonnement</span>
+          <strong class="tarif-prix">CHF 15<small>/mois</small></strong>
+          <span class="tarif-alt">ou CHF 150 par an</span>
+          <ul>
+            <li>Premier mois offert</li>
+            <li>Accès au réseau d'entreprises partenaires, 24h/24</li>
+            <li>Jusqu'à 2 lieux enregistrés</li>
+            <li>Sans engagement, résiliable dans l'app</li>
+          </ul>
+        </div>
+        <div class="tarif tarif--navy">
+          <span class="tarif-label">Intervention</span>
+          <strong class="tarif-prix">≈ CHF 105 - 170</strong>
+          <span class="tarif-alt">prix fixé par l'entreprise choisie</span>
+          <ul>
+            <li>Déplacement compris</li>
+            <li>Jusqu'à 60 minutes sur place</li>
+            <li>Prix affiché avant de confirmer</li>
+            <li>Rapport d'intervention dans l'app</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTRES SERVICES -->
+  <section class="section autres-section" id="autres-services">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Dans la même app"
+        title="Pas d'urgence ? <em>Deux autres services</em>"
+      />
+      <div class="autres">
+        <a href="/rondes" class="autre">
+          <span class="autre-tag">Sans abonnement · dès CHF 15.- / passage</span>
+          <h3>Rondes de sécurité</h3>
+          <p>Vous partez ? Planifiez à l'avance le passage d'un agent pendant votre absence, avec boîte aux lettres ou chat en option.</p>
+          <span class="autre-link">Découvrir les rondes →</span>
+        </a>
+        <a href="/alertes" class="autre">
+          <span class="autre-tag">Gratuit</span>
+          <h3>Alertes</h3>
+          <p>Les incidents de sécurité signalés près de chez vous, pour savoir ce qui se passe dans votre quartier.</p>
+          <span class="autre-link">Découvrir les alertes →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="section testimonials-section">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Témoignages"
+        title="Ils ont demandé <em>une intervention</em>"
+      />
+      <Testimonials items={testimonials} />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Questions fréquentes"
+        title="L'intervention, <em>vos questions</em>"
+      />
+      <div class="faq-wrap">
+        <FAQAccordion items={faq} />
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <FinalCTA
+    title="Un doute ? <em>Un agent y va pour vous</em>"
+    description="Téléchargez Edgward et profitez d'un mois d'abonnement offert. Résiliable à tout moment."
+    appStoreUrl="https://apps.apple.com/ch/app/edgward/id6503622410"
+    playStoreUrl="https://play.google.com/store/apps/details?id=ch.edgward.app.clients"
+  />
+</Base>
+
+<style>
+  .hero { background: var(--navy); color: white; padding: 72px 0 56px; overflow: hidden; position: relative; }
+  .hero::before { content: ''; position: absolute; top: -300px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 2; }
+  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand-light); padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1px solid rgba(70,120,220,0.3); }
+  .hero-badge--sub { background: rgba(255,255,255,0.08); color: white; border-color: rgba(255,255,255,0.2); }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--brand-light); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.2); } }
+  .hero h1 { font-size: clamp(34px, 4.3vw, 52px); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 20px; color: white; }
+  .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
+  .hero-content > p { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 540px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .hero-reassurance { font-size: 13px; color: #94a3b8; }
+  .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 420px; }
+
+  .situations-section { background: white; }
+  .situations-links { text-align: center; margin-top: 28px; font-size: 15px; color: var(--text-muted); }
+  .situations-links a { color: var(--brand); font-weight: 600; text-decoration: none; }
+  .situations-links a:hover { text-decoration: underline; }
+
+  .steps-section { background: var(--soft); }
+
+  .rapidite-section { background: white; }
+  .rapidite { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; background: var(--navy); border-radius: var(--radius-lg); padding: 48px; position: relative; overflow: hidden; }
+  .rapidite::before { content: ''; position: absolute; top: -50%; right: -10%; width: 420px; height: 420px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
+  .rapidite > div { position: relative; z-index: 1; }
+  .eyebrow-light { display: inline-block; font-size: 11px; color: var(--brand-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; }
+  .rapidite h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: white; }
+  .rapidite h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
+  .rapidite p { font-size: 16px; line-height: 1.65; color: #cbd5e1; margin: 0 0 14px; }
+  .rapidite p:last-child { margin-bottom: 0; }
+
+  .suivi-section { background: var(--soft); }
+
+  .tarifs-section { background: white; }
+  .tarifs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 860px; margin: 0 auto; }
+  .tarif { background: var(--soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; }
+  .tarif-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); }
+  .tarif-prix { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); margin: 6px 0 2px; }
+  .tarif-prix small { font-size: 18px; font-weight: 600; color: var(--text-muted); }
+  .tarif-alt { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
+  .tarif ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .tarif li { font-size: 15px; color: var(--navy); padding-left: 26px; position: relative; }
+  .tarif li::before { content: '✓'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
+  .tarif--navy { background: var(--navy); border-color: var(--navy); }
+  .tarif--navy .tarif-label { color: var(--brand-light); }
+  .tarif--navy .tarif-prix, .tarif--navy li { color: white; }
+  .tarif--navy .tarif-alt { color: #94a3b8; }
+  .tarif--navy li::before { color: var(--brand-light); }
+
+  .autres-section { background: var(--soft); }
+  .autres { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 860px; margin: 0 auto; }
+  .autre { display: flex; flex-direction: column; gap: 10px; background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
+  .autre:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
+  .autre-tag { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--brand); background: rgba(70,120,220,0.08); border-radius: 100px; padding: 4px 10px; }
+  .autre h3 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 0; }
+  .autre p { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin: 0; }
+  .autre-link { margin-top: auto; font-size: 15px; font-weight: 700; color: var(--brand); }
+
+  .testimonials-section { background: white; }
+  .faq-section { background: var(--soft); }
+  .faq-wrap { max-width: 760px; margin: 0 auto; }
+
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .hero-visual { min-height: 320px; order: -1; }
+    .rapidite { grid-template-columns: 1fr; gap: 20px; }
+  }
+  @media (max-width: 768px) {
+    .hero { padding: 48px 0 40px; }
+    .hero-visual { display: none; }
+    .rapidite { padding: 30px 22px; }
+    .tarifs, .autres { grid-template-columns: 1fr; }
+    .tarif { padding: 26px 22px; }
+  }
+</style>

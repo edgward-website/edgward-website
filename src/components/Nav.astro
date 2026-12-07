@@ -14,7 +14,7 @@ const switchTarget = getSwitchTarget(Astro.url.pathname, lang === 'fr' ? 'en' : 
 // --- MENU FR : services de l'app en avant, publics regroupés ---
 const services = [
   {
-    href: '/particuliers',
+    href: '/intervention',
     title: 'Intervention',
     desc: 'Un agent se déplace chez vous en cas de doute, 24h/24.',
     tag: 'Dès CHF 15/mois',
@@ -48,7 +48,7 @@ const apropos = [
 ];
 
 const isIn = (hrefs: string[]) => hrefs.some(h => currentPath === h || currentPath.startsWith(h + '/'));
-const servicesActive = isIn(['/alertes', '/rondes', '/diagnostic-securite']);
+const servicesActive = isIn(['/intervention', '/alertes', '/rondes', '/diagnostic-securite']);
 const publicsActive = isIn(publics.map(p => p.href));
 const aproposActive = isIn(apropos.map(a => a.href));
 ---
@@ -71,7 +71,7 @@ const aproposActive = isIn(apropos.map(a => a.href));
           <div class="dd-panel dd-services">
             <div class="svc-grid">
               {services.map(s => (
-                <a href={s.href} class:list={['svc', { current: isIn([s.href]) && s.href !== '/particuliers' }]}>
+                <a href={s.href} class:list={['svc', { current: isIn([s.href]) }]}>
                   <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} /></span>
                   <span class="svc-body">
                     <span class="svc-title">{s.title}{s.isNew && <span class="svc-new">Nouveau</span>}</span>
