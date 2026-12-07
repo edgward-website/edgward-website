@@ -2,14 +2,55 @@
 import { getLangFromUrl, ui } from '../i18n/ui';
 import { localize, getSwitchTarget } from '../i18n/routes';
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const lang = getLangFromUrl(Astro.url);
 const t = ui[lang];
 
 const links = t.nav.links.map((l) => ({ href: localize(l.href, lang), label: l.label }));
 const homeHref = lang === 'en' ? '/en' : '/';
 const ctaHref = t.nav.ctaHref;
-const switchTarget = getSwitchTarget(currentPath, lang === 'fr' ? 'en' : 'fr');
+const switchTarget = getSwitchTarget(Astro.url.pathname, lang === 'fr' ? 'en' : 'fr');
+
+// --- MENU FR : services de l'app en avant, publics regroupés ---
+const services = [
+  {
+    href: '/particuliers',
+    title: 'Intervention',
+    desc: 'Un agent se déplace chez vous en cas de doute, 24h/24.',
+    tag: 'Dès CHF 15/mois',
+    icon: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+  },
+  {
+    href: '/alertes',
+    title: 'Alertes',
+    desc: 'Les incidents de sécurité près de chez vous, en temps réel.',
+    tag: 'Gratuit',
+    icon: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/>',
+  },
+  {
+    href: '/rondes',
+    title: 'Rondes',
+    desc: 'Un agent passe chez vous pendant votre absence.',
+    tag: 'Dès CHF 15.- / passage',
+    isNew: true,
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  },
+];
+const publics = [
+  { href: '/particuliers', label: 'Particuliers', desc: 'Votre domicile et vos proches' },
+  { href: '/entreprises', label: 'Entreprises', desc: 'Commerces, bureaux, sites' },
+  { href: '/communes', label: 'Communes', desc: 'Sécurité de proximité pour vos habitants' },
+];
+const apropos = [
+  { href: '/qui-sommes-nous', label: 'Qui sommes-nous' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/blog', label: 'Blog' },
+];
+
+const isIn = (hrefs: string[]) => hrefs.some(h => currentPath === h || currentPath.startsWith(h + '/'));
+const servicesActive = isIn(['/alertes', '/rondes', '/diagnostic-securite']);
+const publicsActive = isIn(publics.map(p => p.href));
+const aproposActive = isIn(apropos.map(a => a.href));
 ---
 
 <nav class="nav" id="nav" aria-label="Navigation principale">
@@ -19,27 +60,88 @@ const switchTarget = getSwitchTarget(currentPath, lang === 'fr' ? 'en' : 'fr');
       <img class="logo-wordmark" src="/assets/wordmark-edgward.png" alt="Edgward" height="19">
     </a>
 
-    <ul class="nav-links" id="nav-links" role="list">
-      {links.map(link => (
-        <li>
-          <a
-            href={link.href}
-            class={currentPath === link.href ? 'active' : ''}
-          >
-            {link.label}
-          </a>
+    {lang === 'fr' ? (
+      <ul class="menu" id="nav-links" role="list">
+        <!-- SERVICES -->
+        <li class="dd" data-dd>
+          <button aria-expanded="false" class:list={['dd-btn', { active: servicesActive }]}>
+            Services de l'app
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-services">
+            <div class="svc-grid">
+              {services.map(s => (
+                <a href={s.href} class:list={['svc', { current: isIn([s.href]) && s.href !== '/particuliers' }]}>
+                  <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={s.icon} /></span>
+                  <span class="svc-body">
+                    <span class="svc-title">{s.title}{s.isNew && <span class="svc-new">Nouveau</span>}</span>
+                    <span class="svc-desc">{s.desc}</span>
+                    <span class="svc-tag">{s.tag}</span>
+                  </span>
+                </a>
+              ))}
+            </div>
+            <a href="/diagnostic-securite" class="svc-diag">
+              <span><strong>Pas sûr de ce qu'il vous faut ?</strong> Faites le diagnostic sécurité, 2 minutes.</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
         </li>
-      ))}
-      <li class="nav-lang-mobile">
-        <a href={switchTarget} class="lang-switch" hreflang={lang === 'fr' ? 'en' : 'fr'} aria-label={t.nav.switchAria}>{t.nav.switchTo}</a>
-      </li>
-      <li class="nav-links-cta">
-        <a href={ctaHref} class="mobile-cta">{t.nav.cta}</a>
-      </li>
-    </ul>
+
+        <!-- POUR QUI -->
+        <li class="dd" data-dd>
+          <button class:list={['dd-btn', { active: publicsActive }]} aria-expanded="false">
+            Pour qui
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-list">
+            {publics.map(p => (
+              <a href={p.href} class:list={{ current: isIn([p.href]) }}>
+                <span class="li-title">{p.label}</span>
+                <span class="li-desc">{p.desc}</span>
+              </a>
+            ))}
+          </div>
+        </li>
+
+        <li class="flat"><a href="/edgward-en-suisse" class:list={{ active: isIn(['/edgward-en-suisse']) }}>Couverture</a></li>
+
+        <!-- À PROPOS -->
+        <li class="dd" data-dd>
+          <button class:list={['dd-btn', { active: aproposActive }]} aria-expanded="false">
+            À propos
+            <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="dd-panel dd-list dd-small">
+            {apropos.map(a => (
+              <a href={a.href} class:list={{ current: isIn([a.href]) }}><span class="li-title">{a.label}</span></a>
+            ))}
+          </div>
+        </li>
+
+        <li class="m-only m-lang">
+          <a href={switchTarget} class="lang-switch" hreflang="en" aria-label={t.nav.switchAria}>{t.nav.switchTo}</a>
+        </li>
+        <li class="m-only">
+          <a href={ctaHref} class="mobile-cta">{t.nav.cta}</a>
+        </li>
+      </ul>
+    ) : (
+      <ul class="menu menu-flat" id="nav-links" role="list">
+        {links.map(link => (
+          <li class="flat"><a href={link.href} class={currentPath === link.href ? 'active' : ''}>{link.label}</a></li>
+        ))}
+        <li class="m-only m-lang">
+          <a href={switchTarget} class="lang-switch" hreflang="fr" aria-label={t.nav.switchAria}>{t.nav.switchTo}</a>
+        </li>
+        <li class="m-only">
+          <a href={ctaHref} class="mobile-cta">{t.nav.cta}</a>
+        </li>
+      </ul>
+    )}
 
     <div class="nav-right">
-      <a href={switchTarget} class="lang-switch nav-lang-desktop" hreflang={lang === 'fr' ? 'en' : 'fr'} aria-label={t.nav.switchAria}>
+      <a href={switchTarget} class="lang-switch" hreflang={lang === 'fr' ? 'en' : 'fr'} aria-label={t.nav.switchAria}>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
         {t.nav.switchTo}
       </a>
@@ -65,9 +167,29 @@ const switchTarget = getSwitchTarget(currentPath, lang === 'fr' ? 'en' : 'fr');
 <script>
   const burger = document.getElementById('burger');
   const navLinks = document.getElementById('nav-links');
-
   const openLabel = burger?.getAttribute('data-open-label') || 'Open menu';
   const closeLabel = burger?.getAttribute('data-close-label') || 'Close menu';
+  const dds = Array.from(document.querySelectorAll<HTMLElement>('[data-dd]'));
+
+  function closeAll(except?: HTMLElement) {
+    dds.forEach(d => {
+      if (d === except) return;
+      d.classList.remove('open');
+      d.querySelector('.dd-btn')?.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  // Clic (tactile et clavier) sur un groupe : ouvre ou ferme son panneau
+  dds.forEach(d => {
+    const btn = d.querySelector('.dd-btn');
+    btn?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !d.classList.contains('open');
+      closeAll(d);
+      d.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
 
   burger?.addEventListener('click', () => {
     const isOpen = burger.getAttribute('aria-expanded') === 'true';
@@ -76,21 +198,21 @@ const switchTarget = getSwitchTarget(currentPath, lang === 'fr' ? 'en' : 'fr');
     navLinks?.classList.toggle('open');
   });
 
-  // Close on outside click
   document.addEventListener('click', (e) => {
-    if (!burger?.contains(e.target as Node) && !navLinks?.contains(e.target as Node)) {
+    const target = e.target as Node;
+    if (!navLinks?.contains(target)) closeAll();
+    if (!burger?.contains(target) && !navLinks?.contains(target)) {
       burger?.setAttribute('aria-expanded', 'false');
       burger?.setAttribute('aria-label', openLabel);
       navLinks?.classList.remove('open');
     }
   });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
 </script>
 
 <style>
   .nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: sticky; top: 0; z-index: 100;
     background: rgba(255,255,255,0.85);
     backdrop-filter: saturate(180%) blur(20px);
     -webkit-backdrop-filter: saturate(180%) blur(20px);
@@ -98,142 +220,112 @@ const switchTarget = getSwitchTarget(currentPath, lang === 'fr' ? 'en' : 'fr');
     transition: border-color 0.2s ease;
   }
   .nav.scrolled { border-bottom-color: var(--border); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px; max-width: var(--container); margin: 0 auto; position: relative; }
 
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 24px;
-    max-width: var(--container);
-    margin: 0 auto;
-  }
-
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--navy);
-    font-weight: 800;
-    font-size: 20px;
-    letter-spacing: 0.02em;
-  }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); font-weight: 800; font-size: 20px; letter-spacing: 0.02em; }
   .logo img { border-radius: 9px; }
   .logo .logo-wordmark { height: 19px; width: auto; border-radius: 0; display: block; }
 
-  .nav-links {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 15px;
-    list-style: none;
+  /* ---------- Desktop ---------- */
+  .menu { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .menu-flat { gap: 15px; }
+  .menu > li { position: relative; }
+  .flat > a, .dd-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--text); text-decoration: none; font: inherit; font-size: 14px; font-weight: 500;
+    white-space: nowrap; background: none; border: none; cursor: pointer;
+    padding: 8px 12px; border-radius: 8px; transition: color .15s, background .15s;
   }
-  .nav-links a {
-    color: var(--text);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: color 0.15s ease;
+  .menu-flat .flat > a { padding: 0; }
+  .flat > a:hover, .dd-btn:hover, .dd.open .dd-btn { color: var(--brand); background: rgba(70,120,220,0.06); }
+  .flat > a.active, .dd-btn.active { color: var(--brand); }
+  .chev { transition: transform .2s; opacity: .7; }
+  .dd.open .chev { transform: rotate(180deg); }
+
+  .dd-panel {
+    position: absolute; top: calc(100% + 10px); left: 0;
+    background: white; border: 1px solid var(--border); border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.12);
+    padding: 10px; opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity .15s, transform .15s, visibility .15s;
   }
-  .nav-links a:hover,
-  .nav-links a.active { color: var(--brand); }
+  .dd-panel::before { content: ''; position: absolute; top: -12px; left: 0; right: 0; height: 12px; }
+  .dd.open .dd-panel { opacity: 1; visibility: visible; transform: none; }
+  @media (hover: hover) and (min-width: 1025px) {
+    .dd:hover .dd-panel { opacity: 1; visibility: visible; transform: none; }
+    .dd:hover .chev { transform: rotate(180deg); }
+  }
+
+  /* Services : 3 cartes */
+  .dd-services { width: 720px; left: -20px; padding: 14px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .svc { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 10px; text-decoration: none; color: var(--navy); border: 1px solid transparent; transition: background .15s, border-color .15s; }
+  .svc:hover, .svc.current { background: var(--soft); border-color: var(--border); }
+  .svc-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(70,120,220,0.10); color: var(--brand); display: grid; place-items: center; }
+  .svc-icon svg { width: 20px; height: 20px; }
+  .svc-body { display: flex; flex-direction: column; gap: 4px; }
+  .svc-title { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .svc-new { font-size: 11px; font-weight: 700; color: white; background: var(--brand); border-radius: 100px; padding: 2px 8px; }
+  .svc-desc { font-size: 13px; line-height: 1.45; color: var(--text-muted); }
+  .svc-tag { margin-top: 4px; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--brand); background: rgba(70,120,220,0.08); border-radius: 100px; padding: 3px 10px; }
+  .svc-diag { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: var(--navy); color: #cbd5e1; font-size: 14px; text-decoration: none; }
+  .svc-diag strong { color: white; font-weight: 700; }
+  .svc-diag svg { color: var(--brand-light); flex-shrink: 0; }
+  .svc-diag:hover { background: #16204f; }
+
+  /* Listes */
+  .dd-list { width: 290px; display: flex; flex-direction: column; }
+  .dd-small { width: 210px; }
+  .dd-list a { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; text-decoration: none; }
+  .dd-list a:hover, .dd-list a.current { background: var(--soft); }
+  .li-title { font-size: 15px; font-weight: 600; color: var(--navy); }
+  .li-desc { font-size: 13px; color: var(--text-muted); }
 
   .nav-right { display: flex; align-items: center; gap: 16px; }
-
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    transition: color 0.15s ease;
-  }
+  .lang-switch { display: inline-flex; align-items: center; gap: 5px; color: var(--text); text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; transition: color 0.15s ease; }
   .lang-switch:hover { color: var(--brand); }
   .lang-switch svg { opacity: 0.7; }
-
-  .nav-cta {
-    background: var(--brand);
-    color: white;
-    padding: 10px 18px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s ease;
-    box-shadow: 0 1px 2px rgba(70,120,220,0.2);
-  }
+  .nav-cta { background: var(--brand); color: white; padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: all 0.2s ease; box-shadow: 0 1px 2px rgba(70,120,220,0.2); }
   .nav-cta:hover { background: var(--brand-dark); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(70,120,220,0.3); }
 
-  .nav-lang-mobile { display: none; }
-
-  .burger {
-    display: none;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 8px;
-  }
-  .burger span {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: var(--navy);
-    margin: 4px 0;
-    transition: all 0.25s ease;
-  }
+  .m-only { display: none; }
+  .burger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .burger span { display: block; width: 22px; height: 2px; background: var(--navy); margin: 4px 0; transition: all 0.25s ease; }
   .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
   .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
-  .nav-links-cta { display: none; }
-
-  @media (max-width: 1200px) {
+  /* ---------- Mobile / tablette : tout déplié, zéro clic de plus ---------- */
+  @media (max-width: 1024px) {
     .nav-right { display: none; }
     .burger { display: block; }
-    .nav-lang-mobile { display: list-item; }
-    .nav-lang-mobile .lang-switch {
-      display: block;
-      padding: 12px 0;
-      font-size: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-links {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background: white;
-      border-bottom: 1px solid var(--border);
-      padding: 16px 24px 24px;
-      flex-direction: column;
-      gap: 0;
+    .menu {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      max-height: calc(100vh - 64px); overflow-y: auto;
+      background: white; border-bottom: 1px solid var(--border);
+      padding: 12px 20px 24px; flex-direction: column; align-items: stretch; gap: 0;
       box-shadow: 0 8px 24px rgba(0,0,0,0.08);
     }
-    .nav-links.open { display: flex; }
-    .nav-links li a {
-      display: block;
-      padding: 12px 0;
-      font-size: 16px;
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-links-cta { display: list-item; }
-    .nav-links-cta .mobile-cta {
-      display: block;
-      margin-top: 8px;
-      padding: 12px 0;
-      text-align: center;
-      background: var(--brand);
-      color: white;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 15px;
-      border-bottom: none;
-    }
-    .nav-links-cta .mobile-cta:hover { background: var(--brand-dark); }
+    .menu.open { display: flex; }
+    .m-only { display: list-item; }
+    .dd-btn { display: block; width: 100%; text-align: left; padding: 14px 0 8px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--text-muted); cursor: default; background: none !important; pointer-events: none; }
+    .chev { display: none; }
+    .dd-panel { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: none; padding: 0; width: auto; background: none; }
+    .dd-panel::before { display: none; }
+    .svc-grid { grid-template-columns: 1fr; gap: 8px; }
+    .svc { flex-direction: row; align-items: flex-start; gap: 12px; padding: 12px; border: 1px solid var(--border); background: white; }
+    .svc-desc { font-size: 13px; }
+    .svc-diag { margin-top: 8px; font-size: 13px; }
+    .dd-list a { padding: 10px 0; border-bottom: 1px solid var(--border); border-radius: 0; flex-direction: row; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .dd-list a:hover, .dd-list a.current { background: none; }
+    .dd-list .li-desc { text-align: right; }
+    .flat > a { display: block; padding: 14px 0; font-size: 16px; font-weight: 600; color: var(--navy); border-bottom: 1px solid var(--border); border-radius: 0; background: none !important; }
+    .menu-flat .flat > a { padding: 12px 0; }
+    .m-lang .lang-switch { display: block; padding: 12px 0; font-size: 15px; }
+    .mobile-cta { display: block; margin-top: 8px; padding: 13px 0; text-align: center; background: var(--brand); color: white; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; }
+    .mobile-cta:hover { background: var(--brand-dark); }
+  }
+  @media (max-width: 420px) {
+    .dd-list .li-desc { display: none; }
   }
 </style>
