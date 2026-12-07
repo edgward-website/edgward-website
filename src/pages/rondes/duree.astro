@@ -1,0 +1,378 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import BenefitsGrid from '../../components/BenefitsGrid.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+
+// --- LES RÈGLES DU TEMPS SUR PLACE ---
+const regles = [
+  { valeur: '5 min', texte: 'minimum pour une ronde de prévention seule' },
+  { valeur: '15 min', texte: 'minimum dès que vous ajoutez un service' },
+  { valeur: '+5 min', texte: 'le temps se règle par pas de 5 minutes' },
+  { valeur: '120 min', texte: 'maximum par passage' },
+];
+
+// --- REPÈRES PAR SITUATION ---
+const reperes = [
+  { situation: 'Maison individuelle, ronde seule', duree: '10 min', detail: 'Le tour complet : portes, fenêtres, volets, garage, jardin.' },
+  { situation: 'Grande propriété ou plusieurs bâtiments, ronde seule', duree: '15 min', detail: 'Annexes, dépendances, terrain étendu, plusieurs accès.' },
+  { situation: 'Appartement, ronde de prévention seule', duree: '5 min', detail: "Porte d'entrée, palier, accès de l'immeuble." },
+  { situation: 'Appartement en rez-de-jardin, ronde seule', duree: '10 min', detail: "Porte d'entrée, baies vitrées, terrasse et jardin accessibles depuis l'extérieur." },
+  { situation: 'Ronde + boîte aux lettres', duree: '15 min', detail: 'Le minimum avec un service suffit dans la plupart des cas.' },
+  { situation: 'Ronde + chat ou poissons', duree: '20 - 25 min', detail: "Nourrir, changer l'eau, vérifier que l'animal va bien." },
+  { situation: 'Ronde + ronde intérieure (bientôt disponible)', duree: '20 - 30 min', detail: 'Selon le nombre de pièces et d\'étages.' },
+  { situation: 'Commerce, ronde extérieure seule', duree: '10 min', detail: 'Vitrines, portes, accès de service, abords.' },
+  { situation: 'Commerce : ronde + alarme + intérieur (bientôt disponible)', duree: '20 - 30 min', detail: 'Désarmer l\'alarme, faire le tour des locaux.' },
+  { situation: 'Parking ou dépôt', duree: '10 - 20 min', detail: 'Selon la surface et le nombre d\'accès.' },
+];
+
+// --- CONSEILS ---
+const conseils = [
+  {
+    eyebrow: 'Conseil 1',
+    title: 'Plus de passages plutôt que plus longs',
+    description: "Ce qui dissuade, c'est une présence fréquente à des heures imprévisibles, pas une présence longue. Deux passages de 10 minutes, le soir et la nuit, protègent mieux qu'un seul de 20 minutes.",
+  },
+  {
+    eyebrow: 'Conseil 2',
+    title: 'Comptez large pour un animal',
+    description: "Nourrir un chat, changer son eau et vérifier qu'il va bien. Si votre animal est craintif ou si vos consignes sont détaillées, ajoutez 5 à 10 minutes. Attention toutefois, l'agent n'effectue aucun soin, aucune promenade ni aucune garde.",
+  },
+  {
+    eyebrow: 'Conseil 3',
+    title: "Pensez aux accès",
+    description: "Récupérer la clé dans la boîte à clé, ouvrir, désarmer une alarme, refermer : ces gestes prennent quelques minutes. Plus votre lieu a d'accès, plus il faut de temps.",
+  },
+  {
+    eyebrow: 'Conseil 4',
+    title: 'Ajustez après le premier rapport',
+    description: "Chaque rapport indique l'heure d'arrivée, l'heure de départ et les remarques de l'agent. Pour vos prochaines absences, vous saurez si le temps choisi était juste.",
+  },
+];
+
+// --- FAQ ---
+const faq = [
+  {
+    question: 'Quelle est la durée minimale d\'une ronde de sécurité ?',
+    answer: "5 minutes sur place pour une ronde de prévention seule. Dès que vous ajoutez un service (boîte aux lettres, animal, ronde intérieure, alarme), le minimum passe à 15 minutes. Au-delà, vous réglez le temps par pas de 5 minutes, jusqu'à 120 minutes.",
+  },
+  {
+    question: "Que se passe-t-il si l'agent termine avant le temps choisi ?",
+    answer: "Il ne peut pas clôturer son passage avant. L'app agent bloque la clôture tant que le temps sur place que vous avez choisi n'est pas écoulé. Le rapport vous indique l'heure d'arrivée et de départ.",
+  },
+  {
+    question: "Le temps choisi comprend-il le trajet de l'agent ?",
+    answer: "Non. Il s'agit du temps passé sur place, de l'arrivée de l'agent chez vous jusqu'à la fin de son passage.",
+  },
+  {
+    question: 'La durée change-t-elle le prix ?',
+    answer: "Pas directement. Ce qui détermine surtout le prix, c'est l'emplacement de votre bien par rapport aux entreprises de sécurité présentes dans la région. Les prix sont affichés dans l'app avant de payer, dès CHF 15.- par passage.",
+  },
+  {
+    question: 'Puis-je choisir une durée différente pour chaque passage ?',
+    answer: "Non, le même temps sur place s'applique à tous les passages d'une commande. Si vous avez besoin de durées différentes, par exemple une ronde courte le soir et un passage plus long avec le chat le matin, passez deux commandes.",
+  },
+  {
+    question: "La durée du passage est-elle la même chose que le créneau ?",
+    answer: "Non. Le créneau (matin 5 h - 12 h, après-midi 12 h - 18 h, soir 18 h - 23 h, nuit 23 h - 5 h) est la plage horaire dans laquelle l'agent passe, au moment de son choix. La durée est le temps qu'il reste sur place une fois arrivé.",
+  },
+];
+---
+
+<Base
+  title="Quelle durée pour votre ronde de sécurité ? | Edgward"
+  description="5, 15 ou 30 minutes ? Repères par type de lieu et de service, estimateur et conseils pour choisir le temps sur place de votre ronde de sécurité."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <a href="/rondes">Rondes de sécurité</a>
+        <span aria-hidden="true">/</span>
+        <span>Durée de la ronde</span>
+      </nav>
+      <h1>Quelle durée pour votre ronde ? <em>Le temps juste, ni plus ni moins</em></h1>
+      <p>Dans l'app Edgward, c'est vous qui fixez le temps que l'agent passe sur place. Trop court, la ronde est bâclée. Trop long, l'agent reste sans rien à faire. Voici comment trouver la bonne durée selon votre lieu et vos services.</p>
+      <div class="hero-ctas">
+        <a href="#estimateur" class="btn-primary">
+          Estimer ma durée
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#reperes" class="btn-secondary">Voir les repères</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RÈGLES -->
+  <section class="section regles-section" id="regles">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Les règles"
+        title="Comment se règle <em>le temps sur place</em>"
+        subtitle="Le même temps s'applique à tous les passages d'une commande, et l'agent ne peut pas clôturer avant qu'il soit écoulé."
+      />
+      <figure class="app-shot">
+        <img
+          src="/assets/rondes/duree-sur-place.jpg"
+          alt="App Edgward : réglage de la durée sur place par passage, ici 15 minutes, avec les boutons moins et plus et la mention : la durée minimum d'une ronde avec option est de 15 min."
+          width="800"
+          height="360"
+          loading="lazy"
+        >
+        <figcaption>Dans l'app, la durée se règle avec les boutons - et +, à l'étape des options.</figcaption>
+      </figure>
+      <ul class="regles">
+        {regles.map(r => (
+          <li><strong>{r.valeur}</strong><span>{r.texte}</span></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ESTIMATEUR -->
+  <section class="section estim-section" id="estimateur">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Estimateur"
+        title="Votre durée conseillée <em>en trois questions</em>"
+      />
+      <form class="estim" id="estim" onsubmit="return false">
+        <fieldset>
+          <legend>1. Quel est votre lieu ?</legend>
+          <div class="choices">
+            <label><input type="radio" name="lieu" value="maison" checked> Maison</label>
+            <label><input type="radio" name="lieu" value="propriete"> Grande propriété</label>
+            <label><input type="radio" name="lieu" value="appartement"> Appartement</label>
+            <label><input type="radio" name="lieu" value="rezjardin"> Appartement en rez-de-jardin</label>
+            <label><input type="radio" name="lieu" value="commerce"> Commerce</label>
+            <label><input type="radio" name="lieu" value="autre"> Parking, dépôt</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Quels services ajoutez-vous ?</legend>
+          <div class="choices">
+            <label data-pour="domicile"><input type="checkbox" name="opt" value="bal"> Vider la boîte aux lettres</label>
+            <label data-pour="domicile"><input type="checkbox" name="opt" value="animal"> Nourrir un chat ou des poissons</label>
+            <label data-pour="commerce" class="soon"><input type="checkbox" name="opt" value="alarme" disabled> Désarmer l'alarme <span class="soon-tag">Bientôt disponible</span></label>
+            <label class="soon"><input type="checkbox" name="opt" value="interieur" disabled> Ronde intérieure <span class="soon-tag">Bientôt disponible</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Votre lieu est plutôt…</legend>
+          <div class="choices">
+            <label><input type="radio" name="taille" value="petit"> Simple, peu d'accès</label>
+            <label><input type="radio" name="taille" value="moyen" checked> Standard</label>
+            <label><input type="radio" name="taille" value="grand"> Étendu, nombreux accès ou pièces</label>
+          </div>
+        </fieldset>
+
+        <div class="estim-result" aria-live="polite">
+          <span class="estim-label">Durée conseillée par passage</span>
+          <strong class="estim-value" id="estim-value">5 min</strong>
+          <ul class="estim-detail" id="estim-detail"></ul>
+          <p class="estim-note">Un repère, pas une règle : c'est vous qui fixez la durée dans l'app, par pas de 5 minutes.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- REPÈRES -->
+  <section class="section reperes-section" id="reperes">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Repères"
+        title="Combien de temps <em>selon votre situation</em>"
+        subtitle="Des ordres de grandeur pour un lieu standard. Ajoutez du temps si votre lieu a beaucoup d'accès ou si vos consignes sont détaillées."
+      />
+      <div class="reperes-wrap">
+        <table class="reperes">
+          <thead>
+            <tr><th scope="col">Situation</th><th scope="col">Durée conseillée</th></tr>
+          </thead>
+          <tbody>
+            {reperes.map(r => (
+              <tr>
+                <td><span class="rep-sit">{r.situation}</span><span class="rep-detail">{r.detail}</span></td>
+                <td class="rep-duree">{r.duree}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSEILS -->
+  <section class="section conseils-section" id="conseils">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Nos conseils"
+        title="Bien régler <em>sa ronde</em>"
+      />
+      <BenefitsGrid benefits={conseils} cols={2} />
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Questions fréquentes"
+        title="Durée de la ronde, <em>vos questions</em>"
+      />
+      <div class="faq-wrap">
+        <FAQAccordion items={faq} />
+      </div>
+      <p class="back">
+        <a href="/rondes">← Tout savoir sur les rondes de sécurité Edgward</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <FinalCTA
+    title="Votre durée est choisie ? <em>Planifiez vos passages</em>"
+    description="Téléchargez Edgward, composez votre ronde, cochez vos dates et vos créneaux. Rapport après chaque passage, sans abonnement."
+    appStoreUrl="https://apps.apple.com/ch/app/edgward/id6503622410"
+    playStoreUrl="https://play.google.com/store/apps/details?id=ch.edgward.app.clients"
+  />
+</Base>
+
+<script>
+  // Repères indicatifs (minutes). Les règles fixes : pas de 5, min 5 seule / 15 avec service, max 120.
+  const BASE: Record<string, number> = { maison: 10, propriete: 15, appartement: 5, rezjardin: 10, commerce: 10, autre: 10 };
+  const BASE_LABEL: Record<string, string> = {
+    appartement: "Ronde de prévention d'un appartement",
+    rezjardin: "Ronde de prévention d'un appartement en rez-de-jardin",
+    maison: "Ronde de prévention d'une maison",
+    propriete: "Ronde de prévention d'une grande propriété",
+    commerce: 'Ronde de prévention extérieure du commerce',
+    autre: 'Ronde de prévention du parking ou dépôt',
+  };
+  const OPT: Record<string, { min: number; label: string }> = {
+    bal: { min: 5, label: 'Boîte aux lettres' },
+    animal: { min: 10, label: 'Chat ou poissons' },
+    alarme: { min: 5, label: "Désarmer l'alarme" },
+    interieur: { min: 10, label: 'Ronde intérieure' },
+  };
+  const TAILLE: Record<string, number> = { petit: -5, moyen: 0, grand: 10 };
+
+  const form = document.getElementById('estim') as HTMLFormElement | null;
+  const out = document.getElementById('estim-value');
+  const detail = document.getElementById('estim-detail');
+
+  function typeDe(lieu: string) {
+    if (lieu === 'commerce') return 'commerce';
+    if (lieu === 'autre') return 'autre';
+    return 'domicile';
+  }
+
+  function maj() {
+    if (!form || !out || !detail) return;
+    const fd = new FormData(form);
+    const lieu = String(fd.get('lieu') || 'maison');
+    const taille = String(fd.get('taille') || 'moyen');
+    const type = typeDe(lieu);
+
+    // Services proposés selon le type de bien (comme dans l'app)
+    form.querySelectorAll<HTMLLabelElement>('label[data-pour]').forEach(l => {
+      const ok = l.dataset.pour === type;
+      l.hidden = !ok;
+      const input = l.querySelector('input');
+      if (!ok && input) input.checked = false;
+    });
+
+    const opts = (new FormData(form).getAll('opt') as string[]);
+    const lignes: string[] = [];
+    let total = BASE[lieu];
+    lignes.push(`${BASE_LABEL[lieu]} : ${BASE[lieu]} min`);
+    opts.forEach(o => { total += OPT[o].min; lignes.push(`${OPT[o].label} : +${OPT[o].min} min`); });
+    if (TAILLE[taille]) {
+      total += TAILLE[taille];
+      lignes.push(TAILLE[taille] > 0 ? `Lieu étendu : +${TAILLE[taille]} min` : `Lieu simple : ${TAILLE[taille]} min`);
+    }
+    const min = opts.length ? 15 : 5;
+    total = Math.min(120, Math.max(min, Math.ceil(total / 5) * 5));
+    if (opts.length && total === 15) lignes.push('Minimum de 15 min dès qu\'un service est ajouté');
+
+    out.textContent = `${total} min`;
+    detail.innerHTML = lignes.map(t => `<li>${t}</li>`).join('');
+  }
+
+  form?.addEventListener('change', maj);
+  maj();
+</script>
+
+<style>
+  .hero { background: var(--navy); color: white; padding: 56px 0 48px; overflow: hidden; position: relative; }
+  .hero::before { content: ''; position: absolute; top: -300px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
+  .hero .container { position: relative; z-index: 2; }
+  .crumbs { display: flex; gap: 8px; font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+  .crumbs a { color: var(--brand-light); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .hero h1 { font-size: clamp(32px, 4.2vw, 50px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 20px; color: white; max-width: 820px; }
+  .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
+  .hero p { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 680px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Règles */
+  .regles-section { background: white; }
+  .regles { list-style: none; padding: 0; margin: 0 auto; max-width: 960px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .regles li { background: var(--soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 18px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+  .regles strong { font-size: 30px; font-weight: 800; color: var(--brand); letter-spacing: -0.02em; }
+  .regles span { font-size: 14px; line-height: 1.5; color: var(--text-muted); }
+
+  .app-shot { max-width: 520px; margin: 0 auto 32px; text-align: center; }
+  .app-shot img { width: 100%; height: auto; display: block; border-radius: 18px; box-shadow: 0 16px 32px rgba(15,23,42,0.18); }
+  .app-shot figcaption { font-size: 14px; color: var(--text-muted); margin-top: 12px; }
+
+  /* Estimateur */
+  .estim-section { background: var(--soft); }
+  .estim { max-width: 860px; margin: 0 auto; background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: grid; gap: 24px; }
+  .estim fieldset { border: none; padding: 0; margin: 0; }
+  .estim legend { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .choices { display: flex; flex-wrap: wrap; gap: 10px; }
+  .choices label { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 100px; padding: 9px 16px; font-size: 15px; color: var(--navy); cursor: pointer; background: white; transition: border-color .15s, background .15s; }
+  .choices label[hidden] { display: none; }
+  .choices label:hover { border-color: var(--brand); }
+  .choices label:has(input:checked) { border-color: var(--brand); background: rgba(70,120,220,0.08); font-weight: 600; }
+  .choices input { accent-color: var(--brand); margin: 0; }
+  .choices label.soon { cursor: not-allowed; color: var(--text-muted); background: var(--soft); border-style: dashed; }
+  .choices label.soon:hover { border-color: var(--border); }
+  .soon-tag { font-size: 12px; font-weight: 600; color: var(--brand); background: rgba(70,120,220,0.10); border-radius: 100px; padding: 2px 8px; }
+  .estim-result { background: var(--navy); color: white; border-radius: var(--radius); padding: 24px 26px; }
+  .estim-label { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 600; }
+  .estim-value { display: block; font-size: 44px; font-weight: 800; letter-spacing: -0.02em; color: white; margin: 4px 0 10px; }
+  .estim-detail { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 4px; font-size: 14px; color: #cbd5e1; }
+  .estim-note { font-size: 13px; color: #94a3b8; margin: 0; }
+
+  /* Repères */
+  .reperes-section { background: white; }
+  .reperes-wrap { max-width: 860px; margin: 0 auto; overflow-x: auto; }
+  .reperes { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .reperes th, .reperes td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .reperes th { font-size: 14px; font-weight: 700; color: var(--text-muted); background: var(--soft); }
+  .reperes tr:last-child td { border-bottom: none; }
+  .rep-sit { display: block; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .rep-detail { display: block; font-size: 14px; color: var(--text-muted); margin-top: 2px; }
+  .rep-duree { font-size: 16px; font-weight: 800; color: var(--brand); white-space: nowrap; }
+
+  .conseils-section { background: var(--soft); }
+  .faq-section { background: white; }
+  .faq-wrap { max-width: 760px; margin: 0 auto; }
+  .back { text-align: center; margin-top: 32px; }
+  .back a { color: var(--brand); font-weight: 600; text-decoration: none; }
+  .back a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .regles { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .hero { padding: 40px 0 36px; }
+    .estim { padding: 22px 18px; }
+    .reperes th, .reperes td { padding: 12px 14px; }
+  }
+</style>

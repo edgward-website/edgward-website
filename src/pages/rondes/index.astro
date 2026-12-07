@@ -1,0 +1,374 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import BenefitsGrid from '../../components/BenefitsGrid.astro';
+import Steps from '../../components/Steps.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+
+// --- LE CONSTAT : une maison vide se repère ---
+const signes = [
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+    title: 'Une boîte aux lettres qui déborde',
+    description: "Au bout de trois jours, le courrier dépasse. C'est le signe le plus lisible d'une absence, visible depuis la rue par n'importe qui.",
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18"/></svg>',
+    title: 'Des volets qui ne bougent plus',
+    description: "Mêmes volets, même lumière, aucune trace de passage devant la porte. Un repérage de quelques jours suffit pour conclure que la maison est vide.",
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="23" y1="11" x2="17" y2="11"/></svg>',
+    title: 'Personne pour passer',
+    description: "Le voisin est parti lui aussi, la famille habite loin. Et un contrat de ronde classique est pensé pour une surveillance à l'année, pas pour dix jours de vacances.",
+  },
+];
+
+// --- CE QUE L'AGENT FAIT, PAR TYPE DE BIEN ---
+const prestations = [
+  {
+    eyebrow: 'Domicile',
+    title: 'Appartement, maison, résidence secondaire',
+    description: "Ronde de prévention autour du domicile : portes, fenêtres, volets, abords.\n\nEn option : vider la boîte aux lettres, nourrir votre chat ou vos poissons, et bientôt faire une ronde à l'intérieur ou contrôler une pièce précise.",
+  },
+  {
+    eyebrow: 'Commerce',
+    title: 'Boutique, bureau, local fermé',
+    description: "Ronde de prévention extérieure, et bientôt ronde intérieure si vous le souhaitez.\n\nBientôt en option : désarmer l'alarme pour entrer dans les locaux, avec le code déjà enregistré dans l'app.",
+  },
+  {
+    eyebrow: 'Autre',
+    title: 'Parking, dépôt, terrain',
+    description: "Ronde de prévention à chaque passage, pour constater que tout est en ordre et signaler ce qui ne l'est pas.\n\nBientôt en option : ronde à l'intérieur d'un bâtiment, avec la clé déposée dans la boîte à clé.",
+  },
+];
+
+// --- COMMENT ÇA MARCHE ---
+const steps = [
+  {
+    num: 1,
+    title: 'Composez votre ronde',
+    description: "Ronde de prévention, services en option et temps que l'agent passe sur place, par pas de 5 minutes.",
+  },
+  {
+    num: 2,
+    title: 'Cochez vos dates et vos créneaux',
+    description: "Un ou plusieurs passages par jour, ajustables jour par jour : soir et nuit en semaine, soir seul le dimanche.",
+  },
+  {
+    num: 3,
+    title: "Choisissez l'entreprise",
+    description: "L'app affiche les entreprises partenaires qui couvrent votre adresse, avec leur prix par passage. Vous payez en une fois, dans l'app.",
+  },
+];
+
+// --- CRÉNEAUX ---
+const creneaux = [
+  { nom: 'Matin', heures: '05 h - 12 h' },
+  { nom: 'Après-midi', heures: '12 h - 18 h' },
+  { nom: 'Soir', heures: '18 h - 23 h' },
+  { nom: 'Nuit', heures: '23 h - 05 h' },
+];
+
+// --- CLÉS ET CODES ---
+const garanties = [
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    title: 'Rien à ressaisir',
+    description: "L'emplacement et le code de votre boîte à clé, comme le code d'alarme, sont déjà enregistrés sur votre lieu. À la commande, vous autorisez l'agent à les consulter, d'un geste, pour cette commande seulement.",
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',
+    title: 'Visibles sur place seulement',
+    description: "Ces informations sont chiffrées. L'agent ne les voit qu'une fois arrivé chez vous, et n'y a plus accès dès la fin de son passage.",
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    title: 'Un code par passage',
+    description: "Chaque passage s'active avec un code de mission unique, valable pour ce créneau et réservé à l'entreprise que vous avez choisie.",
+  },
+];
+
+// --- FAQ ---
+const faq = [
+  {
+    question: "Qu'est-ce qu'une ronde de sécurité à domicile ?",
+    answer: "C'est le passage d'un agent de sécurité professionnel chez vous, à une date et dans un créneau que vous avez choisis. L'agent vérifie les portes, les fenêtres, les volets et les abords, effectue les services demandés (boîte aux lettres, animal) et vous envoie un rapport dans l'app Edgward.",
+  },
+  {
+    question: 'Faut-il un abonnement Edgward pour commander des rondes ?',
+    answer: "Non. Les rondes planifiées sont ouvertes à tous les comptes Edgward, avec ou sans abonnement. Vous payez les passages commandés, rien d'autre.",
+  },
+  {
+    question: 'Combien coûte une ronde ?',
+    answer: "Dès CHF 15.- par passage. Ce qui détermine surtout le prix, c'est l'emplacement de votre bien par rapport aux entreprises de sécurité présentes dans la région. Tous les prix sont affichés dans l'app avant de payer.",
+  },
+  {
+    question: "Combien de temps l'agent reste-t-il sur place ?",
+    answer: "C'est vous qui le fixez, par pas de 5 minutes : 5 minutes au minimum pour une ronde seule, 15 minutes dès que vous ajoutez un service. L'agent ne peut pas clôturer son passage avant ce temps. Pour trouver la bonne durée, voyez notre guide <a href=\"/rondes/duree\" style=\"color: var(--brand); font-weight: 600;\">Quelle durée pour votre ronde ?</a>",
+  },
+  {
+    question: "À quelle heure l'agent passe-t-il ?",
+    answer: "Au moment de son choix, à l'intérieur du créneau que vous avez commandé : matin (5 h - 12 h), après-midi (12 h - 18 h), soir (18 h - 23 h) ou nuit (23 h - 5 h). C'est voulu : votre domicile ne suit aucun horaire que quelqu'un pourrait observer. Le rapport vous indique l'heure exacte d'arrivée et de départ.",
+  },
+  {
+    question: "Comment l'agent entre-t-il chez moi ?",
+    answer: "Pour les services à l'intérieur, l'agent utilise une boîte à clé installée près de votre porte. Son emplacement et son code sont enregistrés sur votre lieu dans l'app ; vous autorisez l'agent à les consulter au moment de la commande. Une ronde extérieure seule ne demande aucun accès.",
+  },
+  {
+    question: "Combien de temps à l'avance faut-il commander ?",
+    answer: "Au moins 24 heures avant le passage. Dans l'app, les créneaux qui commencent dans moins de 24 heures sont grisés.",
+  },
+  {
+    question: 'Puis-je annuler un passage ?',
+    answer: "Oui, directement depuis l'app. Les conditions de remboursement sont indiquées avant le paiement.",
+  },
+  {
+    question: 'Où le service est-il disponible ?',
+    answer: "En Suisse romande, partout où une entreprise de sécurité partenaire couvre votre adresse. L'app vous montre les entreprises disponibles dès que vous avez choisi vos dates.",
+  },
+  {
+    question: 'Et si un imprévu survient pendant mon absence ?',
+    answer: "Les rondes sont planifiées à l'avance. Pour une alerte, un doute ou une alarme qui se déclenche, l'<a href=\"/blog/comment-fonctionne-une-intervention-edgward\" style=\"color: var(--brand); font-weight: 600;\">intervention à la demande</a> reste disponible à tout moment dans l'app. En cas de danger immédiat, appelez la police au 117.",
+  },
+];
+---
+
+<Base
+  title="Rondes de sécurité à domicile, sans abonnement | Edgward"
+  description="Planifiez dans l'app Edgward le passage d'un agent de sécurité chez vous : ronde, boîte aux lettres, chat nourri, rapport après chaque passage. Dès CHF 15.-."
+>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badges">
+            <div class="hero-badge">
+              <span class="hero-badge-dot" aria-hidden="true"></span>
+              Nouveau dans l'app
+            </div>
+            <div class="hero-badge hero-badge--free">✓ Sans abonnement</div>
+          </div>
+          <h1>Rondes de sécurité : <em>un agent passe pendant votre absence</em></h1>
+          <p>Vous choisissez vos dates et vos créneaux, un agent d'une entreprise de sécurité professionnelle passe chez vous, et vous recevez un rapport après chaque passage. Ronde de prévention, boîte aux lettres, chat nourri : dès CHF 15.- par passage.</p>
+          <div class="hero-ctas">
+            <a href="#telecharger" class="btn-primary">
+              Planifier mes rondes
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="/rondes/duree" class="btn-secondary">
+              Quelle durée choisir ?
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img
+            class="phone-shot"
+            src="/assets/rondes/rapport-passage.jpg"
+            alt="App Edgward : rapport d'un passage effectué le soir, heure de début 19:42, heure de fin 19:58, durée 16 minutes, avec le commentaire : boîte aux lettres vidée, chat nourri, rien à signaler."
+            width="600"
+            height="884"
+            loading="eager"
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSTAT -->
+  <section class="section problem-section" id="constat">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Le constat"
+        title="Une maison vide <em>se repère</em>"
+        subtitle="Un cambrioleur ne choisit pas au hasard : il cherche le domicile dont il est sûr qu'il est vide. Une présence régulière, à des heures que personne ne peut prévoir, casse ce profil."
+      />
+      <BenefitsGrid benefits={signes} cols={3} />
+    </div>
+  </section>
+
+  <!-- PRESTATIONS -->
+  <section class="section prestations-section" id="prestations">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Ce que fait l'agent"
+        title="Une ronde adaptée <em>à votre lieu</em>"
+        subtitle="La base est toujours la ronde de prévention. Vous y ajoutez les services utiles selon le type de bien."
+      />
+      <BenefitsGrid benefits={prestations} cols={3} />
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="section steps-section" id="comment-ca-marche">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Comment ça marche"
+        title="Trois étapes, <em>tout dans l'app</em>"
+        subtitle="Après chaque passage, le rapport de l'agent arrive dans l'app : heure d'arrivée et de départ, tâches effectuées, remarques et photos."
+      />
+      <Steps steps={steps} />
+    </div>
+  </section>
+
+  <!-- CRÉNEAUX + DURÉE -->
+  <section class="section creneaux-section" id="creneaux">
+    <div class="container">
+      <div class="split">
+        <div class="split-card">
+          <h2>Quatre créneaux, <em>aucun horaire fixe</em></h2>
+          <p>Vous choisissez un créneau, l'agent choisit son heure à l'intérieur. Personne ne peut prévoir quand il passera.</p>
+          <ul class="creneaux">
+            {creneaux.map(c => (
+              <li><span>{c.nom}</span><strong>{c.heures}</strong></li>
+            ))}
+          </ul>
+          <p class="split-note">Les heures sont celles de votre lieu. Au plus un passage par créneau et par jour, à commander au moins 24 h à l'avance.</p>
+          <img
+            class="creneaux-shot"
+            src="/assets/rondes/creneaux.jpg"
+            alt="App Edgward : choix des créneaux, soir appliqué à tous les jours puis ajusté jour par jour, avec un passage le soir et un la nuit le dimanche, soit 5 passages sur 4 jours."
+            width="600"
+            height="1300"
+            loading="lazy"
+          >
+        </div>
+        <div class="split-card split-card--navy">
+          <h2>Le temps sur place, <em>c'est vous qui le fixez</em></h2>
+          <p>Par pas de 5 minutes : 5 minutes au minimum pour une ronde seule, 15 minutes dès que vous ajoutez un service. L'agent ne peut pas clôturer son passage avant ce temps.</p>
+          <p>Trop court, la ronde est bâclée. Trop long, vous payez du temps inutile. Notre guide vous aide à trouver la bonne durée selon votre lieu et vos services.</p>
+          <a href="/rondes/duree" class="btn-primary">
+            Choisir la durée de ma ronde
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLÉS ET CODES -->
+  <section class="section garanties-section" id="acces">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Vos accès"
+        title="Vos clés et vos codes <em>restent sous contrôle</em>"
+        subtitle="Pour les services à l'intérieur, l'agent utilise une boîte à clé installée près de votre porte. Une ronde extérieure seule ne demande aucun accès."
+      />
+      <BenefitsGrid benefits={garanties} cols={3} />
+    </div>
+  </section>
+
+  <!-- COMPARAISON -->
+  <section class="section compare-section" id="pourquoi-edgward">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Pourquoi Edgward"
+        title="Les mêmes professionnels, <em>sans les démarches</em>"
+        subtitle="Les rondes sont effectuées par des entreprises de sécurité professionnelles, partenaires d'Edgward. La différence tient à tout ce qui précède le passage."
+      />
+      <div class="compare-wrap">
+        <table class="compare">
+          <thead>
+            <tr><th scope="col">En direct auprès d'une entreprise</th><th scope="col">Avec Edgward</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Trouver une entreprise qui accepte les particuliers</td><td>Les entreprises disponibles chez vous, dans l'app</td></tr>
+            <tr><td>Appeler, demander un devis, attendre</td><td>Prix affiché avant de commander, dès CHF 15.- le passage</td></tr>
+            <tr><td>Signer un contrat</td><td>Sans abonnement ni contrat</td></tr>
+            <tr><td>Une seule entreprise, un seul tarif</td><td>Vous comparez les entreprises et leurs prix</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq-section" id="faq">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Questions fréquentes"
+        title="Rondes de sécurité, <em>vos questions</em>"
+      />
+      <div class="faq-wrap">
+        <FAQAccordion items={faq} />
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <FinalCTA
+    title="Partez l'esprit tranquille, <em>un agent passe</em>"
+    description="Téléchargez Edgward, choisissez vos dates et vos créneaux, et recevez un rapport après chaque passage. Sans abonnement."
+    appStoreUrl="https://apps.apple.com/ch/app/edgward/id6503622410"
+    playStoreUrl="https://play.google.com/store/apps/details?id=ch.edgward.app.clients"
+  />
+</Base>
+
+<style>
+  .hero { background: var(--navy); color: white; padding: 72px 0 56px; overflow: hidden; position: relative; }
+  .hero::before { content: ''; position: absolute; top: -300px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
+  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 2; }
+  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand-light); padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1px solid rgba(70,120,220,0.3); }
+  .hero-badge--free { background: rgba(74,222,128,0.12); color: #4ade80; border-color: rgba(74,222,128,0.4); font-weight: 700; }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--brand-light); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.2); } }
+  .hero h1 { font-size: clamp(34px, 4.3vw, 52px); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 20px; color: white; }
+  .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
+  .hero-content > p { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 520px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .hero-visual { display: flex; justify-content: center; }
+  .phone-shot { width: 100%; max-width: 340px; height: auto; display: block; border-radius: 28px; border: 1px solid rgba(255,255,255,0.12); box-shadow: 0 24px 48px rgba(0,0,0,0.45); }
+
+  .problem-section { background: white; }
+  .prestations-section { background: var(--soft); }
+  .steps-section { background: white; }
+
+  /* Créneaux + durée */
+  .creneaux-section { background: var(--soft); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .split-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 36px; }
+  .split-card h2 { font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; color: var(--navy); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 14px; }
+  .split-card h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand); }
+  .split-card p { font-size: 16px; line-height: 1.65; color: var(--text-muted); margin-bottom: 16px; }
+  .split-card--navy { background: var(--navy); border-color: var(--navy); }
+  .split-card--navy h2 { color: white; }
+  .split-card--navy h2 em { color: var(--brand-light); }
+  .split-card--navy p { color: #cbd5e1; }
+  .split-card--navy .btn-primary { margin-top: 8px; }
+  .creneaux { list-style: none; padding: 0; margin: 0 0 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .creneaux li { display: flex; flex-direction: column; gap: 2px; background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .creneaux span { font-size: 13px; color: var(--text-muted); }
+  .creneaux strong { font-size: 16px; color: var(--navy); }
+  .split-note { font-size: 14px !important; margin-bottom: 0 !important; }
+  .creneaux-shot { display: block; width: 100%; max-width: 260px; height: auto; margin: 24px auto 0; border-radius: 22px; box-shadow: 0 16px 32px rgba(15,23,42,0.18); }
+
+  .garanties-section { background: white; }
+
+  /* Comparaison */
+  .compare-section { background: var(--soft); }
+  .compare-wrap { max-width: 860px; margin: 0 auto; overflow-x: auto; }
+  .compare { width: 100%; border-collapse: separate; border-spacing: 0; background: white; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .compare th, .compare td { padding: 16px 20px; text-align: left; font-size: 15px; line-height: 1.5; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare th { font-size: 14px; font-weight: 700; color: var(--text-muted); background: var(--soft); }
+  .compare th:last-child { color: var(--brand); }
+  .compare td:first-child { color: var(--text-muted); }
+  .compare td:last-child { color: var(--navy); font-weight: 600; }
+  .compare tr:last-child td { border-bottom: none; }
+
+  .faq-section { background: white; }
+  .faq-wrap { max-width: 760px; margin: 0 auto; }
+
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    .hero { padding: 48px 0 40px; }
+    .split-card { padding: 26px 20px; }
+    .compare th, .compare td { padding: 12px 14px; font-size: 14px; }
+  }
+</style>
