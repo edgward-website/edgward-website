@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-06T23:05:55.727Z",
-  "total": 551,
+  "compileLe": "2026-12-07T23:41:37.323Z",
+  "total": 556,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6613,6 +6613,66 @@
       "heure": "04 déc. 10:52",
       "source": "FR.ch",
       "dateVue": "2026-12-06T18:37:10.150Z"
+    },
+    {
+      "titre": "Cyberattaque visant Nestlé",
+      "resume": "L'entreprise enquête sur une possible cyberattaque. Des pirates réclament une rançon de 80 millions de dollars.",
+      "commune": "Vevey",
+      "canton": "VD",
+      "categorie": "cyber",
+      "lon": 6.8419,
+      "lat": 46.4628,
+      "heure": "7 déc. 20:29",
+      "source": "Le Temps",
+      "dateVue": "2026-12-07T23:41:37.323Z"
+    },
+    {
+      "titre": "Incendie d'un appartement",
+      "resume": "Un appartement a été détruit par les flammes. Intervention des pompiers.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 6.6323,
+      "lat": 46.5197,
+      "heure": "7 déc. 19:21",
+      "source": "24 Heures",
+      "dateVue": "2026-12-07T23:41:37.323Z"
+    },
+    {
+      "titre": "Incendie d'un appartement",
+      "resume": "Un incendie a détruit un appartement dans le quartier des Charmilles. Intervention des secours.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "incendie",
+      "lon": 6.1232,
+      "lat": 46.2106,
+      "heure": "7 déc. 15:19",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-07T23:41:37.323Z"
+    },
+    {
+      "titre": "Cambriolage raté",
+      "resume": "Des individus ont pris la fuite après une tentative de cambriolage dans un commerce.",
+      "commune": "Ardon",
+      "canton": "VS",
+      "categorie": "cambriolage",
+      "lon": 7.2606,
+      "lat": 46.2103,
+      "heure": "7 déc. 12:54",
+      "source": "Rhône FM",
+      "dateVue": "2026-12-07T23:41:37.323Z"
+    },
+    {
+      "titre": "Homme retranché",
+      "resume": "Un homme retranché pendant six heures a mobilisé un groupe d'intervention de la police.",
+      "commune": "Yverdon-les-Bains",
+      "canton": "VD",
+      "categorie": "ordre",
+      "lon": 6.6413,
+      "lat": 46.7785,
+      "heure": "5 déc. 16:44",
+      "source": "24 Heures",
+      "dateVue": "2026-12-07T23:41:37.323Z"
     }
   ]
 }
