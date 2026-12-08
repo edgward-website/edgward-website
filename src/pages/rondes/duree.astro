@@ -15,14 +15,14 @@ const regles = [
 
 // --- REPÈRES PAR SITUATION ---
 const reperes = [
-  { situation: 'Maison individuelle, ronde seule', duree: '10 min', detail: 'Le tour complet : portes, fenêtres, volets, garage, jardin.' },
-  { situation: 'Grande propriété ou plusieurs bâtiments, ronde seule', duree: '15 min', detail: 'Annexes, dépendances, terrain étendu, plusieurs accès.' },
+  { situation: 'Maison individuelle, ronde seule', duree: '5 - 10 min', detail: 'Le tour complet : portes, fenêtres, volets, garage, jardin.' },
   { situation: 'Appartement, ronde de prévention seule', duree: '5 min', detail: "Porte d'entrée, palier, accès de l'immeuble." },
-  { situation: 'Appartement en rez-de-jardin, ronde seule', duree: '10 min', detail: "Porte d'entrée, baies vitrées, terrasse et jardin accessibles depuis l'extérieur." },
+  { situation: 'Appartement en rez-de-jardin, ronde seule', duree: '5 - 10 min', detail: "Porte d'entrée, baies vitrées, terrasse et jardin accessibles depuis l'extérieur." },
+  { situation: 'Grande propriété ou plusieurs bâtiments, ronde seule', duree: '15 min', detail: 'Annexes, dépendances, terrain étendu, plusieurs accès.' },
   { situation: 'Ronde + boîte aux lettres', duree: '15 min', detail: 'Le minimum avec un service suffit dans la plupart des cas.' },
-  { situation: 'Ronde + chat ou poissons', duree: '20 - 25 min', detail: "Nourrir, changer l'eau, vérifier que l'animal va bien." },
+  { situation: 'Ronde + chat ou poissons', duree: '20 - 25 min', detail: "Nourrir, changer l'eau, vérifier que votre chat ou vos poissons vont bien." },
   { situation: 'Ronde + ronde intérieure (bientôt disponible)', duree: '20 - 30 min', detail: 'Selon le nombre de pièces et d\'étages.' },
-  { situation: 'Commerce, ronde extérieure seule', duree: '10 min', detail: 'Vitrines, portes, accès de service, abords.' },
+  { situation: 'Commerce, ronde extérieure seule', duree: '5 - 10 min', detail: 'Vitrines, portes, accès de service, abords.' },
   { situation: 'Commerce : ronde + alarme + intérieur (bientôt disponible)', duree: '20 - 30 min', detail: 'Désarmer l\'alarme, faire le tour des locaux.' },
   { situation: 'Parking ou dépôt', duree: '10 - 20 min', detail: 'Selon la surface et le nombre d\'accès.' },
 ];
@@ -36,13 +36,13 @@ const conseils = [
   },
   {
     eyebrow: 'Conseil 2',
-    title: 'Comptez large pour un animal',
-    description: "Nourrir un chat, changer son eau et vérifier qu'il va bien. Si votre animal est craintif ou si vos consignes sont détaillées, ajoutez 5 à 10 minutes. Attention toutefois, l'agent n'effectue aucun soin, aucune promenade ni aucune garde, et l'option n'est pas disponible si un chien se trouve sur place.",
+    title: 'Comptez large pour un chat ou des poissons',
+    description: "Nourrir votre chat ou vos poissons, changer l'eau et vérifier que tout va bien. Si votre chat est craintif ou si vos consignes sont détaillées, ajoutez 5 à 10 minutes. Attention toutefois, l'option se limite au chat et aux poissons : l'agent n'effectue aucun soin, aucune promenade ni aucune garde, et l'option n'est pas disponible si un chien se trouve sur place.",
   },
   {
     eyebrow: 'Conseil 3',
     title: "Pensez aux accès",
-    description: "Récupérer la clé dans la boîte à clé, ouvrir, désarmer une alarme, refermer : ces gestes prennent quelques minutes. Plus votre lieu a d'accès, plus il faut de temps.",
+    description: "Récupérer la clé dans la boîte à clé, ouvrir, désarmer une alarme, refermer : ces gestes prennent quelques minutes. Plus votre lieu a d'accès, plus il faut de temps. Surtout, l'agent doit disposer des accès pour faire son travail : clé déposée dans la boîte à clé, codes à jour et autorisés dans l'app. Sans accès, le passage est considéré comme effectué et reste dû.",
   },
   {
     eyebrow: 'Conseil 4',
@@ -55,7 +55,7 @@ const conseils = [
 const faq = [
   {
     question: 'Quelle est la durée minimale d\'une ronde de sécurité ?',
-    answer: "5 minutes sur place pour une ronde de prévention seule. Dès que vous ajoutez un service (boîte aux lettres, animal, ronde intérieure, alarme), le minimum passe à 15 minutes. Au-delà, vous réglez le temps par pas de 5 minutes, jusqu'à 120 minutes.",
+    answer: "5 minutes sur place pour une ronde de prévention seule. Dès que vous ajoutez un service (boîte aux lettres, chat ou poissons, ronde intérieure, alarme), le minimum passe à 15 minutes. Au-delà, vous réglez le temps par pas de 5 minutes, jusqu'à 120 minutes.",
   },
   {
     question: "Que se passe-t-il si l'agent termine avant le temps choisi ?",
@@ -68,6 +68,10 @@ const faq = [
   {
     question: 'La durée change-t-elle le prix ?',
     answer: "Oui. Le prix d'une ronde dépend du nombre de passages, du temps sur place et des options choisies. C'est un prix ferme, affiché dans l'app avant de payer, dès CHF 15.- par passage.",
+  },
+  {
+    question: 'Comment sont définis les prix ?',
+    answer: "Chaque entreprise de sécurité compose son prix selon ses contraintes de disponibilité et la distance qui la sépare du lieu de la ronde. C'est pourquoi l'app vous présente les entreprises qui couvrent votre adresse, chacune avec son prix, avant de payer.",
   },
   {
     question: 'Puis-je choisir une durée différente pour chaque passage ?',
@@ -142,9 +146,9 @@ const faq = [
           <legend>1. Quel est votre lieu ?</legend>
           <div class="choices">
             <label><input type="radio" name="lieu" value="maison" checked> Maison</label>
-            <label><input type="radio" name="lieu" value="propriete"> Grande propriété</label>
             <label><input type="radio" name="lieu" value="appartement"> Appartement</label>
             <label><input type="radio" name="lieu" value="rezjardin"> Appartement en rez-de-jardin</label>
+            <label><input type="radio" name="lieu" value="propriete"> Grande propriété</label>
             <label><input type="radio" name="lieu" value="commerce"> Commerce</label>
             <label><input type="radio" name="lieu" value="autre"> Parking, dépôt</label>
           </div>
