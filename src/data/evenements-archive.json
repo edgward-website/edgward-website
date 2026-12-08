@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-08T05:33:23.404Z",
-  "total": 557,
+  "compileLe": "2026-12-08T21:50:18.106Z",
+  "total": 560,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6685,6 +6685,42 @@
       "heure": "7 déc. 21:57",
       "source": "24 Heures",
       "dateVue": "2026-12-08T05:33:23.404Z"
+    },
+    {
+      "titre": "Vol dans une boutique de luxe",
+      "resume": "Des individus ont dérobé de la marchandise dans un commerce de luxe du quartier du Molard en moins d'une minute.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cambriolage",
+      "lon": 6.1466,
+      "lat": 46.2044,
+      "heure": "8 déc. 16:03",
+      "source": "24 Heures",
+      "dateVue": "2026-12-08T21:50:18.106Z"
+    },
+    {
+      "titre": "Caravane renversée sur l'A9",
+      "resume": "Une caravane s'est renversée sur l'autoroute A9, perturbant partiellement la circulation entre Chexbres et Vevey.",
+      "commune": "Chexbres",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.8419,
+      "lat": 46.4769,
+      "heure": "8 déc. 14:09",
+      "source": "24 Heures",
+      "dateVue": "2026-12-08T21:50:18.106Z"
+    },
+    {
+      "titre": "Cycliste renversé à l'entraînement",
+      "resume": "Un coureur cycliste a été percuté lors d'une sortie d'entraînement dans la région genevoise.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "8 déc. 11:43",
+      "source": "20 Minuten",
+      "dateVue": "2026-12-08T21:50:18.106Z"
     }
   ]
 }
