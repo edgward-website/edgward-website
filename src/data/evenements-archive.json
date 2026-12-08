@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-07T23:41:37.323Z",
-  "total": 556,
+  "compileLe": "2026-12-08T05:33:23.404Z",
+  "total": 557,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6673,6 +6673,18 @@
       "heure": "5 déc. 16:44",
       "source": "24 Heures",
       "dateVue": "2026-12-07T23:41:37.323Z"
+    },
+    {
+      "titre": "Boutiques de luxe prises pour cible",
+      "resume": "Deux boutiques de luxe ont été attaquées en l'espace d'une semaine dans le centre de Nyon.",
+      "commune": "Nyon",
+      "canton": "VD",
+      "categorie": "cambriolage",
+      "lon": 6.2386,
+      "lat": 46.3832,
+      "heure": "7 déc. 21:57",
+      "source": "24 Heures",
+      "dateVue": "2026-12-08T05:33:23.404Z"
     }
   ]
 }
