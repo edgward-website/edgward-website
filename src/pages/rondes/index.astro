@@ -30,7 +30,7 @@ const prestations = [
   {
     eyebrow: 'Domicile',
     title: 'Appartement, maison, résidence secondaire',
-    description: "Ronde de prévention autour du domicile : portes, fenêtres, volets, abords.\n\nEn option : vider la boîte aux lettres, nourrir votre chat ou vos poissons, et bientôt faire une ronde à l'intérieur ou contrôler une pièce précise.",
+    description: "Ronde de prévention autour du domicile : portes, fenêtres, volets, abords.\n\nEn option : vider la boîte aux lettres, nourrir votre chat ou vos poissons (sauf si un chien vit sur place), et bientôt faire une ronde à l'intérieur ou contrôler une pièce précise.",
   },
   {
     eyebrow: 'Commerce',
@@ -102,7 +102,7 @@ const faq = [
   },
   {
     question: 'Combien coûte une ronde ?',
-    answer: "Dès CHF 15.- par passage. Ce qui détermine surtout le prix, c'est l'emplacement de votre bien par rapport aux entreprises de sécurité présentes dans la région. Tous les prix sont affichés dans l'app avant de payer.",
+    answer: "Dès CHF 15.- par passage. Le prix dépend du nombre de passages, du temps sur place et des options choisies. C'est un prix ferme, affiché dans l'app avant de payer, et débité au moment de la commande.",
   },
   {
     question: "Combien de temps l'agent reste-t-il sur place ?",
@@ -118,11 +118,11 @@ const faq = [
   },
   {
     question: "Combien de temps à l'avance faut-il commander ?",
-    answer: "Au moins 24 heures avant le passage. Dans l'app, les créneaux qui commencent dans moins de 24 heures sont grisés.",
+    answer: "Au moins 20 heures avant le début du premier créneau. L'entreprise choisie accepte ensuite la commande dans un délai de 12 heures au plus. Si elle la refuse ou ne répond pas, vous êtes intégralement remboursé.",
   },
   {
     question: 'Puis-je annuler un passage ?',
-    answer: "Oui, directement depuis l'app. Les conditions de remboursement sont indiquées avant le paiement.",
+    answer: "Oui, à tout moment depuis l'app. Si vous annulez au moins 72 heures avant le début du créneau, le passage vous est remboursé. En deçà, il reste dû. Si un passage n'est pas effectué du fait de l'entreprise, il vous est remboursé.",
   },
   {
     question: 'Où le service est-il disponible ?',
@@ -225,7 +225,7 @@ const faq = [
               <li><span>{c.nom}</span><strong>{c.heures}</strong></li>
             ))}
           </ul>
-          <p class="split-note">Les heures sont celles de votre lieu. Au plus un passage par créneau et par jour, à commander au moins 24 h à l'avance.</p>
+          <p class="split-note">Les heures sont celles de votre lieu. Au plus un passage par créneau et par jour, à commander au moins 20 h à l'avance.</p>
           <img
             class="creneaux-shot"
             src="/assets/rondes/creneaux.jpg"
