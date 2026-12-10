@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-09T02:17:31.402Z",
-  "total": 560,
+  "compileLe": "2026-12-10T00:41:57.802Z",
+  "total": 564,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6721,6 +6721,54 @@
       "heure": "8 déc. 11:43",
       "source": "20 Minuten",
       "dateVue": "2026-12-08T21:50:18.106Z"
+    },
+    {
+      "titre": "Site internet cantonal coupé par précaution",
+      "resume": "Par crainte d'une cyberattaque, le canton a préventivement coupé l'accès à ses sites internet.",
+      "commune": "Neuchâtel",
+      "canton": "NE",
+      "categorie": "cyber",
+      "lon": 6.9293,
+      "lat": 46.993,
+      "heure": "9 déc. 18:45",
+      "source": "Blick",
+      "dateVue": "2026-12-10T00:41:57.802Z"
+    },
+    {
+      "titre": "Vol de données chez un hébergeur",
+      "resume": "Des pirates ont dérobé des données de clients d'un hébergeur informatique genevois.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.1432,
+      "lat": 46.2044,
+      "heure": "9 déc. 13:58",
+      "source": "Watson",
+      "dateVue": "2026-12-10T00:41:57.802Z"
+    },
+    {
+      "titre": "Tracteur en dérapage sur la neige",
+      "resume": "Un tracteur a dérapé sur la chaussée enneigée et percuté une voiture arrivant en sens inverse.",
+      "commune": "Courtételle",
+      "canton": "JU",
+      "categorie": "accident",
+      "lon": 7.3186,
+      "lat": 47.3433,
+      "heure": "9 déc. 14:13",
+      "source": "24 Heures",
+      "dateVue": "2026-12-10T00:41:57.802Z"
+    },
+    {
+      "titre": "Agression mortelle d'un habitant",
+      "resume": "Un homme a succombé après avoir été violemment agressé à son domicile.",
+      "commune": "Collombey-Muraz",
+      "canton": "VS",
+      "categorie": "agression",
+      "lon": 6.945,
+      "lat": 46.2817,
+      "heure": "9 déc. 05:00",
+      "source": "Le Nouvelliste",
+      "dateVue": "2026-12-10T00:41:57.802Z"
     }
   ]
 }
