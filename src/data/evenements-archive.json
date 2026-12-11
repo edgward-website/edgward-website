@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-10T06:34:10.124Z",
-  "total": 564,
+  "compileLe": "2026-12-11T03:08:40.396Z",
+  "total": 569,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6769,6 +6769,66 @@
       "heure": "9 déc. 05:00",
       "source": "Le Nouvelliste",
       "dateVue": "2026-12-10T00:41:57.802Z"
+    },
+    {
+      "titre": "Deux blessés dans un accident sur la route de Sainte-Croix",
+      "resume": "Un accident de la circulation dans la côte de Sainte-Croix a fait deux blessés.",
+      "commune": "Sainte-Croix",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.502,
+      "lat": 46.823,
+      "heure": "11 déc. 00:37",
+      "source": "24 Heures",
+      "dateVue": "2026-12-11T03:08:40.396Z"
+    },
+    {
+      "titre": "Cambriolage d'une bijouterie à Neuchâtel",
+      "resume": "Deux suspects ont été interpellés après le cambriolage d'une bijouterie, au terme d'une course-poursuite stoppée à La Chaux-de-Fonds.",
+      "commune": "Neuchâtel",
+      "canton": "NE",
+      "categorie": "cambriolage",
+      "lon": 6.931,
+      "lat": 46.99,
+      "heure": "10 déc. 16:46",
+      "source": "RTN.ch",
+      "dateVue": "2026-12-11T03:08:40.396Z"
+    },
+    {
+      "titre": "Chute mortelle d'un randonneur à Bex",
+      "resume": "Un randonneur de 30 ans a perdu la vie après une chute d'environ 300 mètres.",
+      "commune": "Bex",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 7.01,
+      "lat": 46.25,
+      "heure": "10 déc. 16:42",
+      "source": "24 Heures",
+      "dateVue": "2026-12-11T03:08:40.396Z"
+    },
+    {
+      "titre": "Braquage d'une station-service à Delémont",
+      "resume": "Une station-service a été braquée en soirée.",
+      "commune": "Delémont",
+      "canton": "JU",
+      "categorie": "agression",
+      "lon": 7.343,
+      "lat": 47.366,
+      "heure": "10 déc. 10:05",
+      "source": "République et Canton du Jura",
+      "dateVue": "2026-12-11T03:08:40.396Z"
+    },
+    {
+      "titre": "Collision entre un bus et une voiture à Carouge",
+      "resume": "Un bus des transports publics et une voiture sont entrés en collision.",
+      "commune": "Carouge",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.139,
+      "lat": 46.181,
+      "heure": "10 déc. 11:34",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-11T03:08:40.396Z"
     }
   ]
 }
