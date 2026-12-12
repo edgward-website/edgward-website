@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-11T08:21:01.859Z",
-  "total": 569,
+  "compileLe": "2026-12-12T03:06:48.822Z",
+  "total": 571,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6829,6 +6829,30 @@
       "heure": "10 déc. 11:34",
       "source": "Tribune de Genève",
       "dateVue": "2026-12-11T03:08:40.396Z"
+    },
+    {
+      "titre": "Trois accidents en début de matinée",
+      "resume": "Trois accidents se sont produits tôt le matin à Areuse.",
+      "commune": "Boudry",
+      "canton": "NE",
+      "categorie": "accident",
+      "lon": 6.845,
+      "lat": 46.953,
+      "heure": "11 déc. 10:31",
+      "source": "ArcInfo",
+      "dateVue": "2026-12-12T03:06:48.822Z"
+    },
+    {
+      "titre": "Bateau des pompiers volé et vandalisé",
+      "resume": "Une embarcation des pompiers a été dérobée puis saccagée à Genève.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "ordre",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "11 déc. 09:11",
+      "source": "Blick",
+      "dateVue": "2026-12-12T03:06:48.822Z"
     }
   ]
 }
