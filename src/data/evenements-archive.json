@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-12T03:06:48.822Z",
-  "total": 571,
+  "compileLe": "2026-12-12T08:36:47.594Z",
+  "total": 572,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6853,6 +6853,18 @@
       "heure": "11 déc. 09:11",
       "source": "Blick",
       "dateVue": "2026-12-12T03:06:48.822Z"
+    },
+    {
+      "titre": "Agression au couteau d'un policier aux Pâquis",
+      "resume": "Un policier a été blessé à l'arme blanche lors d'une intervention. L'agresseur présumé sera prochainement jugé.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "agression",
+      "lon": 6.1432,
+      "lat": 46.2044,
+      "heure": "11 déc. 17:17",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-12T08:36:47.594Z"
     }
   ]
 }
