@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-12T08:36:47.594Z",
-  "total": 572,
+  "compileLe": "2026-12-13T01:53:51.707Z",
+  "total": 574,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6865,6 +6865,30 @@
       "heure": "11 déc. 17:17",
       "source": "Tribune de Genève",
       "dateVue": "2026-12-12T08:36:47.594Z"
+    },
+    {
+      "titre": "Effondrement d'un bâtiment en centre-ville",
+      "resume": "Une grande bâtisse s'est effondrée en plein centre de Vétroz, écrasant des voitures. Une personne a échappé de peu au drame.",
+      "commune": "Vétroz",
+      "canton": "VS",
+      "categorie": "accident",
+      "lon": 7.27,
+      "lat": 46.22,
+      "heure": "12 déc. 16:49",
+      "source": "Rhône FM",
+      "dateVue": "2026-12-13T01:53:51.707Z"
+    },
+    {
+      "titre": "Interpellations d'ultras après des violences",
+      "resume": "La police a interpellé 14 supporters de Fribourg-Gottéron en lien avec les violences survenues à Malley en octobre. Des armes ont été saisies.",
+      "commune": "Prilly",
+      "canton": "VD",
+      "categorie": "ordre",
+      "lon": 6.6,
+      "lat": 46.53,
+      "heure": "11 déc. 09:37",
+      "source": "rts.ch",
+      "dateVue": "2026-12-13T01:53:51.707Z"
     }
   ]
 }
