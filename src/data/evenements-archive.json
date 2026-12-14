@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-14T01:39:38.479Z",
-  "total": 577,
+  "compileLe": "2026-12-14T06:56:33.260Z",
+  "total": 578,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6925,6 +6925,18 @@
       "heure": "13 déc. 11:48",
       "source": "FR.ch",
       "dateVue": "2026-12-14T01:39:38.479Z"
+    },
+    {
+      "titre": "Cyberattaque contre l'UER à Genève",
+      "resume": "L'Union europeenne de radio-television, basee a Geneve, a ete piratee. Les donnees de ses utilisateurs pourraient avoir ete compromises.",
+      "commune": "Le Grand-Saconnex",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.1217,
+      "lat": 46.2311,
+      "heure": "14 dec. 06:16",
+      "source": "French Breaches",
+      "dateVue": "2026-12-14T06:56:33.260Z"
     }
   ]
 }
