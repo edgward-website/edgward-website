@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-15T07:26:52.693Z",
-  "total": 580,
+  "compileLe": "2026-12-15T13:10:58.048Z",
+  "total": 583,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6961,6 +6961,42 @@
       "heure": "14 déc. 14:42",
       "source": "Le Nouvelliste",
       "dateVue": "2026-12-15T07:26:52.693Z"
+    },
+    {
+      "titre": "Cambriolage d'une bijouterie",
+      "resume": "Une bijouterie du centre-ville a été visée par un cambriolage. Le commerce a réagi avec humour.",
+      "commune": "Neuchâtel",
+      "canton": "NE",
+      "categorie": "cambriolage",
+      "lon": 6.931,
+      "lat": 47,
+      "heure": "15 déc. 13:28",
+      "source": "ArcInfo",
+      "dateVue": "2026-12-15T13:10:58.048Z"
+    },
+    {
+      "titre": "Incendie criminel dans un gymnase",
+      "resume": "Un incendie d'origine criminelle a visé un gymnase le jour d'une manifestation d'élèves.",
+      "commune": "Bussigny",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 6.553,
+      "lat": 46.546,
+      "heure": "15 déc. 12:30",
+      "source": "24 Heures",
+      "dateVue": "2026-12-15T13:10:58.048Z"
+    },
+    {
+      "titre": "Brigandage d'un kiosque",
+      "resume": "Un kiosque a été braqué à l'arme blanche. Trois mineurs ont été interpellés.",
+      "commune": "Sion",
+      "canton": "VS",
+      "categorie": "agression",
+      "lon": 7.359,
+      "lat": 46.233,
+      "heure": "15 déc. 11:12",
+      "source": "Police cantonale valaisanne",
+      "dateVue": "2026-12-15T13:10:58.048Z"
     }
   ]
 }
