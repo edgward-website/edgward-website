@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-14T06:56:33.260Z",
-  "total": 578,
+  "compileLe": "2026-12-15T07:26:52.693Z",
+  "total": 580,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6937,6 +6937,30 @@
       "heure": "14 dec. 06:16",
       "source": "French Breaches",
       "dateVue": "2026-12-14T06:56:33.260Z"
+    },
+    {
+      "titre": "Agression à l'arme blanche sur l'A1",
+      "resume": "Lors d'une altercation, un automobiliste a brisé une vitre et blessé un conducteur à l'arme blanche. L'auteur a pris la fuite.",
+      "commune": "Aubonne",
+      "canton": "VD",
+      "categorie": "agression",
+      "lon": 6.388,
+      "lat": 46.496,
+      "heure": "14 déc. 14:05",
+      "source": "SWI swissinfo.ch",
+      "dateVue": "2026-12-15T07:26:52.693Z"
+    },
+    {
+      "titre": "Cambriolage dans un établissement",
+      "resume": "Une brasserie a été visée par un cambriolage en ville de Sion.",
+      "commune": "Sion",
+      "canton": "VS",
+      "categorie": "cambriolage",
+      "lon": 7.359,
+      "lat": 46.233,
+      "heure": "14 déc. 14:42",
+      "source": "Le Nouvelliste",
+      "dateVue": "2026-12-15T07:26:52.693Z"
     }
   ]
 }
