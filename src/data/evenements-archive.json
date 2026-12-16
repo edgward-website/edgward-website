@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-16T07:53:07.792Z",
-  "total": 588,
+  "compileLe": "2026-12-16T19:50:38.810Z",
+  "total": 591,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7057,6 +7057,42 @@
       "heure": "15 déc. 20:57",
       "source": "Le Temps",
       "dateVue": "2026-12-16T07:53:07.792Z"
+    },
+    {
+      "titre": "Vol à main armée dans une entreprise, trois suspects arrêtés",
+      "resume": "Un butin de plus d'un million de francs a été dérobé par des individus armés dans une entreprise. Trois suspects ont été interpellés et la police lance un appel à témoins.",
+      "commune": "Font",
+      "canton": "FR",
+      "categorie": "cambriolage",
+      "lon": 6.82,
+      "lat": 46.84,
+      "heure": "16 déc. 17:52",
+      "source": "FR.ch",
+      "dateVue": "2026-12-16T19:50:38.810Z"
+    },
+    {
+      "titre": "Cambriolage dans un magasin, deux personnes interpellées",
+      "resume": "Deux individus ont été arrêtés après un vol par effraction dans un commerce, notamment grâce à un chien de police.",
+      "commune": "Les Geneveys-sur-Coffrane",
+      "canton": "NE",
+      "categorie": "cambriolage",
+      "lon": 6.83,
+      "lat": 47.03,
+      "heure": "16 déc. 11:40",
+      "source": "ArcInfo",
+      "dateVue": "2026-12-16T19:50:38.810Z"
+    },
+    {
+      "titre": "Cyberattaque contre les transports publics lausannois",
+      "resume": "Une cyberattaque a perturbé les systèmes informatiques des transports publics, rendant écrans et application indisponibles.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "cyber",
+      "lon": 6.63,
+      "lat": 46.52,
+      "heure": "16 déc. 11:00",
+      "source": "rts.ch",
+      "dateVue": "2026-12-16T19:50:38.810Z"
     }
   ]
 }
