@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-15T13:10:58.048Z",
-  "total": 583,
+  "compileLe": "2026-12-16T04:41:50.721Z",
+  "total": 585,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -6997,6 +6997,30 @@
       "heure": "15 déc. 11:12",
       "source": "Police cantonale valaisanne",
       "dateVue": "2026-12-15T13:10:58.048Z"
+    },
+    {
+      "titre": "Agression dans un hôtel",
+      "resume": "Des employés d'un hôtel ont été agressés quelques jours après une effraction dans l'établissement.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "agression",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "15 déc. 18:00",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-16T04:41:50.721Z"
+    },
+    {
+      "titre": "Accident mortel de planeur",
+      "resume": "Un pilote de planeur a perdu la vie dans un accident.",
+      "commune": "Oberwald",
+      "canton": "VS",
+      "categorie": "accident",
+      "lon": 8.35,
+      "lat": 46.533,
+      "heure": "13 déc. 09:00",
+      "source": "Rhône FM",
+      "dateVue": "2026-12-16T04:41:50.721Z"
     }
   ]
 }
