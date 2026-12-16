@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-16T19:50:38.810Z",
-  "total": 591,
+  "compileLe": "2026-12-16T23:20:43.047Z",
+  "total": 592,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7093,6 +7093,18 @@
       "heure": "16 déc. 11:00",
       "source": "rts.ch",
       "dateVue": "2026-12-16T19:50:38.810Z"
+    },
+    {
+      "titre": "Collision moto-voiture",
+      "resume": "Une moto a percuté une voiture, faisant deux jeunes grièvement blessés.",
+      "commune": "Lancy",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.1127,
+      "lat": 46.1869,
+      "heure": "16 déc. 23:24",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-16T23:20:43.047Z"
     }
   ]
 }
