@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-16T04:41:50.721Z",
-  "total": 585,
+  "compileLe": "2026-12-16T07:53:07.792Z",
+  "total": 588,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7021,6 +7021,42 @@
       "heure": "13 déc. 09:00",
       "source": "Rhône FM",
       "dateVue": "2026-12-16T04:41:50.721Z"
+    },
+    {
+      "titre": "Arrestations après un vol par effraction",
+      "resume": "Deux hommes ont été interpellés après un cambriolage dans une entreprise, les suspects ayant pris la fuite avec un véhicule de la société.",
+      "commune": "Collombey-Muraz",
+      "canton": "VS",
+      "categorie": "cambriolage",
+      "lon": 6.94,
+      "lat": 46.28,
+      "heure": "16 déc. 07:06",
+      "source": "policevalais.ch",
+      "dateVue": "2026-12-16T07:53:07.792Z"
+    },
+    {
+      "titre": "Arrestations après un vol d'armes",
+      "resume": "Quatre suspects ont été interpellés à la suite d'un vol d'armes.",
+      "commune": "Moutier",
+      "canton": "JU",
+      "categorie": "cambriolage",
+      "lon": 7.36,
+      "lat": 47.28,
+      "heure": "15 déc. 16:40",
+      "source": "20 Minuten",
+      "dateVue": "2026-12-16T07:53:07.792Z"
+    },
+    {
+      "titre": "Cyberattaque visant une entreprise agroalimentaire",
+      "resume": "Le piratage informatique d'un grand groupe agroalimentaire prend de l'ampleur avec de premières actions en justice.",
+      "commune": "Vevey",
+      "canton": "VD",
+      "categorie": "cyber",
+      "lon": 6.843,
+      "lat": 46.462,
+      "heure": "15 déc. 20:57",
+      "source": "Le Temps",
+      "dateVue": "2026-12-16T07:53:07.792Z"
     }
   ]
 }
