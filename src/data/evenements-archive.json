@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-17T16:21:19.129Z",
-  "total": 592,
+  "compileLe": "2026-12-17T20:58:43.219Z",
+  "total": 593,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7105,6 +7105,18 @@
       "heure": "16 déc. 23:24",
       "source": "Tribune de Genève",
       "dateVue": "2026-12-16T23:20:43.047Z"
+    },
+    {
+      "titre": "Vol de données clients chez les SIG",
+      "resume": "Le fournisseur d'eau et d'électricité du canton de Genève a été victime d'un vol de données concernant des clients, peu après une attaque similaire visant les transports publics.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "17 déc. 17:10",
+      "source": "Radio Lac",
+      "dateVue": "2026-12-17T20:58:43.219Z"
     }
   ]
 }
