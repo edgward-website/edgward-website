@@ -221,6 +221,16 @@ const faq = [
         subtitle="Après chaque passage, le rapport de l'agent arrive dans l'app : heure d'arrivée et de départ, tâches effectuées, remarques et photos."
       />
       <Steps steps={steps} />
+      <figure class="rapport-shot">
+        <img
+          src="/assets/rondes/rapport-passage.jpg"
+          alt="App Edgward : rapport d'un passage effectué le mercredi 25 novembre au soir, de 19 h 42 à 19 h 58, soit 16 minutes, avec le commentaire : boîte aux lettres vidée, courrier posé sur la table de l'entrée, chat nourri, rien à signaler."
+          width="600"
+          height="884"
+          loading="lazy"
+        >
+        <figcaption>Exemple de rapport reçu dans l'app après un passage.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -382,6 +392,9 @@ const faq = [
   .creneaux span { font-size: 13px; color: var(--text-muted); }
   .creneaux strong { font-size: 16px; color: var(--navy); }
   .split-note { font-size: 14px !important; margin-bottom: 0 !important; }
+  .rapport-shot { max-width: 280px; margin: 48px auto 0; text-align: center; }
+  .rapport-shot img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 16px 32px rgba(15,23,42,0.18); }
+  .rapport-shot figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--text-muted); }
   .creneaux-shot { display: block; width: 100%; max-width: 260px; height: auto; margin: 24px auto 0; border-radius: 22px; box-shadow: 0 16px 32px rgba(15,23,42,0.18); }
 
   .garanties-section { background: white; }
