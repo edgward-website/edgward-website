@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-19T15:25:14.503Z",
-  "total": 598,
+  "compileLe": "2026-12-19T20:03:00.596Z",
+  "total": 599,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7177,6 +7177,18 @@
       "heure": "18 déc. 19:38",
       "source": "Tribune de Genève",
       "dateVue": "2026-12-19T15:25:14.503Z"
+    },
+    {
+      "titre": "Camion en feu sur l'A1",
+      "resume": "Un poids lourd a pris feu et a bloqué l'autoroute A1 durant plusieurs heures entre Avenches et Payerne. Pas de victime.",
+      "commune": "Payerne",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 6.938,
+      "lat": 46.822,
+      "heure": "19 déc. 08:07",
+      "source": "La Liberté",
+      "dateVue": "2026-12-19T20:03:00.596Z"
     }
   ]
 }
