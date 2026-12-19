@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-18T20:57:30.777Z",
-  "total": 595,
+  "compileLe": "2026-12-19T15:25:14.503Z",
+  "total": 598,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7141,6 +7141,42 @@
       "heure": "18 déc. 07:58",
       "source": "Police cantonale valaisanne",
       "dateVue": "2026-12-18T16:07:26.731Z"
+    },
+    {
+      "titre": "Camion en feu sur l'A1",
+      "resume": "Un poids lourd a pris feu sur l'A1 entre Avenches et Payerne, entraînant la fermeture de l'autoroute durant près de huit heures. Aucun blessé. Les voies ont été rouvertes en début d'après-midi.",
+      "commune": "Avenches",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 7.0421,
+      "lat": 46.8802,
+      "heure": "19 déc. 07:21",
+      "source": "Police / La Liberté",
+      "dateVue": "2026-12-19T15:25:14.503Z"
+    },
+    {
+      "titre": "Septuagénaire blessé lors d'un cambriolage",
+      "resume": "Un habitant de 75 ans a été grièvement blessé lors d'un cambriolage dans le canton de Vaud.",
+      "commune": "Vaud",
+      "canton": "VD",
+      "categorie": "cambriolage",
+      "lon": 6.5,
+      "lat": 46.55,
+      "heure": "18 déc. 17:03",
+      "source": "Le Matin",
+      "dateVue": "2026-12-19T15:25:14.503Z"
+    },
+    {
+      "titre": "Incident entre élèves dans un collège",
+      "resume": "Un jeu entre camarades a mal tourné au Collège Saint-Louis à Genève, nécessitant une intervention.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.1432,
+      "lat": 46.2044,
+      "heure": "18 déc. 19:38",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-19T15:25:14.503Z"
     }
   ]
 }
