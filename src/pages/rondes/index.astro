@@ -152,16 +152,19 @@ const faq = [
             <div class="hero-badge hero-badge--free">✓ Sans abonnement</div>
           </div>
           <h1>Rondes de sécurité : <em>un agent passe pendant votre absence</em></h1>
-          <p>Vous choisissez vos dates et vos créneaux, un agent d'une entreprise de sécurité professionnelle passe chez vous, et vous recevez un rapport après chaque passage. Ronde de prévention, boîte aux lettres, chat nourri : dès CHF 15.- par passage.</p>
+          <div class="hero-price">
+            <span class="hero-price-from">Dès</span>
+            <span class="hero-price-amount">CHF 15.-</span>
+            <span class="hero-price-unit">le passage</span>
+          </div>
+          <p>Vous choisissez les dates et les créneaux, un agent d'une entreprise de sécurité professionnelle passe chez vous et vous envoie un rapport après chaque passage. En option : boîte aux lettres vidée, chat ou poissons nourris.</p>
           <div class="hero-ctas">
-            <a href="#telecharger" class="btn-primary">
-              Planifier mes rondes
+            <a href="#telecharger" class="btn-primary" id="cta-hero-store" data-store-cta>
+              Voir le prix chez moi
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a href="/rondes/duree" class="btn-secondary">
-              Quelle durée choisir ?
-            </a>
           </div>
+          <p class="hero-cta-note">Application gratuite. Indiquez votre adresse : l'app affiche les entreprises disponibles et leur prix avant toute commande. Vous ne payez que les passages commandés.</p>
         </div>
         <div class="hero-visual">
           <div class="hero-video">
@@ -175,7 +178,7 @@ const faq = [
               muted
               loop
               playsinline
-              preload="auto"
+              preload="metadata"
               aria-label="Vidéo de présentation des rondes planifiées : vous partez quelques jours, un agent de sécurité passe chez vous aux jours et aux heures que vous choisissez, commande en quelques étapes dans l'app Edgward, dès CHF 15.- le passage."
             ></video>
             <button type="button" class="video-sound" aria-pressed="false" aria-label="Activer le son">
@@ -325,9 +328,54 @@ const faq = [
     appStoreUrl="https://apps.apple.com/ch/app/edgward/id6503622410"
     playStoreUrl="https://play.google.com/store/apps/details?id=ch.edgward.app.clients"
   />
+
+  <!-- BARRE MOBILE : prix + accès direct au store -->
+  <div class="sticky-cta" aria-hidden="true">
+    <div class="sticky-cta-price">
+      <strong>Dès CHF 15.-</strong>
+      <span>le passage, sans abonnement</span>
+    </div>
+    <a href="#telecharger" class="btn-primary" id="cta-sticky-store" data-store-cta tabindex="-1">Voir le prix chez moi</a>
+  </div>
 </Base>
 
 <script>
+  // Bouton « Voir le prix chez moi » : lien direct vers le bon store selon l'appareil.
+  // Sur ordinateur, il reste sur la section de téléchargement en bas de page.
+  const APP_STORE = 'https://apps.apple.com/ch/app/edgward/id6503622410';
+  const PLAY_STORE = 'https://play.google.com/store/apps/details?id=ch.edgward.app.clients';
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+  const storeUrl = isIOS ? APP_STORE : isAndroid ? PLAY_STORE : null;
+  if (storeUrl) {
+    document.querySelectorAll<HTMLAnchorElement>('[data-store-cta]').forEach((a) => {
+      a.href = storeUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    });
+  }
+
+  // Barre mobile : visible quand le bouton du haut et la section de téléchargement sont hors de l'écran.
+  const sticky = document.querySelector<HTMLElement>('.sticky-cta');
+  const heroCta = document.getElementById('cta-hero-store');
+  const finalCta = document.getElementById('telecharger');
+  if (sticky && heroCta && finalCta && 'IntersectionObserver' in window) {
+    const seen = new Map<Element, boolean>([[heroCta, true], [finalCta, false]]);
+    const update = () => {
+      const show = !seen.get(heroCta) && !seen.get(finalCta);
+      sticky.classList.toggle('is-visible', show);
+      sticky.setAttribute('aria-hidden', String(!show));
+      sticky.querySelector('a')?.setAttribute('tabindex', show ? '0' : '-1');
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen.set(e.target, e.isIntersecting));
+      update();
+    });
+    io.observe(heroCta);
+    io.observe(finalCta);
+  }
+
   const video = document.querySelector<HTMLVideoElement>('.phone-video');
   const soundBtn = document.querySelector<HTMLButtonElement>('.video-sound');
   if (video && soundBtn) {
@@ -360,6 +408,23 @@ const faq = [
   .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
   .hero-content > p { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 520px; }
   .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-price { display: inline-flex; align-items: baseline; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 10px 18px; margin-bottom: 20px; }
+  .hero-price-from, .hero-price-unit { font-size: 16px; color: #cbd5e1; font-weight: 600; }
+  .hero-price-amount { font-size: 34px; font-weight: 800; color: white; letter-spacing: -0.02em; line-height: 1; }
+  .hero-cta-note { font-size: 14px !important; line-height: 1.55 !important; color: #94a3b8 !important; margin: 14px 0 0 !important; max-width: 460px; }
+
+  /* Barre mobile */
+  .sticky-cta { display: none; }
+  @media (max-width: 768px) {
+    .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--navy); border-top: 1px solid rgba(255,255,255,0.12); box-shadow: 0 -8px 24px rgba(0,0,0,0.25); transform: translateY(110%); transition: transform 0.25s ease; }
+    .sticky-cta.is-visible { transform: translateY(0); }
+    .sticky-cta-price { display: flex; flex-direction: column; line-height: 1.2; }
+    .sticky-cta-price strong { color: white; font-size: 17px; font-weight: 800; }
+    .sticky-cta-price span { color: #94a3b8; font-size: 12px; }
+    .sticky-cta .btn-primary { padding: 12px 16px; font-size: 15px; white-space: nowrap; }
+    /* Sur cette page, la barre remplace le bouton flottant « Quelle sécurité pour moi ? » */
+    :global(.diag-fab) { display: none !important; }
+  }
 
   .hero-visual { display: flex; justify-content: center; }
   .hero-video { position: relative; width: 100%; max-width: 300px; }
