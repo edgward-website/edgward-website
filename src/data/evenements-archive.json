@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-20T20:29:07.557Z",
-  "total": 603,
+  "compileLe": "2026-12-21T19:43:38.892Z",
+  "total": 607,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7237,6 +7237,54 @@
       "heure": "20 déc. 10:44",
       "source": "Tribune de Genève",
       "dateVue": "2026-12-20T15:36:36.496Z"
+    },
+    {
+      "titre": "Piétonne mortellement percutée par un camion",
+      "resume": "Une piétonne a perdu la vie après avoir été percutée par un poids lourd. Les circonstances de l'accident font l'objet d'une enquête.",
+      "commune": "Avully",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.078,
+      "lat": 46.148,
+      "heure": "21 déc. 16:14",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-21T19:43:38.892Z"
+    },
+    {
+      "titre": "Collision entre le tram et une voiture",
+      "resume": "Le nouveau tram lausannois est entré en collision avec une voiture près d'un arrêt. L'incident n'a fait aucun blessé mais a provoqué des dégâts matériels et interrompu la ligne.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.633,
+      "lat": 46.519,
+      "heure": "21 déc. 15:12",
+      "source": "24 Heures",
+      "dateVue": "2026-12-21T19:43:38.892Z"
+    },
+    {
+      "titre": "Sortie de route mortelle",
+      "resume": "Un automobiliste nonagénaire a perdu la vie dans une sortie de route. Une enquête a été ouverte pour déterminer les causes de l'accident.",
+      "commune": "Ried bei Kerzers",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 7.186,
+      "lat": 46.995,
+      "heure": "21 déc. 18:37",
+      "source": "FR.ch",
+      "dateVue": "2026-12-21T19:43:38.892Z"
+    },
+    {
+      "titre": "Série de cambriolages dans une région",
+      "resume": "Plusieurs cambriolages, certains en pleine journée, inquiètent les habitants d'une région lémanique qui réclament davantage de présence policière.",
+      "commune": "Coppet",
+      "canton": "VD",
+      "categorie": "cambriolage",
+      "lon": 6.197,
+      "lat": 46.317,
+      "heure": "19 déc. 06:57",
+      "source": "Blick",
+      "dateVue": "2026-12-21T19:43:38.892Z"
     }
   ]
 }
