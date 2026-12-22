@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-22T17:27:42.031Z",
-  "total": 612,
+  "compileLe": "2026-12-22T21:49:37.227Z",
+  "total": 613,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7345,6 +7345,18 @@
       "heure": "21 déc. 18:33",
       "source": "Frapp",
       "dateVue": "2026-12-22T17:27:42.031Z"
+    },
+    {
+      "titre": "Cambriolage d'une boutique",
+      "resume": "Une boutique spécialisée dans l'achat d'or a été cambriolée au Grand-Saconnex.",
+      "commune": "Grand-Saconnex",
+      "canton": "GE",
+      "categorie": "cambriolage",
+      "lon": 6.122,
+      "lat": 46.231,
+      "heure": "22 déc. 14:38",
+      "source": "24 Heures",
+      "dateVue": "2026-12-22T21:49:37.227Z"
     }
   ]
 }
