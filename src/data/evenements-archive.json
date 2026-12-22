@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-21T19:43:38.892Z",
-  "total": 607,
+  "compileLe": "2026-12-22T17:27:42.031Z",
+  "total": 612,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7285,6 +7285,66 @@
       "heure": "19 déc. 06:57",
       "source": "Blick",
       "dateVue": "2026-12-21T19:43:38.892Z"
+    },
+    {
+      "titre": "Vol de données de clients Rolex",
+      "resume": "Des données de clients de l'horloger genevois ont été dérobées lors d'une cyberattaque.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "21 déc. 11:20",
+      "source": "rts.ch",
+      "dateVue": "2026-12-22T17:27:42.031Z"
+    },
+    {
+      "titre": "Cyberattaque contre une assurance vaudoise",
+      "resume": "Une compagnie d'assurance basée dans le canton de Vaud a été victime d'une cyberattaque ayant compromis des données.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "cyber",
+      "lon": 6.63,
+      "lat": 46.52,
+      "heure": "21 déc. 09:00",
+      "source": "Watson",
+      "dateVue": "2026-12-22T17:27:42.031Z"
+    },
+    {
+      "titre": "Homme armé interpellé au Locle",
+      "resume": "Un homme muni d'une arme blanche s'est rendu à la police après plusieurs heures de négociation.",
+      "commune": "Le Locle",
+      "canton": "NE",
+      "categorie": "ordre",
+      "lon": 6.75,
+      "lat": 47.06,
+      "heure": "22 déc. 09:59",
+      "source": "La Télé",
+      "dateVue": "2026-12-22T17:27:42.031Z"
+    },
+    {
+      "titre": "Incendie d'un chalet de prévention à Lausanne",
+      "resume": "Un incendie a rendu inutilisable le chalet de prévention de la police municipale installé sur un marché de Noël.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 6.63,
+      "lat": 46.52,
+      "heure": "22 déc. 08:00",
+      "source": "La Radio Plus",
+      "dateVue": "2026-12-22T17:27:42.031Z"
+    },
+    {
+      "titre": "Cambriolage d'un restaurant à Bulle",
+      "resume": "Un restaurant a été la cible d'un cambriolage.",
+      "commune": "Bulle",
+      "canton": "FR",
+      "categorie": "cambriolage",
+      "lon": 7.06,
+      "lat": 46.62,
+      "heure": "21 déc. 18:33",
+      "source": "Frapp",
+      "dateVue": "2026-12-22T17:27:42.031Z"
     }
   ]
 }
