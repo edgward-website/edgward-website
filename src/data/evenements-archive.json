@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-22T21:49:37.227Z",
-  "total": 613,
+  "compileLe": "2026-12-23T17:06:54.024Z",
+  "total": 616,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7357,6 +7357,42 @@
       "heure": "22 déc. 14:38",
       "source": "24 Heures",
       "dateVue": "2026-12-22T21:49:37.227Z"
+    },
+    {
+      "titre": "Cyberattaque contre des enseignes d'optique",
+      "resume": "Les chaines d'optique Visilab, McOptic et Linsenmax ont ete victimes d'une cyberattaque. Des donnees personnelles de clients ont ete exposees.",
+      "commune": "Meyrin",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.08,
+      "lat": 46.23,
+      "heure": "23 dec. 14:46",
+      "source": "Le Temps",
+      "dateVue": "2026-12-23T17:06:54.024Z"
+    },
+    {
+      "titre": "Cyberattaque chez un prestataire valaisan",
+      "resume": "Une cyberattaque visant un prestataire informatique valaisan a expose les donnees de nombreuses organisations et collectivites, dont la commune de Liddes.",
+      "commune": "Liddes",
+      "canton": "VS",
+      "categorie": "cyber",
+      "lon": 7.187,
+      "lat": 45.994,
+      "heure": "22 dec. 18:00",
+      "source": "Le Nouvelliste",
+      "dateVue": "2026-12-23T17:06:54.024Z"
+    },
+    {
+      "titre": "Incendie d'un immeuble d'habitation",
+      "resume": "Un immeuble d'habitation a pris feu a Cudrefin.",
+      "commune": "Cudrefin",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 7.019,
+      "lat": 46.956,
+      "heure": "23 dec. 10:25",
+      "source": "Frapp",
+      "dateVue": "2026-12-23T17:06:54.024Z"
     }
   ]
 }
