@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-23T21:50:58.666Z",
-  "total": 616,
+  "compileLe": "2026-12-24T17:07:18.738Z",
+  "total": 620,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7393,6 +7393,54 @@
       "heure": "23 dec. 10:25",
       "source": "Frapp",
       "dateVue": "2026-12-23T17:06:54.024Z"
+    },
+    {
+      "titre": "Vol à proximité d'un bancomat",
+      "resume": "Une personne a été détroussée devant un distributeur automatique en pleine ville. Une enquête a été ouverte.",
+      "commune": "Delémont",
+      "canton": "JU",
+      "categorie": "agression",
+      "lon": 7.3447,
+      "lat": 47.3667,
+      "heure": "24 déc. 18:00",
+      "source": "Watson",
+      "dateVue": "2026-12-24T17:07:18.738Z"
+    },
+    {
+      "titre": "Personne disparue retrouvée sans vie",
+      "resume": "Portée disparue depuis trois semaines, une personne a été retrouvée décédée. L'avis de disparition a été révoqué par la police.",
+      "commune": "Sion",
+      "canton": "VS",
+      "categorie": "disparition",
+      "lon": 7.359,
+      "lat": 46.231,
+      "heure": "24 déc. 07:15",
+      "source": "Police cantonale valaisanne",
+      "dateVue": "2026-12-24T17:07:18.738Z"
+    },
+    {
+      "titre": "Home-jacking suivi de deux arrestations",
+      "resume": "Après l'intrusion violente dans un domicile, deux personnes ont été interpellées. La victime a témoigné.",
+      "commune": "Onex",
+      "canton": "GE",
+      "categorie": "cambriolage",
+      "lon": 6.102,
+      "lat": 46.184,
+      "heure": "22 déc. 07:00",
+      "source": "Tribune de Genève",
+      "dateVue": "2026-12-24T17:07:18.738Z"
+    },
+    {
+      "titre": "Cyberattaque contre des remontées mécaniques",
+      "resume": "Les remontées mécaniques d'une station ont été à leur tour visées par une cyberattaque.",
+      "commune": "Zermatt",
+      "canton": "VS",
+      "categorie": "cyber",
+      "lon": 7.748,
+      "lat": 46.02,
+      "heure": "23 déc. 14:19",
+      "source": "Le Nouvelliste",
+      "dateVue": "2026-12-24T17:07:18.738Z"
     }
   ]
 }
