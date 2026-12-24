@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-24T17:07:18.738Z",
-  "total": 620,
+  "compileLe": "2026-12-24T21:51:55.072Z",
+  "total": 621,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7441,6 +7441,18 @@
       "heure": "23 déc. 14:19",
       "source": "Le Nouvelliste",
       "dateVue": "2026-12-24T17:07:18.738Z"
+    },
+    {
+      "titre": "Incendie dans un hôpital provoqué par une cigarette",
+      "resume": "Un départ de feu lié à une cigarette s'est déclaré dans un établissement hospitalier.",
+      "commune": "Delémont",
+      "canton": "JU",
+      "categorie": "incendie",
+      "lon": 7.343,
+      "lat": 47.366,
+      "heure": "22 déc. 17:28",
+      "source": "24 Heures",
+      "dateVue": "2026-12-24T21:51:55.072Z"
     }
   ]
 }
