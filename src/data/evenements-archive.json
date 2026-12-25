@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-25T17:08:44.503Z",
-  "total": 624,
+  "compileLe": "2026-12-25T21:51:02.101Z",
+  "total": 625,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7489,6 +7489,18 @@
       "heure": "23 déc. 13:10",
       "source": "SWI swissinfo.ch",
       "dateVue": "2026-12-25T17:08:44.503Z"
+    },
+    {
+      "titre": "Voiture dans la Thièle",
+      "resume": "Un véhicule a glissé dans le cours d'eau de la Thièle le soir du réveillon.",
+      "commune": "Yverdon-les-Bains",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.6411,
+      "lat": 46.7785,
+      "heure": "24 déc. 23:00",
+      "source": "24 Heures",
+      "dateVue": "2026-12-25T21:51:02.101Z"
     }
   ]
 }
