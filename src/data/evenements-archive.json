@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-24T21:51:55.072Z",
-  "total": 621,
+  "compileLe": "2026-12-25T17:08:44.503Z",
+  "total": 624,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7453,6 +7453,42 @@
       "heure": "22 déc. 17:28",
       "source": "24 Heures",
       "dateVue": "2026-12-24T21:51:55.072Z"
+    },
+    {
+      "titre": "Accident mortel de moto",
+      "resume": "Un motocycliste a perdu la vie lors d'un accident survenu durant un dépassement.",
+      "commune": "Collonge-Bellerive",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.21,
+      "lat": 46.26,
+      "heure": "25 déc. 17:51",
+      "source": "20 Minuten",
+      "dateVue": "2026-12-25T17:08:44.503Z"
+    },
+    {
+      "titre": "Vitrine de boutique forcée",
+      "resume": "Des individus ont défoncé la vitrine d'un commerce de luxe durant la nuit de Noël.",
+      "commune": "Nyon",
+      "canton": "VD",
+      "categorie": "cambriolage",
+      "lon": 6.238,
+      "lat": 46.383,
+      "heure": "25 déc. 14:32",
+      "source": "Watson",
+      "dateVue": "2026-12-25T17:08:44.503Z"
+    },
+    {
+      "titre": "Cyberattaque contre un opticien",
+      "resume": "Des données de clients ont été exposées à la suite d'une cyberattaque visant une enseigne d'optique.",
+      "commune": "Lancy",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.11,
+      "lat": 46.19,
+      "heure": "23 déc. 13:10",
+      "source": "SWI swissinfo.ch",
+      "dateVue": "2026-12-25T17:08:44.503Z"
     }
   ]
 }
