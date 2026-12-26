@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-25T21:51:02.101Z",
-  "total": 625,
+  "compileLe": "2026-12-26T16:06:43.128Z",
+  "total": 628,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7501,6 +7501,42 @@
       "heure": "24 déc. 23:00",
       "source": "24 Heures",
       "dateVue": "2026-12-25T21:51:02.101Z"
+    },
+    {
+      "titre": "Avalanche mortelle à Evionnaz",
+      "resume": "Un skieur-alpiniste a perdu la vie dans une avalanche. Une enquête est en cours.",
+      "commune": "Evionnaz",
+      "canton": "VS",
+      "categorie": "accident",
+      "lon": 7.019,
+      "lat": 46.182,
+      "heure": "26 déc. 17:01",
+      "source": "policevalais.ch",
+      "dateVue": "2026-12-26T16:06:43.128Z"
+    },
+    {
+      "titre": "Plusieurs accidents de la route durant les fêtes",
+      "resume": "Quatre accidents de la circulation ont été recensés dans le canton durant la période de Noël.",
+      "commune": "Fribourg",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 7.161,
+      "lat": 46.806,
+      "heure": "26 déc. 10:32",
+      "source": "Frapp",
+      "dateVue": "2026-12-26T16:06:43.128Z"
+    },
+    {
+      "titre": "Septuagénaire disparu retrouvé sans vie",
+      "resume": "Un homme porté disparu depuis trois semaines en Valais a été retrouvé décédé près d'Evionnaz. L'avis de disparition a été révoqué.",
+      "commune": "Evionnaz",
+      "canton": "VS",
+      "categorie": "disparition",
+      "lon": 7.019,
+      "lat": 46.182,
+      "heure": "24 déc. 07:15",
+      "source": "Police cantonale valaisanne",
+      "dateVue": "2026-12-26T16:06:43.128Z"
     }
   ]
 }
