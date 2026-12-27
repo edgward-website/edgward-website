@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-27T16:51:47.262Z",
-  "total": 630,
+  "compileLe": "2026-12-27T21:15:47.682Z",
+  "total": 631,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7561,6 +7561,18 @@
       "heure": "25 déc. 09:00",
       "source": "Watson",
       "dateVue": "2026-12-27T16:51:47.262Z"
+    },
+    {
+      "titre": "Série de cambriolages durant les fêtes, un suspect interpellé",
+      "resume": "Plusieurs vols commis dans le canton de Vaud durant la période de Noël ont conduit à l'interpellation d'un suspect après une course-poursuite.",
+      "commune": "Yverdon-les-Bains",
+      "canton": "VD",
+      "categorie": "cambriolage",
+      "lon": 6.641,
+      "lat": 46.778,
+      "heure": "27 déc. 13:40",
+      "source": "rts.ch",
+      "dateVue": "2026-12-27T21:15:47.682Z"
     }
   ]
 }
