@@ -4,6 +4,7 @@ import SectionHeader from '../components/SectionHeader.astro';
 import FinalCTA from '../components/FinalCTA.astro';
 import BenefitsGrid from '../components/BenefitsGrid.astro';
 import LocalNextStep from '../components/LocalNextStep.astro';
+import EvenementsLocaux from '../components/EvenementsLocaux.astro';
 import Testimonials from '../components/Testimonials.astro';
 import PartnersGrid from '../components/PartnersGrid.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
@@ -126,7 +127,7 @@ const faq = [
 
 <Base
   title="Sécurité à Genève : alertes et intervention à la demande | Edgward"
-  description="Comprenez ce qui se passe près de chez vous à Genève et faites intervenir une patrouille à la demande. Alertes vérifiées et sécurité à la demande sur tout le canton."
+  description="Derniers événements de sécurité à Genève, chiffres officiels 2025 et patrouille à la demande dans tout le canton. Alertes gratuites, sans engagement."
 >
   <!-- HERO -->
   <section class="hero">
@@ -154,41 +155,7 @@ const faq = [
           </p>
         </div>
         <div class="hero-visual">
-          <div class="newsfeed-demo" aria-label="Exemple d'alertes à Genève">
-            <div class="demo-header">
-              <span class="demo-title">Alertes · Genève</span>
-              <span class="demo-radius">1 km</span>
-            </div>
-            <div class="demo-item demo-item--red">
-              <div class="demo-dot demo-dot--red"></div>
-              <div class="demo-content">
-                <strong>Cambriolage de cave signalé</strong>
-                <span>Eaux-Vives · il y a 35 min</span>
-              </div>
-              <a href="/alertes" class="demo-cta">Intervenir</a>
-            </div>
-            <div class="demo-item demo-item--orange">
-              <div class="demo-dot demo-dot--orange"></div>
-              <div class="demo-content">
-                <strong>Véhicule suspect</strong>
-                <span>Carouge · il y a 2h</span>
-              </div>
-            </div>
-            <div class="demo-item demo-item--yellow">
-              <div class="demo-dot demo-dot--yellow"></div>
-              <div class="demo-content">
-                <strong>Tentative d'intrusion</strong>
-                <span>Champel · il y a 4h</span>
-              </div>
-            </div>
-            <div class="demo-item">
-              <div class="demo-dot demo-dot--green"></div>
-              <div class="demo-content">
-                <strong>Patrouille passée ✓</strong>
-                <span>Plainpalais · il y a 6h</span>
-              </div>
-            </div>
-          </div>
+          <EvenementsLocaux titre="Canton de Genève" canton="GE" nomCanton="Genève" />
         </div>
       </div>
     </div>
@@ -309,23 +276,8 @@ const faq = [
   .hero-note a { color: var(--brand-light); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
   .hero-note a:hover { color: white; }
 
-  /* NEWSFEED DEMO */
+  /* DERNIERS EVENEMENTS (style dans EvenementsLocaux.astro) */
   .hero-visual { display: flex; align-items: center; justify-content: center; min-height: 380px; }
-  .newsfeed-demo { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 20px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; }
-  .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-  .demo-title { font-size: 13px; font-weight: 600; color: white; }
-  .demo-radius { font-size: 11px; color: var(--brand-light); background: var(--brand-soft); padding: 2px 8px; border-radius: 100px; font-weight: 600; border: 1px solid rgba(70,120,220,0.3); }
-  .demo-item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.06); }
-  .demo-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .demo-dot--red { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.6); }
-  .demo-dot--orange { background: #f97316; box-shadow: 0 0 6px rgba(249,115,22,0.6); }
-  .demo-dot--yellow { background: #eab308; }
-  .demo-dot--green { background: #22c55e; }
-  .demo-content { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-  .demo-content strong { font-size: 12px; color: white; font-weight: 600; }
-  .demo-content span { font-size: 10px; color: #94a3b8; }
-  .demo-cta { background: var(--brand); color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; padding: 4px 10px; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.2s ease; text-decoration: none; display: inline-block; }
-  .demo-cta:hover { background: var(--brand-dark); }
 
   .problem-section { background: white; }
   .solution-section { background: var(--soft); }

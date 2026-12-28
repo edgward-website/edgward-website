@@ -106,7 +106,7 @@ Quelques précautions valent la peine d'être rappelées.
 
 La leçon de ces bilans n'est pas de céder à l'inquiétude, mais de rester lucide : la tendance de fond, en Romandie, est à la hausse du cambriolage résidentiel, y compris dans les cantons où la criminalité générale baisse. La bonne nouvelle, c'est que ce risque-là est aussi l'un des plus faciles à réduire, parce que le cambrioleur d'occasion cherche la cible la plus simple et renonce vite dès qu'un logement paraît protégé ou occupé.
 
-Nous détaillons les gestes concrets dans notre [guide pour sécuriser son domicile sans gros budget](/blog/securiser-son-domicile-guide) et nos [cinq réflexes avant de partir](/blog/5-reflexes-securite-avant-les-vacances). Pour suivre ce qui se passe près de chez vous en temps réel - cambriolages en série, rôdeurs signalés -, le module d'[alertes et informations de sécurité](/alertes) d'Edgward est gratuit et couvre la Suisse romande.
+Nous détaillons les gestes concrets dans notre [guide pour sécuriser son domicile sans gros budget](/blog/securiser-son-domicile-guide) et nos [cinq réflexes avant de partir](/blog/5-reflexes-securite-avant-les-vacances). Pour suivre ce qui se passe près de chez vous en temps réel - cambriolages en série, rôdeurs signalés -, le module d'[alertes et informations de sécurité](/alertes) d'Edgward est gratuit et couvre la Suisse romande. Et si le pire arrive, voici [comment réagir face à un cambrioleur](/blog/comment-reagir-face-a-un-cambrioleur).
 
 Et pour le détail chiffré de votre canton, nous tenons à jour des pages dédiées à [Genève](/securite-geneve), [Vaud](/securite-vaud) et [Neuchâtel](/securite-neuchatel).
 

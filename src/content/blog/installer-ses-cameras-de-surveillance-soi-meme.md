@@ -1,8 +1,8 @@
 ---
 title: "Installer ses caméras de surveillance soi-même : le guide complet"
-seoTitle: "Installer ses caméras de surveillance soi-même"
+seoTitle: "Installation de caméra de surveillance chez soi : guide"
 date: 2026-07-19
-description: "Où placer ses caméras, caméras solaires, enregistrement local, cadre légal suisse : le guide pour installer sa vidéosurveillance soi-même, sans abonnement imposé - et connaître ses vraies limites."
+description: "Installer une caméra de surveillance chez soi en 7 étapes : emplacement, alimentation, pose extérieure, réglages et règles suisses à respecter."
 author: "Équipe Edgward"
 category: "Conseils"
 image: "/assets/blog/installation-cameras-diy-kit.jpg"
@@ -16,6 +16,18 @@ Installer ses caméras de surveillance soi-même n'a jamais été aussi accessib
 
 Cet article part du principe que vous avez déjà choisi votre matériel. Si ce n'est pas encore le cas, commencez par notre guide [comment choisir sa caméra de surveillance](/blog/comment-choisir-sa-camera-de-surveillance).
 
+## L'installation d'une caméra de surveillance en 7 étapes
+
+1. **Repérez les accès à couvrir** : porte d'entrée, garage, jardin, fenêtres du rez-de-chaussée.
+2. **Vérifiez le signal WiFi** à l'endroit exact de la pose, votre téléphone à la main.
+3. **Choisissez l'alimentation** : batterie, panneau solaire, prise ou câble réseau.
+4. **Testez l'angle avant de percer**, caméra tenue ou posée provisoirement, image en direct.
+5. **Fixez le support**, en hauteur et à l'abri de la pluie.
+6. **Réglez l'application** : mot de passe, détection de mouvement, enregistrement, micro.
+7. **Posez un panneau d'information** visible avant d'entrer dans le champ de la caméra.
+
+Chaque étape est détaillée ci-dessous.
+
 ## 1. Placez vos caméras avant de percer
 
 C'est l'étape que tout le monde bâcle, et c'est la plus importante. Avant de sortir la perceuse, repérez les points d'entrée à couvrir en priorité : porte principale, portail, allée, porte de garage, fenêtres accessibles depuis l'extérieur. Une caméra bien placée sur un point d'entrée vaut mieux que trois caméras qui filment le vide.
@@ -27,6 +39,19 @@ Quelques règles simples :
 - **À couvert** si possible (sous un avant-toit), pour limiter la pluie sur l'objectif et les toiles d'araignée attirées par l'infrarouge la nuit.
 
 Astuce : posez la caméra provisoirement et regardez l'image en direct sur votre téléphone avant de fixer quoi que ce soit. Vous ajusterez l'angle en deux minutes plutôt qu'en reperçant.
+
+### Où installer une caméra selon votre logement
+
+- **Maison** : commencez par l'entrée principale, puis l'accès le moins visible depuis la rue, souvent le jardin ou l'arrière. Pensez aussi au sous-sol : un [saut-de-loup](/blog/cambriolage-saut-de-loup-securiser) est un point d'entrée discret.
+- **Appartement** : une caméra intérieure tournée vers la porte d'entrée, côté logement, couvre l'essentiel sans filmer le palier.
+- **Commerce** : l'entrée, la caisse et l'accès de livraison. Si des employés travaillent dans le champ, renseignez-vous d'abord sur les règles propres aux lieux de travail.
+
+### Pose en extérieur : les points à vérifier
+
+- L'indice de protection de la caméra (**IP65** ou **IP66**) pour la pluie et la poussière.
+- La température minimale indiquée par le fabricant, si vous habitez en altitude.
+- Un support et des chevilles adaptés à la façade : béton, brique, bois ou isolation périphérique ne se percent pas de la même façon.
+- Le passage du câble, qui doit être protégé et hors d'atteinte. Pour toute intervention sur l'installation électrique elle-même, faites appel à un électricien.
 
 ## 2. Alimentation et réseau : filaire, batterie ou solaire
 
@@ -53,7 +78,7 @@ Une fois posée, la caméra n'est pas encore opérationnelle. Prenez le temps de
 - **Vérifier la vision nocturne** en conditions réelles, de nuit : c'est là que la plupart des incidents se produisent.
 - **Mettre à jour le firmware** depuis l'application du fabricant.
 
-## 4. Ce que la loi suisse autorise (et interdit)
+## 4. Installer une caméra devant chez soi : ce que la loi suisse autorise
 
 Point souvent ignoré, et pourtant essentiel. Que vous habitiez à Genève, dans le canton de Vaud, à Neuchâtel ou en Valais, la même règle s'applique : vous pouvez filmer **votre propre propriété privée**. En revanche, vous ne pouvez pas filmer :
 
@@ -61,7 +86,16 @@ Point souvent ignoré, et pourtant essentiel. Que vous habitiez à Genève, dans
 - **la propriété du voisin** (jardin, fenêtres, entrée),
 - **les parties communes** d'un immeuble sans l'accord des autres occupants.
 
-Concrètement, orientez vos caméras vers vos propres accès, pas vers la voie publique ou chez le voisin. Si une zone commune est concernée, l'affichage d'un panneau signalant la vidéosurveillance et l'information des personnes filmées sont requis. En cas de doute, la protection des données prend le dessus : mieux vaut restreindre le champ de vision que risquer un litige.
+Concrètement, orientez vos caméras vers vos propres accès, pas vers la voie publique ou chez le voisin. En cas de doute, mieux vaut restreindre le champ de vision que risquer un litige.
+
+Le [Préposé fédéral à la protection des données](https://www.edoeb.admin.ch/fr/videosurveillance-effectuee-par-des-particuliers) pose quatre autres règles pour les particuliers :
+
+- **Informer** : un panneau bien visible doit prévenir les personnes avant qu'elles entrent dans le champ de la caméra. Il indique aussi qui est responsable de la caméra, si ce n'est pas évident.
+- **Effacer** : les images ne se gardent que le temps nécessaire, soit en règle générale 24 heures. Réglez l'effacement automatique en conséquence.
+- **Couper le son** : si la caméra a un micro intégré, vérifiez avant la pose qu'il peut être désactivé.
+- **Ne pas publier** : diffuser les images suppose l'accord des personnes filmées. Celles d'une infraction se remettent à la police, pas aux réseaux sociaux.
+
+Bonne nouvelle en revanche : aucune autorisation n'est à demander au Préposé pour surveiller votre propre propriété. Si vous êtes locataire ou copropriétaire, parlez-en d'abord à la régie ou à l'administrateur.
 
 Ce panneau « site sous vidéosurveillance » a d'ailleurs un double intérêt : il vous met en règle, et il dissuade. Un cambrioleur qui repère une caméra et une signalétique visible préfère souvent passer son chemin.
 
@@ -74,7 +108,7 @@ Ce panneau « site sous vidéosurveillance » a d'ailleurs un double intérêt :
 
 Votre installation est en place, bien réglée, conforme. Reste la question que le DIY ne résout pas : **quand l'alerte tombe à 3 heures du matin, qui va vérifier sur place ?**
 
-C'est la limite de toute vidéosurveillance, aussi bien installée soit-elle. Une caméra enregistre et vous notifie, mais elle ne franchit pas la porte, ne fait pas fuir un intrus, ne rassure pas un voisin. Vous vous retrouvez seul devant une image suspecte, à hésiter entre vous déplacer vous-même en pleine nuit ou appeler sans savoir si c'est justifié.
+C'est la limite de toute vidéosurveillance, aussi bien installée soit-elle. Une caméra enregistre et vous notifie, mais elle ne franchit pas la porte, ne fait pas fuir un intrus, ne rassure pas un voisin. Vous vous retrouvez seul devant une image suspecte, à hésiter entre vous déplacer vous-même en pleine nuit ou appeler sans savoir si c'est justifié. Si vous voyez quelqu'un entrer chez vous, appelez le 117 et suivez nos conseils pour [réagir face à un cambrioleur](/blog/comment-reagir-face-a-un-cambrioleur). Pour tout le reste, voyez [qui peut intervenir après une alerte caméra](/intervention-apres-alerte-camera).
 
 C'est exactement là qu'Edgward complète votre installation DIY. Un doute, une alerte, une image suspecte sur votre application : vous commandez une intervention en quelques secondes, et un agent partenaire certifié se rend sur place pour vérifier. En Suisse romande - Genève, Vaud, Neuchâtel, Valais - les entreprises de sécurité disponibles autour de votre adresse annoncent leur délai estimé avant que vous confirmiez. Vous gardez l'installation que vous avez montée vous-même ; Edgward y ajoute la seule chose qu'une caméra ne pourra jamais faire : agir.
 
@@ -95,6 +129,12 @@ Non, pas obligatoirement. Avec une carte mémoire ou un hub d'enregistrement loc
 
 **Une caméra solaire fonctionne-t-elle vraiment toute l'année en Suisse ?**
 Oui, à condition de bien orienter le panneau (plein sud, sans ombre) et de choisir un modèle avec une bonne autonomie de batterie. Même en hiver romand, quelques heures de lumière suffisent généralement à maintenir la charge.
+
+**Combien de temps peut-on conserver les images ?**
+Le temps nécessaire au but poursuivi, soit en règle générale 24 heures selon le Préposé fédéral à la protection des données.
+
+**Faut-il un panneau si je filme seulement mon terrain ?**
+Oui. Les personnes doivent être informées avant d'entrer dans le champ de la caméra, par un panneau bien visible.
 
 **Ai-je le droit de filmer la rue ou mon voisin ?**
 Non. En Suisse, vous ne pouvez filmer que votre propre propriété privée. Le domaine public, la propriété du voisin et les parties communes sont exclus du champ de vos caméras.

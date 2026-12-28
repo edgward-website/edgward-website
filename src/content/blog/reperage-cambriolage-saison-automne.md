@@ -122,7 +122,7 @@ La campagne romande tient en cinq conseils : fermer portes et fenêtres même lo
 
 **Ne pas signaler ses absences en ligne.** Une soirée ou un week-end annoncés publiquement sur les réseaux sociaux valent une boîte aux lettres qui déborde.
 
-Nous détaillons l'ensemble des mesures, y compris celles qui ne demandent aucun investissement, dans notre [guide pour sécuriser son domicile](/blog/securiser-son-domicile-guide). Et pour le contexte chiffré de votre canton, notre [bilan des cambriolages 2025 en Suisse romande](/blog/cambriolages-suisse-romande-2025) donne le détail canton par canton.
+Nous détaillons l'ensemble des mesures, y compris celles qui ne demandent aucun investissement, dans notre [guide pour sécuriser son domicile](/blog/securiser-son-domicile-guide). Et pour le contexte chiffré de votre canton, notre [bilan des cambriolages 2025 en Suisse romande](/blog/cambriolages-suisse-romande-2025) donne le détail canton par canton. Enfin, mieux vaut savoir à l'avance [comment réagir face à un cambrioleur](/blog/comment-reagir-face-a-un-cambrioleur).
 
 ## Un sujet qui se joue à l'échelle du quartier
 

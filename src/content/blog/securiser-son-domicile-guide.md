@@ -25,7 +25,7 @@ Un boîtier à clés (code key box) vous permet de donner accès à votre domici
 
 ## 4. Dissuadez les intrus
 
-Dissuadez les éventuels intrus par une présence visible de certains éléments de sécurité, que ce soit par la présence de caméras, de spots lumineux à détection de mouvement ou de pancartes “site surveillé” ou “vidéosurveillance” (disponibles grâcieusement pour les abonnés Edgward).
+Dissuadez les éventuels intrus par une présence visible de certains éléments de sécurité, que ce soit par la présence de caméras, de spots lumineux à détection de mouvement ou de pancartes “site surveillé” ou “vidéosurveillance” (disponibles gracieusement pour les abonnés Edgward). Pour la pose, suivez notre guide d'[installation d'une caméra de surveillance](/blog/installer-ses-cameras-de-surveillance-soi-meme).
 
 ## 5. Sachez à qui vous adresser en cas de doute
 

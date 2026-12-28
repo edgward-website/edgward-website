@@ -38,7 +38,7 @@ Entre « tout va bien » et « c'est une urgence, j'appelle les secours », il e
 - Vous partez en vacances et personne ne peut passer vérifier la maison.
 - Un rôdeur tourne autour de la propriété, sans avoir rien commis.
 - Une personne insistante attend devant chez vous et vous met mal à l'aise.
-- Vous entendez du bruit la nuit et vous n'osez pas aller voir.
+- Vous entendez du bruit la nuit et vous n'osez pas aller voir. Si quelqu'un est entré, ce n'est plus un doute : appelez le 117 et suivez ces conseils pour [réagir face à un cambrioleur](/blog/comment-reagir-face-a-un-cambrioleur).
 
 Dans aucun de ces cas vous n'avez envie de mobiliser la police pour « rien ». Mais dans aucun de ces cas non plus vous n'avez envie de rester seul avec votre inquiétude. C'est exactement cette zone que la sécurité privée est faite pour couvrir.
 

@@ -25,7 +25,7 @@ Le problème, quand on est en vacances, c'est l'aveuglement : si quelque chose s
 
 Le module **Edgward Alerte** surveille en continu les incidents de sécurité signalés dans toute la Suisse romande - Genève, Vaud, Valais, Neuchâtel et Fribourg - à partir de dizaines de sources locales fiables. Concrètement, vous savez à tout moment s'il existe un risque autour de votre lieu protégé - cambriolages signalés dans le quartier, rôdeurs, série d'effractions dans le secteur.
 
-Depuis une terrasse en Grèce ou un chalet à la montagne, vous ouvrez l'application et vous voyez immédiatement la situation autour de votre adresse. Plus besoin d'attendre un appel inquiet ou de découvrir le problème au retour : l'information vient à vous, en temps réel.
+Depuis une terrasse en Grèce ou un chalet à la montagne, vous ouvrez l'application et vous voyez immédiatement la situation autour de votre adresse. Plus besoin d'attendre un appel inquiet ou de découvrir le problème au retour : l'information vient à vous, en temps réel. Pour garder aussi un œil sur l'intérieur, une caméra suffit : voici comment [l'installer soi-même](/blog/installer-ses-cameras-de-surveillance-soi-meme).
 
 [Découvrir le module Edgward Alerte →](/alertes)
 
