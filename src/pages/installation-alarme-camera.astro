@@ -1,0 +1,194 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import ContactForm from '../components/ContactForm.astro';
+
+const lien = (href: string, texte: string) => `<a href="${href}" style="color: var(--brand); font-weight: 600;">${texte}</a>`;
+
+const faq = [
+  {
+    question: "Combien coûte une alarme ou une vidéosurveillance installée chez soi ?",
+    answer: "Pour un système en autosurveillance installé, comptez généralement entre CHF 800.- et 2000.-. Le montant dépend surtout du nombre d'accès à couvrir et du logement. Un système relié à une centrale fait l'objet d'une offre de l'un de nos partenaires.",
+  },
+  {
+    question: "Qu'est-ce que l'autosurveillance ?",
+    answer: "C'est vous qui recevez les alertes, directement sur votre téléphone, sans passer par une centrale. Vous regardez les images et vous décidez de la suite : ne rien faire, appeler la police au 117 si une intrusion est en cours, ou demander l'intervention d'un agent s'il reste un doute.",
+  },
+  {
+    question: "Autosurveillance ou alarme reliée à une centrale : que choisir ?",
+    answer: "L'autosurveillance convient si vous pouvez consulter votre téléphone et réagir vous-même. Une centrale est préférable si vous êtes souvent injoignable, si votre assurance l'exige ou si les valeurs à protéger le justifient. Dans ce cas, nous vous mettons en relation avec un partenaire agréé.",
+  },
+  {
+    question: "Puis-je installer le système moi-même ?",
+    answer: `Oui. Si vous êtes à l'aise avec une perceuse et une application, nous vous aidons à choisir le matériel et les emplacements, et vous faites la pose. Notre guide explique comment ${lien('/blog/installer-ses-cameras-de-surveillance-soi-meme', 'installer ses caméras soi-même')}.`,
+  },
+  {
+    question: "La police se déplace-t-elle quand une alarme sonne ?",
+    answer: "Pas automatiquement. Dans le canton de Vaud, la police cantonale indique qu'il n'existe pas de droit à son intervention sur le seul déclenchement d'une alarme : il faut d'abord vérifier ce qui se passe, par l'image ou le son, ou sur place si le doute subsiste. Un déplacement pour une fausse alarme y est facturé dès CHF 700.-, hors TVA. En cas d'intrusion en cours, appelez toujours le 117.",
+  },
+  {
+    question: "Que peut filmer ma caméra ?",
+    answer: "En règle générale, votre propriété, pas la rue ni le terrain du voisin. Les personnes filmées doivent aussi être informées, par exemple par un panneau visible. Nous tenons compte de ces points au moment de choisir les emplacements.",
+  },
+  {
+    question: "Faut-il du matériel pour utiliser Edgward ?",
+    answer: "Non. L'application fonctionne sans aucun équipement : vous recevez les alertes de votre quartier et vous pouvez demander une intervention. L'installation est une option, pour ceux qui souhaitent s'équiper.",
+  },
+  {
+    question: "Dans quelles régions installez-vous ?",
+    answer: `Nous accompagnons les installations dans toute la Suisse romande. L'intervention d'un agent à la demande dépend, elle, des sociétés partenaires présentes dans votre secteur : consultez ${lien('/edgward-en-suisse', 'notre couverture')}.`,
+  },
+];
+---
+
+<Base
+  title="Installation alarme et caméra à domicile | Edgward"
+  description="Alarme et caméras de surveillance à domicile en Suisse romande : diagnostic, choix du matériel et installation. En général de CHF 800.- à 2000.- installé."
+  ogImage="/assets/installation/pose-camera-edgward.jpg"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>Une alarme et des caméras <em>adaptées à votre logement</em></h1>
+        <p>Nous regardons avec vous ce qui mérite d'être protégé, puis nous vous aidons à vous équiper simplement. Partout en Suisse romande.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-primary">Demander un diagnostic</a>
+          <a href="#prix" class="btn-secondary">Voir les prix</a>
+        </div>
+      </div>
+      <img src="/assets/installation/pose-camera-edgward.jpg" alt="Un collaborateur Edgward fixe une caméra et son panneau solaire sous un avant-toit" width="900" height="1125" loading="eager">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader title="Comment <em>ça se passe</em>" />
+      <ol class="etapes">
+        <li>
+          <h3>Le diagnostic</h3>
+          <p>Portes, fenêtres, jardin, garage, habitudes : nous repérons les points faibles de votre logement et ce qui suffit à les couvrir. Parfois, une meilleure serrure ou un éclairage passe avant la caméra.</p>
+        </li>
+        <li>
+          <h3>L'installation</h3>
+          <p>Nous proposons un matériel simple et économique, choisissons les emplacements avec vous et réglons les alertes sur votre téléphone.</p>
+        </li>
+        <li>
+          <h3>Et quand ça sonne</h3>
+          <p>Vous regardez les images. S'il reste un doute et que vous êtes loin, vous pouvez <a href="/intervention-apres-alerte-camera">demander à un agent partenaire d'aller vérifier</a> depuis l'application Edgward.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container duo">
+      <img src="/assets/installation/camera-solaire-toit.jpg" alt="Caméra de surveillance alimentée par un panneau solaire, fixée sous le toit d'une villa" width="900" height="1125" loading="lazy">
+      <div class="texte">
+        <h2>Trois façons de <em>s'équiper</em></h2>
+        <h3>Nous installons</h3>
+        <p>Un système en autosurveillance, posé et réglé. Les alertes arrivent chez vous, sans contrat de télésurveillance.</p>
+        <h3>Vous installez, nous vous guidons</h3>
+        <p>Vous préférez bricoler ? Nous vous aidons à choisir le bon matériel et les bons emplacements, et vous posez vous-même.</p>
+        <h3>Un partenaire agréé prend le relais</h3>
+        <p>Pour une alarme reliée à une centrale ou un système plus complexe, nous vous mettons en relation avec un partenaire agréé.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container duo duo--inverse">
+      <div class="texte">
+        <h2>Selon votre <em>logement</em></h2>
+        <h3>Appartement</h3>
+        <p>La porte palière est souvent l'accès principal. Au rez-de-chaussée, le balcon et les fenêtres comptent autant. Si vous êtes locataire, on privilégie ce qui se pose sans percer.</p>
+        <h3>Villa</h3>
+        <p>On regarde les accès peu visibles : porte de jardin, terrasse, garage, sauts-de-loup. Une caméra solaire évite de tirer des câbles.</p>
+        <h3>Résidence secondaire</h3>
+        <p>La question est surtout : qui va voir sur place quand l'alerte tombe ? On y répond avant de choisir le matériel, en vérifiant aussi la connexion internet.</p>
+      </div>
+      <img src="/assets/installation/valise-materiel-cameras.jpg" alt="Valise de matériel Edgward ouverte avec plusieurs caméras prêtes à être posées" width="900" height="1035" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section prix" id="prix">
+    <div class="container">
+      <h2>Entre CHF 800.- et 2000.-, <em>installé</em></h2>
+      <p>C'est ce que coûte généralement un système en autosurveillance, installation comprise. Le montant dépend du logement et du nombre d'accès à couvrir.</p>
+      <a href="#contact" class="btn-primary">Demander un diagnostic</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container duo">
+      <img src="/assets/installation/panneau-videosurveillance-portail.jpg" alt="Panneau « Site sous vidéo surveillance » Edgward fixé sur un portail" width="900" height="1125" loading="lazy">
+      <div class="texte">
+        <h2>Une alarme prévient. <em>Quelqu'un doit aller voir.</em></h2>
+        <p>Dans le canton de Vaud, la police ne se déplace pas sur le seul déclenchement d'une alarme : il faut d'abord vérifier que l'alerte est réelle. Un déplacement pour une fausse alarme est facturé <strong>dès CHF 700.-</strong>, hors TVA.</p>
+        <p>C'est là que l'application complète votre équipement. Vous êtes au travail ou en vacances, l'image ne permet pas de trancher : vous demandez une <a href="/intervention-alarme">intervention sur alarme</a>, et un agent partenaire va vérifier sur place.</p>
+        <p>En cas d'intrusion en cours, appelez toujours le 117.</p>
+        <p class="source">Source : <a href="https://www.vd.ch/securite/police/entreprises-de-securite" target="_blank" rel="noopener noreferrer">Police cantonale vaudoise</a>, notice aux détenteurs d'alarmes, mai 2023.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="faq">
+    <div class="container">
+      <SectionHeader title="Vos <em>questions</em>" />
+      <div class="faq-wrap"><FAQAccordion items={faq} /></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <SectionHeader
+        title="Demander un <em>diagnostic</em>"
+        subtitle="Indiquez votre commune, le type de logement et ce que vous aimeriez protéger. Nous vous recontactons."
+      />
+      <ContactForm defaultSubject="Installation alarme/caméra" submitLabel="Envoyer ma demande" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--navy); color: white; padding: 64px 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 4.5vw, 54px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 20px; color: white; }
+  .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
+  .hero p { font-size: 18px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 500px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero img { width: 100%; height: 480px; object-fit: cover; border-radius: var(--radius); display: block; }
+
+  .soft { background: var(--soft); }
+  #contact, #prix { scroll-margin-top: 80px; }
+
+  .etapes { list-style: none; counter-reset: e; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding: 0; margin: 0; }
+  .etapes li { counter-increment: e; }
+  .etapes li::before { content: counter(e); display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1; color: var(--brand); margin-bottom: 12px; }
+  h3 { font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .etapes p, .texte p { font-size: 16px; line-height: 1.65; color: var(--text-muted); }
+  .etapes a, .texte a { color: var(--brand); font-weight: 600; text-decoration: underline; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; }
+  .duo--inverse { grid-template-columns: 1.3fr 1fr; }
+  .duo img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+  .texte h2, .prix h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 24px; }
+  .texte p { margin-bottom: 20px; }
+  .texte p strong { color: var(--navy); }
+  .texte .source { font-size: 13px; margin-bottom: 0; }
+
+  .prix { background: var(--navy); text-align: center; }
+  .prix h2 { color: white; margin-bottom: 14px; }
+  .prix h2 em { color: var(--brand-light); }
+  .prix p { color: #cbd5e1; font-size: 17px; line-height: 1.6; max-width: 540px; margin: 0 auto 28px; }
+
+  .faq-wrap { max-width: 760px; margin: 0 auto; }
+
+  @media (max-width: 860px) {
+    .hero { padding: 40px 0; }
+    .hero-grid, .duo, .duo--inverse, .etapes { grid-template-columns: 1fr; gap: 32px; }
+    .hero img { height: 340px; }
+    .duo img { max-height: 380px; object-fit: cover; }
+    .duo--inverse img { order: -1; }
+  }
+</style>

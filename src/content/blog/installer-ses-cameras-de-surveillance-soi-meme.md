@@ -122,7 +122,7 @@ Concrètement, tout se passe depuis votre téléphone, sans matériel supplémen
 ## Questions fréquentes
 
 **Peut-on installer une caméra de surveillance soi-même sans professionnel ?**
-Oui. Les caméras dites DIY (sur batterie, solaires ou WiFi) sont conçues pour être posées et configurées par le particulier, en une après-midi, depuis une simple application. Seuls les systèmes filaires ou PoE à plusieurs caméras justifient parfois l'appel à un installateur.
+Oui. Les caméras dites DIY (sur batterie, solaires ou WiFi) sont conçues pour être posées et configurées par le particulier, en une après-midi, depuis une simple application. Seuls les systèmes filaires ou PoE à plusieurs caméras justifient parfois l'appel à un installateur. Si vous hésitez sur le matériel ou les emplacements, Edgward peut aussi vous accompagner pour [l'installation de vos caméras ou de votre alarme](/installation-alarme-camera).
 
 **Faut-il un abonnement pour une caméra de surveillance ?**
 Non, pas obligatoirement. Avec une carte mémoire ou un hub d'enregistrement local, vous consultez vos images sans abonnement. Le cloud (payant) reste optionnel. En revanche, aucune caméra ne remplace une intervention humaine sur place : c'est le rôle d'un service comme Edgward.

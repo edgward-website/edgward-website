@@ -36,7 +36,7 @@ Pensez aussi à l'**angle de vue** et à l'**emplacement**. Une caméra grand-an
 
 ## 4. Filaire ou sans fil : une question de contraintes
 
-- **Le filaire** offre une alimentation et une connexion stables, sans batterie à recharger. C'est le choix le plus fiable, mais il demande de tirer des câbles - donc souvent l'intervention d'un installateur.
+- **Le filaire** offre une alimentation et une connexion stables, sans batterie à recharger. C'est le choix le plus fiable, mais il demande de tirer des câbles - donc souvent l'intervention d'un installateur. Voir [notre accompagnement pour l'installation d'alarme et de caméras](/installation-alarme-camera).
 - **Le sans fil sur batterie** s'installe en quelques minutes, sans travaux. En contrepartie, il faut recharger l'accumulateur régulièrement et s'assurer que le signal WiFi porte jusqu'à l'emplacement choisi.
 
 Dernier point, décisif : le **stockage**. Les images sont-elles enregistrées localement (carte mémoire, boîtier dédié) ou dans le cloud ? Le cloud est pratique et consultable partout, mais souvent payant par abonnement. Le stockage local évite l'abonnement, mais peut être emporté ou détruit avec la caméra. Beaucoup de configurations combinent les deux.
