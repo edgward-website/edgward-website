@@ -181,6 +181,7 @@ const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c
   <DiagnosticOverlay />
 
   <script>
+    import '../utils/verifHumain';
     const nav = document.getElementById('nav');
     window.addEventListener('scroll', () => {
       nav?.classList.toggle('scrolled', window.scrollY > 10);

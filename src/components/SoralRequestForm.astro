@@ -86,7 +86,7 @@
     params.append('EMAIL', email);
     params.append('SUJET', '3');
     params.append('MESSAGE', composed);
-    params.append('email_address_check', '');
+    params.append('email_address_check', ''); (window as any).edgJeton?.(params);
     params.append('locale', 'en');
     fetch(BREVO_CONTACT_ACTION, {
       method: 'POST',
