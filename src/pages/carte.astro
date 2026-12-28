@@ -1,15 +1,54 @@
 ---
 import Base from '../layouts/Base.astro';
 import CarteEvenements from '../components/CarteEvenements.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
 import data from '../data/evenements-securite.json';
+import { evenementsLocaux } from '../utils/evenementsLocaux';
 
 const evenements = data.evenements ?? [];
 const dateMaj = data.genereLe
   ? new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', day: '2-digit', month: 'long', hour: '2-digit', minute: '2-digit' }).format(new Date(data.genereLe))
   : '';
 
-const title = 'Carte des événements de sécurité - Suisse romande | Edgward';
-const description = "Les principaux événements de sécurité relayés en Suisse romande ces derniers jours : cambriolages, agressions, incendies. Actualisée 2× par jour.";
+const title = 'Cambriolages autour de moi : carte Suisse romande | Edgward';
+const description = "Cambriolages, agressions, incendies : voyez sur la carte ce qui s'est passé près de chez vous en Suisse romande. Gratuite, mise à jour deux fois par jour.";
+
+const cambriolages = evenementsLocaux({ categorie: 'cambriolage', max: 6 });
+const dateFr = (d: Date) =>
+  new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'long' }).format(d).replace(/^1 /, '1er ');
+
+const secteurs = [
+  { nom: 'Canton de Genève', href: '/securite-geneve/' },
+  { nom: 'Canton de Vaud', href: '/securite-vaud/' },
+  { nom: 'Canton de Neuchâtel', href: '/securite-neuchatel/' },
+  { nom: 'Lausanne', href: '/securite-lausanne/' },
+  { nom: 'Vevey', href: '/securite-vevey/' },
+  { nom: 'Montreux', href: '/securite-montreux/' },
+  { nom: 'Coppet', href: '/securite-coppet/' },
+  { nom: 'Yverdon-les-Bains', href: '/securite-yverdon/' },
+  { nom: 'Gros-de-Vaud', href: '/securite-district-gros-de-vaud/' },
+  { nom: 'La Chaux-de-Fonds', href: '/securite-la-chaux-de-fonds/' },
+];
+
+const faq = [
+  {
+    question: 'Comment savoir s\'il y a eu un cambriolage près de chez moi ?',
+    answer: 'Repérez votre commune sur la carte, puis cliquez sur un point pour lire le résumé, la date et la source. Pour être prévenu sans revenir sur cette page, activez gratuitement les alertes dans l\'application Edgward.',
+  },
+  {
+    question: 'D\'où viennent les informations de la carte ?',
+    answer: 'Des communiqués des polices cantonales romandes et des médias. Elles sont regroupées et résumées automatiquement, sans donnée personnelle, et la source est toujours citée.',
+  },
+  {
+    question: 'La carte montre-t-elle tous les cambriolages ?',
+    answer: 'Non. Elle montre seulement les faits rendus publics par la police ou les médias. La plupart des cambriolages ne font l\'objet d\'aucun article : une zone vide ne veut pas dire qu\'il ne s\'y passe rien.',
+  },
+  {
+    question: 'Que faire si je vois un cambriolage en cours ?',
+    answer: 'Appelez la police au 117 et n\'intervenez pas vous-même. Nos conseils complets : <a href="/blog/comment-reagir-face-a-un-cambrioleur/">comment réagir face à un cambrioleur</a>.',
+  },
+];
 ---
 
 <Base title={title} description={description}>
@@ -17,9 +56,9 @@ const description = "Les principaux événements de sécurité relayés en Suiss
     <div class="container">
       <div class="section-header">
         <span class="section-eyebrow">Veille sécurité</span>
-        <h2>Carte des <em>événements</em> · Suisse romande</h2>
+        <h1 class="carte-h1">Cambriolages et événements <em>autour de moi</em></h1>
         <p class="section-subtitle">
-          Les principaux événements de sécurité relayés dans les médias et les communiqués de police au cours des derniers jours.
+          La carte des cambriolages, agressions, incendies et accidents relayés par la police et les médias en Suisse romande ces derniers jours.
           {dateMaj && ` Dernière mise à jour : ${dateMaj}.`}
         </p>
       </div>
@@ -35,6 +74,37 @@ const description = "Les principaux événements de sécurité relayés en Suiss
         <span>Envie de voir où les événements se concentrent sur la durée ?</span>
         <a href="/points-chauds" class="btn btn-primary">Voir les points chauds du mois</a>
       </div>
+    </div>
+  </section>
+
+  <section class="section carte-recents">
+    <div class="container">
+      <SectionHeader
+        eyebrow="Derniers faits recensés"
+        title="Les derniers cambriolages <em>en Suisse romande</em>"
+      />
+      <ul class="cr-list">
+        {cambriolages.map(e => (
+          <li>
+            <strong>{e.titre}</strong>
+            <span>{e.lieu} · <time datetime={e.jour.toISOString().slice(0, 10)}>{dateFr(e.jour)}</time> · Source : {e.source}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="cr-secteurs">
+        <h3>Voir ce qui se passe dans votre secteur</h3>
+        <ul>
+          {secteurs.map(s => <li><a href={s.href}>{s.nom}</a></li>)}
+          <li><a href="/edgward-en-suisse/">Toutes les communes →</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader eyebrow="Questions fréquentes" title="La carte, <em>vos questions</em>" />
+      <div class="carte-faq"><FAQAccordion items={faq} /></div>
     </div>
   </section>
 
@@ -55,6 +125,22 @@ const description = "Les principaux événements de sécurité relayés en Suiss
 </Base>
 
 <style>
+  .carte-h1 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 14px; }
+  .carte-h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand); }
+
+  .carte-recents { background: var(--soft); }
+  .cr-list { list-style: none; margin: 0 auto; padding: 0; max-width: 920px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cr-list li { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 5px; }
+  .cr-list strong { font-size: 15.5px; line-height: 1.35; color: var(--navy); }
+  .cr-list span { font-size: 13.5px; color: var(--text-muted); }
+  .cr-secteurs { max-width: 920px; margin: 34px auto 0; text-align: center; }
+  .cr-secteurs h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 14px; }
+  .cr-secteurs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .cr-secteurs a { display: block; padding: 9px 15px; font-size: 14px; font-weight: 600; color: var(--brand); background: #fff; border: 1px solid var(--border); border-radius: 100px; text-decoration: none; }
+  .cr-secteurs a:hover { border-color: var(--brand); }
+  .carte-faq { max-width: 760px; margin: 0 auto; }
+  @media (max-width: 700px) { .cr-list { grid-template-columns: 1fr; } }
+
   .carte-lead {
     display: flex;
     align-items: center;

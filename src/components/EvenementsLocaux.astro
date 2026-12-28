@@ -1,21 +1,21 @@
 ---
 // Encart "Derniers evenements" du hero des pages locales : faits reels et dates,
 // a la place de l'ancienne maquette d'alertes. Se renouvelle a chaque mise a jour de la carte.
-import { evenementsLocaux, dateCollecte } from '../utils/evenementsLocaux';
+import { evenementsLocaux, dateCollecte, type Filtre } from '../utils/evenementsLocaux';
 
 interface Props {
   titre: string;       // ex. "Lausanne"
   canton: string;      // code, ex. "VD"
-  nomCanton: string;   // ex. "Vaud"
   commune?: string;    // limite a une commune ; sans elle, tout le canton
+  region?: Filtre['region'];  // communes proches, quand la commune seule a trop peu de faits
   max?: number;
 }
 
-const { titre, canton, nomCanton, commune, max = 4 } = Astro.props;
-const evenements = evenementsLocaux({ canton, nomCanton, commune, max });
+const { titre, canton, commune, region, max = 4 } = Astro.props;
+const evenements = evenementsLocaux({ canton, commune, region, max });
 
 const dateFr = (d: Date) =>
-  new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'long' }).format(d);
+  new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'long' }).format(d).replace(/^1 /, '1er ');
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
