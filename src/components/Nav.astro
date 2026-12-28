@@ -35,6 +35,14 @@ const services = [
     isNew: true,
     icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   },
+  {
+    href: '/installation-alarme-camera',
+    title: 'Alarme et caméras',
+    desc: 'On vous aide à équiper votre logement. En option.',
+    tag: 'CHF 800.- à 2000.- installé',
+    isNew: true,
+    icon: '<path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+  },
 ];
 const publics = [
   { href: '/particuliers', label: 'Particuliers', desc: 'Votre domicile et vos proches' },
@@ -48,7 +56,7 @@ const apropos = [
 ];
 
 const isIn = (hrefs: string[]) => hrefs.some(h => currentPath === h || currentPath.startsWith(h + '/'));
-const servicesActive = isIn(['/intervention', '/alertes', '/rondes', '/diagnostic-securite']);
+const servicesActive = isIn(['/intervention', '/alertes', '/rondes', '/installation-alarme-camera', '/diagnostic-securite']);
 const publicsActive = isIn(publics.map(p => p.href));
 const aproposActive = isIn(apropos.map(a => a.href));
 ---
@@ -65,7 +73,7 @@ const aproposActive = isIn(apropos.map(a => a.href));
         <!-- SERVICES -->
         <li class="dd" data-dd>
           <button aria-expanded="false" class:list={['dd-btn', { active: servicesActive }]}>
-            Services de l'app
+            Nos services
             <svg class="chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="dd-panel dd-services">
@@ -258,7 +266,7 @@ const aproposActive = isIn(apropos.map(a => a.href));
 
   /* Services : 3 cartes */
   .dd-services { width: 720px; left: -20px; padding: 14px; }
-  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .svc { display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 10px; text-decoration: none; color: var(--navy); border: 1px solid transparent; transition: background .15s, border-color .15s; }
   .svc:hover, .svc.current { background: var(--soft); border-color: var(--border); }
   .svc-icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(70,120,220,0.10); color: var(--brand); display: grid; place-items: center; }
