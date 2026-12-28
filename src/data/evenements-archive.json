@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-27T21:15:47.682Z",
-  "total": 631,
+  "compileLe": "2026-12-28T20:40:51.524Z",
+  "total": 636,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7573,6 +7573,66 @@
       "heure": "27 déc. 13:40",
       "source": "rts.ch",
       "dateVue": "2026-12-27T21:15:47.682Z"
+    },
+    {
+      "titre": "Cyberattaque contre un quotidien romand",
+      "resume": "Le site d'un quotidien basé à Genève a été visé par une cyberattaque, confirmée par le média.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.1432,
+      "lat": 46.2044,
+      "heure": "28 déc. 12:44",
+      "source": "Le Temps",
+      "dateVue": "2026-12-28T20:40:51.524Z"
+    },
+    {
+      "titre": "Cambriolage d'une armurerie et course-poursuite",
+      "resume": "Une armurerie a été visée par un cambriolage. Trois suspects ont été interpellés au terme d'une course-poursuite s'achevant à Chexbres.",
+      "commune": "Renens",
+      "canton": "VD",
+      "categorie": "cambriolage",
+      "lon": 6.5878,
+      "lat": 46.5389,
+      "heure": "28 déc. 15:53",
+      "source": "Police cantonale vaudoise",
+      "dateVue": "2026-12-28T20:40:51.524Z"
+    },
+    {
+      "titre": "Collision entre deux bus",
+      "resume": "Deux bus des transports publics sont entrés en collision au centre-ville.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "accident",
+      "lon": 6.6323,
+      "lat": 46.5197,
+      "heure": "28 déc. 12:42",
+      "source": "24 Heures",
+      "dateVue": "2026-12-28T20:40:51.524Z"
+    },
+    {
+      "titre": "Rassemblement de soutien à Genève",
+      "resume": "Entre 100 et 150 personnes se sont rassemblées lors d'une manifestation de soutien.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "ordre",
+      "lon": 6.1432,
+      "lat": 46.2044,
+      "heure": "28 déc. 18:33",
+      "source": "Rhône FM",
+      "dateVue": "2026-12-28T20:40:51.524Z"
+    },
+    {
+      "titre": "Accident mortel de moto",
+      "resume": "Un jeune motard a perdu la vie dans un accident sur la route.",
+      "commune": "Hermance",
+      "canton": "GE",
+      "categorie": "accident",
+      "lon": 6.2436,
+      "lat": 46.3028,
+      "heure": "26 déc. 08:36",
+      "source": "Léman Bleu",
+      "dateVue": "2026-12-28T20:40:51.524Z"
     }
   ]
 }
