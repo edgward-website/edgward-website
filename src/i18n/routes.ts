@@ -15,6 +15,7 @@ export const routeMap: Record<string, string> = {
   '/medias': '/en/press',
   '/intervention-alarme': '/en/alarm-response',
   '/intervention-apres-alerte-camera': '/en/camera-alert-response',
+  '/installation-alarme-camera': '/en/alarm-camera-installation',
   '/cgu': '/en/terms',
   '/confidentialite': '/en/privacy',
 };

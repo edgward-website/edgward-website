@@ -1,0 +1,194 @@
+---
+import Base from '../../layouts/Base.astro';
+import SectionHeader from '../../components/SectionHeader.astro';
+import FAQAccordion from '../../components/FAQAccordion.astro';
+import ContactForm from '../../components/ContactForm.astro';
+
+const link = (href: string, text: string) => `<a href="${href}" style="color: var(--brand); font-weight: 600;">${text}</a>`;
+
+const faq = [
+  {
+    question: "How much does a home alarm or camera system cost, installed?",
+    answer: "An installed self-monitored system usually costs between CHF 800.- and 2,000.-. The amount depends mainly on the number of entry points to cover and on your home. For a system connected to an alarm receiving centre, one of our partners will provide a quote.",
+  },
+  {
+    question: "What is self-monitoring?",
+    answer: "You receive the alerts yourself, directly on your phone, without going through an alarm receiving centre. You look at the images and decide what to do next: nothing, call the police on 117 if a break-in is under way, or request an agent if you are still unsure.",
+  },
+  {
+    question: "Self-monitoring or an alarm receiving centre: which should I choose?",
+    answer: "Self-monitoring is suitable if you can check your phone and respond yourself. An alarm receiving centre is preferable if you are often unreachable, if your insurer requires it, or if the value of what you are protecting justifies it. In that case, we put you in touch with a licensed partner.",
+  },
+  {
+    question: "Can I install the system myself?",
+    answer: `Yes. If you are comfortable with a drill and an app, we help you choose the equipment and where to place it, and you fit it yourself. Our guide explains ${link('/blog/installer-ses-cameras-de-surveillance-soi-meme', 'how to install your own cameras')} (in French).`,
+  },
+  {
+    question: "Do the police come when an alarm goes off?",
+    answer: "Not automatically. In the canton of Vaud, the cantonal police state that there is no right to a police response simply because an alarm has been triggered: someone must first check what is happening, by image or sound, or on site if doubt remains. In Vaud, a call-out for a false alarm is charged from CHF 700.-, excluding VAT. If a break-in is under way, always call 117.",
+  },
+  {
+    question: "What am I allowed to film?",
+    answer: "As a general rule, your own property, not the street or your neighbour's land. People being filmed must also be informed, for example by a visible sign. We take this into account when choosing where to place the cameras.",
+  },
+  {
+    question: "Do I need any equipment to use Edgward?",
+    answer: "No. The app works without any equipment: you receive alerts for your neighbourhood and can request an intervention. Installation is optional, for those who would like to equip their home.",
+  },
+  {
+    question: "Which areas do you cover for installation?",
+    answer: `We support installations throughout French-speaking Switzerland. On-demand interventions by an agent depend on the partner security firms operating in your area: see ${link('/edgward-en-suisse', 'our coverage')} (in French).`,
+  },
+];
+---
+
+<Base
+  title="Home alarm and camera installation, Switzerland | Edgward"
+  description="Home alarms and security cameras in French-speaking Switzerland: assessment, choice of equipment and installation. Usually CHF 800.- to 2,000.- installed."
+  ogImage="/assets/installation/pose-camera-edgward.jpg"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1>An alarm and cameras <em>suited to your home</em></h1>
+        <p>We look with you at what needs protecting, then help you equip your home simply. Throughout French-speaking Switzerland.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn-primary">Request an assessment</a>
+          <a href="#prix" class="btn-secondary">See prices</a>
+        </div>
+      </div>
+      <img src="/assets/installation/pose-camera-edgward.jpg" alt="An Edgward team member fitting a camera and its solar panel under the eaves" width="900" height="1125" loading="eager">
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <SectionHeader title="How <em>it works</em>" />
+      <ol class="etapes">
+        <li>
+          <h3>The assessment</h3>
+          <p>Doors, windows, garden, garage, daily habits: we identify the weak points of your home and what is enough to cover them. Sometimes a better lock or lighting comes before a camera.</p>
+        </li>
+        <li>
+          <h3>The installation</h3>
+          <p>We suggest simple, cost-effective equipment, choose the locations with you and set up the alerts on your phone.</p>
+        </li>
+        <li>
+          <h3>And when it goes off</h3>
+          <p>You look at the images. If you are still unsure and far from home, you can <a href="/en/camera-alert-response">ask a partner agent to go and check</a> from the Edgward app.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="container duo">
+      <img src="/assets/installation/camera-solaire-toit.jpg" alt="Solar-powered security camera fitted under the roof of a house" width="900" height="1125" loading="lazy">
+      <div class="texte">
+        <h2>Three ways to <em>get equipped</em></h2>
+        <h3>We install it</h3>
+        <p>A self-monitored system, fitted and set up. Alerts come straight to you, with no remote monitoring contract.</p>
+        <h3>You install it, we guide you</h3>
+        <p>Prefer to do it yourself? We help you choose the right equipment and the right locations, and you fit it.</p>
+        <h3>A licensed partner takes over</h3>
+        <p>For an alarm connected to an alarm receiving centre, or a more complex system, we put you in touch with a licensed partner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container duo duo--inverse">
+      <div class="texte">
+        <h2>Depending on <em>your home</em></h2>
+        <h3>Flat</h3>
+        <p>The front door is often the main way in. On the ground floor, the balcony and windows matter just as much. If you are a tenant, we favour equipment that can be fitted without drilling.</p>
+        <h3>House</h3>
+        <p>We look at the less visible entry points: garden door, terrace, garage, basement light wells. A solar camera avoids running cables.</p>
+        <h3>Second home</h3>
+        <p>The main question is who will go and look when an alert comes in. We answer that before choosing the equipment, and check the internet connection too.</p>
+      </div>
+      <img src="/assets/installation/valise-materiel-cameras.jpg" alt="Open Edgward equipment case with several cameras ready to be fitted" width="900" height="1035" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section prix" id="prix">
+    <div class="container">
+      <h2>Between CHF 800.- and 2,000.-, <em>installed</em></h2>
+      <p>That is what a self-monitored system usually costs, installation included. The amount depends on your home and the number of entry points to cover.</p>
+      <a href="#contact" class="btn-primary">Request an assessment</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container duo">
+      <img src="/assets/installation/panneau-videosurveillance-portail.jpg" alt="Edgward video surveillance sign, in French, fixed to a gate" width="900" height="1125" loading="lazy">
+      <div class="texte">
+        <h2>An alarm warns you. <em>Someone has to go and look.</em></h2>
+        <p>In the canton of Vaud, the police do not come simply because an alarm has been triggered: the alert must first be confirmed as genuine. A call-out for a false alarm is charged <strong>from CHF 700.-</strong>, excluding VAT.</p>
+        <p>This is where the app completes your equipment. You are at work or on holiday and the image is not clear enough to decide: you request an <a href="/en/alarm-response">alarm response</a>, and a partner agent goes to check on site.</p>
+        <p>If a break-in is under way, always call 117.</p>
+        <p class="source">Source: <a href="https://www.vd.ch/securite/police/entreprises-de-securite" target="_blank" rel="noopener noreferrer">Vaud cantonal police</a>, notice to alarm owners, May 2023 (in French).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="faq">
+    <div class="container">
+      <SectionHeader title="Your <em>questions</em>" />
+      <div class="faq-wrap"><FAQAccordion items={faq} /></div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container">
+      <SectionHeader
+        title="Request an <em>assessment</em>"
+        subtitle="Tell us your municipality, the type of home and what you would like to protect. We will get back to you."
+      />
+      <ContactForm defaultSubject="Alarm/camera installation (EN)" submitLabel="Send my request" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--navy); color: white; padding: 64px 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 4.5vw, 54px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 20px; color: white; }
+  .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
+  .hero p { font-size: 18px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 500px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero img { width: 100%; height: 480px; object-fit: cover; border-radius: var(--radius); display: block; }
+
+  .soft { background: var(--soft); }
+  #contact, #prix { scroll-margin-top: 80px; }
+
+  .etapes { list-style: none; counter-reset: e; display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; padding: 0; margin: 0; }
+  .etapes li { counter-increment: e; }
+  .etapes li::before { content: counter(e); display: block; font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1; color: var(--brand); margin-bottom: 12px; }
+  h3 { font-size: 19px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .etapes p, .texte p { font-size: 16px; line-height: 1.65; color: var(--text-muted); }
+  .etapes a, .texte a { color: var(--brand); font-weight: 600; text-decoration: underline; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; }
+  .duo--inverse { grid-template-columns: 1.3fr 1fr; }
+  .duo img { width: 100%; height: auto; border-radius: var(--radius); display: block; }
+  .texte h2, .prix h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 24px; }
+  .texte p { margin-bottom: 20px; }
+  .texte p strong { color: var(--navy); }
+  .texte .source { font-size: 13px; margin-bottom: 0; }
+
+  .prix { background: var(--navy); text-align: center; }
+  .prix h2 { color: white; margin-bottom: 14px; }
+  .prix h2 em { color: var(--brand-light); }
+  .prix p { color: #cbd5e1; font-size: 17px; line-height: 1.6; max-width: 540px; margin: 0 auto 28px; }
+
+  .faq-wrap { max-width: 760px; margin: 0 auto; }
+
+  @media (max-width: 860px) {
+    .hero { padding: 40px 0; }
+    .hero-grid, .duo, .duo--inverse, .etapes { grid-template-columns: 1fr; gap: 32px; }
+    .hero img { height: 340px; }
+    .duo img { max-height: 380px; object-fit: cover; }
+    .duo--inverse img { order: -1; }
+  }
+</style>

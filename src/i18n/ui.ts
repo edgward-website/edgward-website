@@ -225,6 +225,7 @@ export const ui: Record<Lang, Strings> = {
       links: [
         { href: '/particuliers', label: 'Individuals' },
         { href: '/entreprises', label: 'Businesses' },
+        { href: '/installation-alarme-camera', label: 'Alarms & cameras' },
         { href: '/comment-ca-marche', label: 'How it works' },
         { href: '/qui-sommes-nous', label: 'About' },
         { href: '/faq', label: 'FAQ' },
