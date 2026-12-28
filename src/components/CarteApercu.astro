@@ -1,0 +1,80 @@
+---
+// Aperçu de la carte des événements sur l'accueil : vrais points et derniers cambriolages.
+// Se renouvelle à chaque mise à jour de la carte par le robot (le site entier est reconstruit).
+import geo from '../data/cantons-romands.json';
+import data from '../data/evenements-securite.json';
+import { evenementsLocaux } from '../utils/evenementsLocaux';
+
+// Contours arrondis à l'unité : invisible à cette taille, et la page reste légère.
+const leger = (d: string) => d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(Number(n))));
+const cantons = geo.cantons.filter((c) => c.romand).map((c) => leger(c.d));
+// Seulement les lacs visibles dans le cadre de la carte
+const lacs = (geo.lakes as string[]).filter((d) => Number(d.match(/^M(-?[\d.]+)/)?.[1]) < 380).map(leger);
+const noms = geo.labels.filter((l) => l.name !== 'Berne');
+
+// Même projection que CarteEvenements.astro
+const points = (data.evenements ?? []).map((e) => ({
+  x: (192 * e.lon - 1081.9).toFixed(1),
+  y: (-276.6 * e.lat + 13248.9).toFixed(1),
+  categorie: e.categorie,
+}));
+
+const cambriolages = evenementsLocaux({ categorie: 'cambriolage', max: 3 });
+const dateFr = (d: Date) =>
+  new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'long' }).format(d).replace(/^1 /, '1er ');
+const maj = new Date(data.genereLe);
+---
+
+<section class="section" id="carte">
+  <div class="container ca-grid">
+    <div>
+      <h2>Que se passe-t-il <em>près de chez vous</em> ?</h2>
+      <p class="ca-intro">Cambriolages, agressions, incendies : notre carte gratuite rassemble les faits relayés par la police et les médias en Suisse romande.</p>
+      <h3>Derniers cambriolages recensés</h3>
+      <ul class="ca-list">
+        {cambriolages.map((e) => (
+          <li>
+            <strong>{e.titre}</strong>
+            <span>{e.lieu} · <time datetime={e.jour.toISOString().slice(0, 10)}>{dateFr(e.jour)}</time> · Source : {e.source}</span>
+          </li>
+        ))}
+      </ul>
+      <a href="/carte/" class="btn-primary">Ouvrir la carte</a>
+    </div>
+    <a href="/carte/" class="ca-map" aria-label="Ouvrir la carte des événements de sécurité en Suisse romande">
+      <svg viewBox="47 89 518 496" aria-hidden="true">
+        {cantons.map((d) => <path class="ca-canton" d={d} />)}
+        {lacs.map((d) => <path class="ca-lac" d={d} />)}
+        {noms.map((l) => <text class="ca-label" x={l.x} y={l.name === 'Vaud' ? 350 : l.y}>{l.name}</text>)}
+        {points.map((p) => <circle class={`ca-pt ca-pt--${p.categorie}`} cx={p.x} cy={p.y} r="7" />)}
+      </svg>
+      <span class="ca-maj">Mise à jour le <time datetime={maj.toISOString()}>{dateFr(maj)}</time></span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .ca-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 16px; }
+  .ca-intro { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-bottom: 26px; }
+  h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .ca-list { list-style: none; margin: 0 0 26px; padding: 0; }
+  .ca-list li { padding: 13px 0; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; }
+  .ca-list strong { font-size: 15.5px; line-height: 1.35; font-weight: 600; color: var(--navy); }
+  .ca-list span { font-size: 13.5px; color: var(--text-muted); }
+  .ca-map { display: block; text-decoration: none; }
+  .ca-map svg { display: block; width: 100%; height: auto; }
+  .ca-canton { fill: #e6ecf5; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; transition: fill .15s; }
+  .ca-map:hover .ca-canton { fill: #dbe5f5; }
+  .ca-lac { fill: #cfe8f5; }
+  .ca-label { fill: #64748b; font-size: 12px; font-weight: 700; text-anchor: middle; }
+  .ca-pt { fill: #2E86C1; stroke: #fff; stroke-width: 2; }
+  .ca-pt--cambriolage { fill: #C98A00; }
+  .ca-pt--agression { fill: #D31E43; }
+  .ca-pt--incendie { fill: #EC5E28; }
+  .ca-pt--disparition { fill: #7A66D4; }
+  .ca-pt--ordre { fill: #2E9E63; }
+  .ca-pt--cyber { fill: #C24B9A; }
+  .ca-maj { display: block; text-align: center; font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+  @media (max-width: 860px) { .ca-grid { grid-template-columns: 1fr; gap: 32px; } .ca-map { max-width: 460px; margin: 0 auto; } }
+</style>

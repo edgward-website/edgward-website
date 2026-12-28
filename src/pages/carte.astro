@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import CarteEvenements from '../components/CarteEvenements.astro';
 import SectionHeader from '../components/SectionHeader.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
+import { site } from '../data/site';
 import data from '../data/evenements-securite.json';
 import { evenementsLocaux } from '../utils/evenementsLocaux';
 
@@ -64,8 +65,17 @@ const faq = [
       </div>
 
       <div class="carte-lead">
-        <p>Retrouvez toutes les alertes et informations de sécurité, ainsi que les liens directs vers les articles, directement sur Edgward.</p>
-        <a href="/#telecharger" class="btn btn-primary">Télécharger maintenant</a>
+        <p><strong>Soyez prévenu quand un événement survient près de chez vous.</strong> L'application Edgward vous envoie gratuitement les alertes de votre secteur.</p>
+        <div class="cl-stores">
+          <a href={site.apps.appStore} class="btn btn-primary" data-cta-dest="app_store" data-cta-emplacement="carte" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            Sur iPhone
+          </a>
+          <a href={site.apps.playStore} class="btn btn-primary" data-cta-dest="google_play" data-cta-emplacement="carte" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="19" height="19" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.19l2.807 1.626a1 1 0 010 1.73l-2.808 1.626-2.496-2.491 2.497-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+            Sur Android
+          </a>
+        </div>
       </div>
 
       <CarteEvenements evenements={evenements} genereLe={data.genereLe} />
@@ -162,10 +172,14 @@ const faq = [
     line-height: 1.5;
     color: var(--navy);
   }
-  .carte-lead .btn { flex: none; white-space: nowrap; }
+  .carte-lead p strong { font-weight: 700; }
+  .cl-stores { display: flex; gap: 10px; flex: none; }
+  .carte-lead .btn { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; }
   @media (max-width: 640px) {
     .carte-lead { flex-direction: column; align-items: stretch; text-align: center; }
-    .carte-lead .btn { justify-content: center; }
+    .carte-lead p { flex: none; width: 100%; }
+    .cl-stores { width: 100%; }
+    .carte-lead .btn { flex: 1 1 0; min-width: 0; padding-left: 8px; padding-right: 8px; justify-content: center; }
   }
 
   .carte-xlink {

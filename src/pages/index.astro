@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import DiagnosticAmorce from '../components/DiagnosticAmorce.astro';
+import CarteApercu from '../components/CarteApercu.astro';
 import LocalCoverage from '../components/LocalCoverage.astro';
 import { partners } from '../data/partners';
 import { site } from '../data/site';
@@ -125,6 +126,8 @@ import { site } from '../data/site';
       </div>
     </div>
   </section>
+
+  <CarteApercu />
 
   <!-- POURQUOI C'EST RAPIDE (la sélection du réseau, pas une promesse de délai) -->
   <section class="section speed-section" id="rapidite">

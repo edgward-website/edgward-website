@@ -56,7 +56,7 @@ const apropos = [
 ];
 
 const isIn = (hrefs: string[]) => hrefs.some(h => currentPath === h || currentPath.startsWith(h + '/'));
-const servicesActive = isIn(['/intervention', '/alertes', '/rondes', '/installation-alarme-camera', '/diagnostic-securite']);
+const servicesActive = isIn(['/intervention', '/alertes', '/rondes', '/installation-alarme-camera', '/diagnostic-securite', '/carte', '/points-chauds']);
 const publicsActive = isIn(publics.map(p => p.href));
 const aproposActive = isIn(apropos.map(a => a.href));
 ---
@@ -89,6 +89,10 @@ const aproposActive = isIn(apropos.map(a => a.href));
                 </a>
               ))}
             </div>
+            <a href="/carte" class:list={['svc-carte', { current: isIn(['/carte', '/points-chauds']) }]}>
+              <span><strong>Carte des événements</strong> Cambriolages et incidents récents en Suisse romande.</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
             <a href="/diagnostic-securite" class="svc-diag">
               <span><strong>Pas sûr de ce qu'il vous faut ?</strong> Faites le diagnostic sécurité, 2 minutes.</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -276,6 +280,10 @@ const aproposActive = isIn(apropos.map(a => a.href));
   .svc-new { font-size: 11px; font-weight: 700; color: white; background: var(--brand); border-radius: 100px; padding: 2px 8px; }
   .svc-desc { font-size: 13px; line-height: 1.45; color: var(--text-muted); }
   .svc-tag { margin-top: 4px; align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--brand); background: rgba(70,120,220,0.08); border-radius: 100px; padding: 3px 10px; }
+  .svc-carte { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-muted); font-size: 14px; text-decoration: none; transition: background .15s; }
+  .svc-carte strong { color: var(--navy); font-weight: 700; margin-right: 6px; }
+  .svc-carte svg { color: var(--brand); flex-shrink: 0; }
+  .svc-carte:hover, .svc-carte.current { background: var(--soft); }
   .svc-diag { margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 10px; background: var(--navy); color: #cbd5e1; font-size: 14px; text-decoration: none; }
   .svc-diag strong { color: white; font-weight: 700; }
   .svc-diag svg { color: var(--brand-light); flex-shrink: 0; }

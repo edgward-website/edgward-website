@@ -34,6 +34,8 @@ const L = (p: string) => localize(p, lang);
           <li><a href={L('/particuliers')}>{f.links.individuals}</a></li>
           <li><a href={L('/alertes')}>{f.links.alerts}</a></li>
           <li><a href={L('/installation-alarme-camera')}>{lang === 'fr' ? 'Installation alarme et caméra' : 'Alarm and camera installation'}</a></li>
+          {/* La carte n'existe qu'en francais. */}
+          {lang === 'fr' && <li><a href="/carte">Carte des événements</a></li>}
           {/* La page des nouveautes n'existe qu'en francais : pas de lien cote anglais, il serait casse. */}
           {lang === 'fr' && <li><a href="/nouveautes">Nouveautés</a></li>}
           <li><a href={L('/edgward-en-suisse')}>{f.links.coverage}</a></li>
