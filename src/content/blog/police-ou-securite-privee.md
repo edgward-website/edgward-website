@@ -54,7 +54,7 @@ L'un n'exclut pas l'autre. Un agent de sécurité qui constate une infraction en
 
 ## Ce que change une intervention à la demande
 
-Avec Edgward, la logique s'inverse : au lieu d'espérer qu'une patrouille passe, vous commandez l'intervention quand vous en avez besoin, depuis votre téléphone. Sur le canton de Genève, un agent partenaire se déplace en moyenne en 10 à 15 minutes. Vous savez qui vient, vous suivez son arrivée, et vous recevez un rapport à la fin.
+Avec Edgward, la logique s'inverse : au lieu d'espérer qu'une patrouille passe, vous commandez l'intervention quand vous en avez besoin, depuis votre téléphone. Les entreprises partenaires disponibles autour de votre adresse annoncent leur prix et leur délai estimé avant que vous confirmiez. Vous savez qui vient, vous suivez son arrivée, et vous recevez un rapport à la fin.
 
 C'est une réponse proportionnée : ni « je dérange la police pour un doute », ni « je reste seul avec mon inquiétude ». Une solution intermédiaire, rapide, discrète, et dont vous gardez le contrôle.
 
@@ -70,7 +70,7 @@ C'est ça, la sécurité à la demande.
   <div style="flex:1 1 260px;min-width:240px;">
     <p style="margin:0 0 .4rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B93E8;">Sécurité à la demande</p>
     <h3 style="margin:0 0 .65rem;font-size:1.4rem;line-height:1.25;color:#ffffff;">Agissez sur vos priorités, sans attendre dans la file</h3>
-    <p style="margin:0 0 1.25rem;color:#cbd5e1;line-height:1.55;">Un doute, un rôdeur, une absence ? Commandez une intervention depuis votre téléphone. Un agent partenaire se déplace, vous suivez son arrivée et vous recevez un rapport. Sur Genève, en 10 à 15 minutes en moyenne.</p>
+    <p style="margin:0 0 1.25rem;color:#cbd5e1;line-height:1.55;">Un doute, un rôdeur, une absence ? Commandez une intervention depuis votre téléphone. Les entreprises partenaires disponibles autour de votre adresse annoncent leur prix et leur délai estimé, vous choisissez, l'agent part.</p>
     <a href="/#telecharger" style="display:inline-block;background:#4678DC;color:#ffffff;text-decoration:none;font-weight:600;padding:.75rem 1.5rem;border-radius:10px;">Télécharger l'app Edgward</a>
   </div>
   <img src="/assets/blog/app-edgward-intervention-en-cours.png" alt="Intervention Edgward en cours dans l'application" style="flex:0 0 auto;width:150px;border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,0.4);" />

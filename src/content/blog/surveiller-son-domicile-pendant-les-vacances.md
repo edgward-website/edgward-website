@@ -35,7 +35,7 @@ Recevoir une alerte, c'est bien. Pouvoir réagir immédiatement, c'est ce qui ch
 
 Si une alerte concerne votre secteur, ou si vous avez simplement un doute, vous commandez une intervention directement depuis l'application, en quelques secondes. Un agent partenaire certifié se rend à votre domicile, vérifie la façade, les accès et les abords, puis vous transmet un compte rendu. En cas d'anomalie, vous êtes prévenu et vous décidez de la suite.
 
-Pas besoin d'être présent, pas besoin de déranger un voisin ni de raccourcir vos vacances. En Suisse romande, nos partenaires interviennent généralement dans un délai de 10-15 minutes après votre demande. C'est ce filet de sécurité, accessible depuis votre téléphone, qui vous permet de réellement déconnecter.
+Pas besoin d'être présent, pas besoin de déranger un voisin ni de raccourcir vos vacances. Les entreprises partenaires disponibles autour de votre adresse annoncent leur délai estimé avant que vous confirmiez. C'est ce filet de sécurité, accessible depuis votre téléphone, qui vous permet de réellement déconnecter.
 
 <figure class="phone-shot">
   <img src="/assets/blog/app-edgward-intervention-en-cours.png" alt="Intervention Edgward en cours sur l'écran d'accueil de l'application">

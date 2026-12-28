@@ -29,7 +29,7 @@ Dissuadez les éventuels intrus par une présence visible de certains éléments
 
 ## 5. Sachez à qui vous adresser en cas de doute
 
-Une alarme qui se déclenche, un bruit suspect, des inconnus qui rôdent - dans ces cas, savoir qu'une patrouille professionnelle peut être chez vous en moins de 20 minutes change tout. L'abonnement Edgward, c'est avant tout ce filet de sécurité mental.
+Une alarme qui se déclenche, un bruit suspect, des inconnus qui rôdent - dans ces cas, savoir qu'une patrouille professionnelle peut venir vérifier chez vous change tout. L'abonnement Edgward, c'est avant tout ce filet de sécurité mental.
 
 ---
 

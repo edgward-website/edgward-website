@@ -61,7 +61,7 @@ Votre choix est fait ? L'étape suivante, c'est la pose. On vous guide pas à pa
 
 C'est la limite de toute vidéosurveillance : une caméra enregistre, mais elle ne se déplace pas. Quand une alerte se déclenche à 3 heures du matin, la vraie question est : qui va aller vérifier sur place ?
 
-C'est précisément là qu'Edgward complète votre installation. Un doute, une alerte, une image suspecte sur votre application : vous commandez une intervention en quelques secondes, et un agent partenaire certifié se rend sur place pour vérifier. En Suisse romande, nos partenaires interviennent généralement dans un délai de 10-15 minutes. La caméra vous montre ce qui se passe ; Edgward agit.
+C'est précisément là qu'Edgward complète votre installation. Un doute, une alerte, une image suspecte sur votre application : vous commandez une intervention en quelques secondes, et un agent partenaire certifié se rend sur place pour vérifier. Les entreprises de sécurité disponibles autour de votre adresse annoncent leur délai estimé avant que vous confirmiez. La caméra vous montre ce qui se passe ; Edgward agit.
 
 ---
 

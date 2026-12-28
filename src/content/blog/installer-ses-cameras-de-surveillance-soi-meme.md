@@ -76,7 +76,7 @@ Votre installation est en place, bien réglée, conforme. Reste la question que 
 
 C'est la limite de toute vidéosurveillance, aussi bien installée soit-elle. Une caméra enregistre et vous notifie, mais elle ne franchit pas la porte, ne fait pas fuir un intrus, ne rassure pas un voisin. Vous vous retrouvez seul devant une image suspecte, à hésiter entre vous déplacer vous-même en pleine nuit ou appeler sans savoir si c'est justifié.
 
-C'est exactement là qu'Edgward complète votre installation DIY. Un doute, une alerte, une image suspecte sur votre application : vous commandez une intervention en quelques secondes, et un agent partenaire certifié se rend sur place pour vérifier. En Suisse romande - Genève, Vaud, Neuchâtel, Valais - nos partenaires interviennent généralement dans un délai de 10-15 minutes. Vous gardez l'installation que vous avez montée vous-même ; Edgward y ajoute la seule chose qu'une caméra ne pourra jamais faire : agir.
+C'est exactement là qu'Edgward complète votre installation DIY. Un doute, une alerte, une image suspecte sur votre application : vous commandez une intervention en quelques secondes, et un agent partenaire certifié se rend sur place pour vérifier. En Suisse romande - Genève, Vaud, Neuchâtel, Valais - les entreprises de sécurité disponibles autour de votre adresse annoncent leur délai estimé avant que vous confirmiez. Vous gardez l'installation que vous avez montée vous-même ; Edgward y ajoute la seule chose qu'une caméra ne pourra jamais faire : agir.
 
 <figure class="phone-shot">
   <img src="/assets/blog/app-edgward-intervention-en-cours.png" alt="Écran de l'application Edgward avec une intervention de sécurité en cours">

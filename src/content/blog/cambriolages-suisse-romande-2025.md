@@ -1,6 +1,6 @@
 ---
 title: "Cambriolages en Suisse romande : les chiffres 2025 (en hausse)"
-seoTitle: "Cambriolages en Suisse romande : les chiffres 2025"
+seoTitle: "Statistiques des cambriolages en Suisse romande 2025"
 date: 2026-03-31
 description: "En 2025, les cambriolages ont augmenté presque partout en Suisse romande, à contre-courant d'une criminalité générale restée stable. Le bilan chiffré, canton par canton, sources officielles à l'appui."
 image: /assets/blog/cambriolages-romandie-cover.jpg
@@ -114,7 +114,7 @@ Et pour le détail chiffré de votre canton, nous tenons à jour des pages dédi
   <div style="flex:1 1 260px;min-width:240px;">
     <p style="margin:0 0 .4rem;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B93E8;text-align:left;">Sécurité à la demande</p>
     <h3 style="margin:0 0 .65rem;font-size:1.4rem;line-height:1.25;color:#ffffff;text-align:left;">Un rôdeur, une absence, un doute ? N'attendez pas le cambriolage</h3>
-    <p style="margin:0 0 1.25rem;color:#cbd5e1;line-height:1.55;text-align:left;">Commandez une intervention depuis votre téléphone. Un agent partenaire se déplace, vous suivez son arrivée et vous recevez un rapport. Sur Genève, en 10 à 15 minutes en moyenne. Sans installation, sans engagement.</p>
+    <p style="margin:0 0 1.25rem;color:#cbd5e1;line-height:1.55;text-align:left;">Commandez une intervention depuis votre téléphone. Les entreprises partenaires disponibles autour de votre adresse annoncent leur prix et leur délai estimé, vous choisissez, l'agent part. Sans installation, sans engagement.</p>
     <a href="/#telecharger" style="display:inline-block;background:#4678DC;color:#ffffff;text-decoration:none;font-weight:600;padding:.75rem 1.5rem;border-radius:10px;">Télécharger l'app Edgward</a>
   </div>
   <img src="/assets/blog/app-edgward-intervention-en-cours.png" alt="Intervention Edgward en cours dans l'application" style="flex:0 0 auto;width:150px;border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,0.4);" />
