@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-29T00:52:41.222Z",
-  "total": 636,
+  "compileLe": "2026-12-29T17:48:02.792Z",
+  "total": 640,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7633,6 +7633,54 @@
       "heure": "26 déc. 08:36",
       "source": "Léman Bleu",
       "dateVue": "2026-12-28T20:40:51.524Z"
+    },
+    {
+      "titre": "Cambriolage déjoué dans un EMS",
+      "resume": "Un résident a surpris un cambrioleur durant la nuit dans un établissement médico-social, faisant échouer la tentative.",
+      "commune": "Fribourg",
+      "canton": "FR",
+      "categorie": "cambriolage",
+      "lon": 7.162,
+      "lat": 46.8065,
+      "heure": "29 déc. 16:13",
+      "source": "24 Heures",
+      "dateVue": "2026-12-29T17:48:02.792Z"
+    },
+    {
+      "titre": "Incendie mortel dans un immeuble",
+      "resume": "Un homme est décédé à la suite d'un dégagement de fumée dans un appartement d'un immeuble.",
+      "commune": "Fribourg",
+      "canton": "FR",
+      "categorie": "incendie",
+      "lon": 7.162,
+      "lat": 46.8065,
+      "heure": "29 déc. 10:06",
+      "source": "Police cantonale FR",
+      "dateVue": "2026-12-29T17:48:02.792Z"
+    },
+    {
+      "titre": "Cyberattaque contre les transports publics",
+      "resume": "Une cyberattaque provoque des perturbations prolongées des services numériques des transports publics lausannois et genevois.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "cyber",
+      "lon": 6.6323,
+      "lat": 46.5197,
+      "heure": "29 déc. 09:43",
+      "source": "rts.ch",
+      "dateVue": "2026-12-29T17:48:02.792Z"
+    },
+    {
+      "titre": "Incendie",
+      "resume": "Un incendie a mobilisé les secours dans le canton.",
+      "commune": "Delémont",
+      "canton": "JU",
+      "categorie": "incendie",
+      "lon": 7.345,
+      "lat": 47.365,
+      "heure": "28 déc. 21:32",
+      "source": "Police cantonale JU",
+      "dateVue": "2026-12-29T17:48:02.792Z"
     }
   ]
 }
