@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-29T17:48:02.792Z",
-  "total": 640,
+  "compileLe": "2026-12-29T22:35:35.298Z",
+  "total": 641,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7681,6 +7681,18 @@
       "heure": "28 déc. 21:32",
       "source": "Police cantonale JU",
       "dateVue": "2026-12-29T17:48:02.792Z"
+    },
+    {
+      "titre": "Brigandage a Onex",
+      "resume": "Apres un brigandage, les suspects auraient franchi la frontiere en empruntant des sentiers. Une enquete est en cours.",
+      "commune": "Onex",
+      "canton": "GE",
+      "categorie": "agression",
+      "lon": 6.1003,
+      "lat": 46.1847,
+      "heure": "29 déc. 11:06",
+      "source": "20 Minuten",
+      "dateVue": "2026-12-29T22:35:35.298Z"
     }
   ]
 }
