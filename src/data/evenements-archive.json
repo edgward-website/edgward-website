@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-29T22:35:35.298Z",
-  "total": 641,
+  "compileLe": "2026-12-30T21:35:42.515Z",
+  "total": 643,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7693,6 +7693,30 @@
       "heure": "29 déc. 11:06",
       "source": "20 Minuten",
       "dateVue": "2026-12-29T22:35:35.298Z"
+    },
+    {
+      "titre": "Accident sur l'A12 près de Matran",
+      "resume": "Collision sur l'autoroute A12 dans la descente de Matran. Deux personnes, un adulte et un enfant, ont été blessées. La Rega est intervenue et le tronçon a été fermé.",
+      "commune": "Matran",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 7.075,
+      "lat": 46.788,
+      "heure": "30 déc. 21:12",
+      "source": "FR.ch",
+      "dateVue": "2026-12-30T21:35:42.515Z"
+    },
+    {
+      "titre": "Feu de cave à Lausanne",
+      "resume": "Un incendie s'est déclaré dans la cave d'un immeuble lausannois, ravivant les tensions dans le quartier concerné.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 6.633,
+      "lat": 46.519,
+      "heure": "30 déc. 18:02",
+      "source": "24 Heures",
+      "dateVue": "2026-12-30T21:35:42.515Z"
     }
   ]
 }
