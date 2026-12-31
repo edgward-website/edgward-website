@@ -1,62 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import FinalCTA from '../components/FinalCTA.astro';
-import BenefitsGrid from '../components/BenefitsGrid.astro';
-import EdSonar from '../components/EdSonar.astro';
+import { evenementsLocaux, dateCollecte } from '../utils/evenementsLocaux';
+import { site } from '../data/site';
 
-const problems = [
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.5-2h7L17 6h2a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>',
-    title: 'Caméras : vous êtes seul face à l\'info',
-    description: "Votre caméra enregistre - mais elle n'alerte personne d'autre. Vous êtes seul à analyser, seul à décider. Et si vous n'êtes pas là ?",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 12l10 5 10-5"/><path d="M2 17l10 5 10-5"/></svg>',
-    title: 'Trop de canaux d’information',
-    description: "Les informations publiques sur la thématique de la sécurité existe mais il faut souvent consulter trop de canaux. Edgward agrège l’information et vous dirige vers les sources utiles.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a3 3 0 0 1-3 3H6l-3 2.5V5a2 2 0 0 1 2-2h5a3 3 0 0 1 3 3z"/><path d="M16 9h2a2 2 0 0 1 2 2v8l-3-2h-4a2 2 0 0 1-2-2v-1"/></svg>',
-    title: 'Bouche-à-oreille : incertain et partiel',
-    description: "Les groupes WhatsApp de quartier sont bruyants, peu filtrés, et souvent inexacts. L'information utile se noie dans le bruit.",
-  },
+// Derniers faits réels, tirés de l'archive de la carte (mise à jour deux fois par jour par le robot).
+const recents = evenementsLocaux({ max: 4 });
+const dateFr = (d: Date) =>
+  new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'long' }).format(d).replace(/^1 /, '1er ');
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+
+const points = [
+  { titre: 'Vous choisissez vos cantons et vos sujets', texte: "Criminalité, manifestations, accidents, incendies, transports, météo, santé : vous cochez ce qui vous intéresse, en Suisse romande." },
+  { titre: 'Vous êtes prévenu, ou vous consultez le fil', texte: "Activez les notifications pour être averti tout de suite, ou ouvrez l'onglet Alertes quand vous voulez." },
+  { titre: 'Chaque alerte renvoie à sa source', texte: "Police cantonale, autorités, médias : Edgward rassemble des informations publiques et vous donne le lien vers l'original. Pas de rumeurs." },
 ];
 
-const solution = [
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0116 0z"/><circle cx="12" cy="10" r="3"/></svg>',
-    title: 'Événements géolocalisés',
-    description: "Chaque alerte est rattachée à une région. vous définissez la localité et le type d’alerte que vous souhaitez recevoir ou vous consultez celles-ci \“au fil de l’eau\”.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
-    title: 'Sources vérifiées',
-    description: "Les signalements sont croisés et modérés avant diffusion. Pas de rumeurs, pas de panique inutile - seulement les informations qui méritent votre attention.\n\nNB: Edgward informe de faits publics. Elle propose aux utilisateurs un lien vers la source d’information pour le complément.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l4.5 11 1.7-4.8 4.8-1.7z"/><path d="M7.5 2.7 8.2 5M5 7.5 2.7 6.8M13.3 4.7 11.6 6.4M6.4 11.6 4.7 13.3"/></svg>',
-    title: 'Action en un clic',
-    description: "Une alerte vous préoccupe ? Commandez directement une intervention auprès d’une patrouille proche du lieu souhaité.",
-  },
-];
-
-const useCases = [
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>',
-    title: 'Avant de partir en vacances',
-    description: "Consultez le fil des derniers jours dans votre quartier. Si l'activité est élevée, renforcez votre sécurité avant de partir. En vacances, commandez une patrouille selon la situation autour de chez vous.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>',
-    title: 'Après une alerte suspecte',
-    description: "Un voisin signale un rodeur ? Vérifiez l'étendue du signalement et décidez en connaissance de cause si une intervention est utile.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>',
-    title: 'Pour votre résidence secondaire',
-    description: "Recevez les alertes autour de votre chalet ou appartement de vacances - même quand vous êtes en ville.",
-  },
+const usages = [
+  { titre: 'Avant de partir en vacances', texte: "Regardez ce qui s'est passé ces derniers jours dans votre région.", lien: { href: '/rondes', texte: 'Planifier des rondes pendant votre absence' } },
+  { titre: 'Quand un fait est signalé près de chez vous', texte: "Lisez la source, puis décidez en connaissance de cause si une intervention est utile.", lien: { href: '/intervention', texte: 'Demander une intervention' } },
+  { titre: 'Pour votre résidence secondaire', texte: "Suivez le canton de votre chalet ou de votre appartement de vacances, même quand vous êtes en ville." },
 ];
 ---
 
@@ -66,182 +29,147 @@ const useCases = [
 >
   <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-badges">
-            <div class="hero-badge">
-              <span class="hero-badge-dot" aria-hidden="true"></span>
-              Nouveau dans l'application
-            </div>
-            <div class="hero-badge hero-badge--free">✓ 100% gratuit</div>
-          </div>
-          <h1>Restez informé de ce qui se passe<br><em>près de chez vous</em></h1>
-          <p>Des alertes de sécurité géolocalisées, vérifiées, et pertinentes - directement dans votre app. Comprendre ce qui se passe autour de vous pour pouvoir anticiper et agir sur votre sécurité.</p>
-          <div class="hero-ctas">
-            <a href="#telecharger" class="btn-primary">
-              Découvrir dans l'app
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#solution" class="btn-secondary">
-              Comment ça marche
-            </a>
-            <a href="/activer-les-alertes" class="btn-secondary">
-              Activer les alertes
-            </a>
-            <a href="/carte" class="btn-secondary">
-              Carte des événements de sécurité
-            </a>
-          </div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Restez informé de ce qui se passe <em>près de chez vous</em></h1>
+        <p class="hero-lead">Cambriolages, accidents, routes fermées : les alertes de sécurité de votre canton, tirées de sources officielles, dans l'app Edgward.</p>
+        <div class="hero-ctas">
+          <a href={site.apps.appStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur l'App Store">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <span class="store-txt"><span class="store-sub">Télécharger sur</span><span class="store-main">App Store</span></span>
+          </a>
+          <a href={site.apps.playStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Disponible sur Google Play">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.19l2.807 1.626a1 1 0 010 1.73l-2.808 1.626-2.496-2.491 2.497-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+            <span class="store-txt"><span class="store-sub">Disponible sur</span><span class="store-main">Google Play</span></span>
+          </a>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="newsfeed-demo">
-            <div class="demo-header">
-              <span class="demo-title">Alertes · Votre quartier</span>
-              <span class="demo-radius">1 km</span>
-            </div>
-            <div class="demo-item demo-item--red">
-              <div class="demo-dot demo-dot--red"></div>
-              <div class="demo-content">
-                <strong>Cambriolage signalé</strong>
-                <span>Chemin des Acacias · il y a 45 min</span>
-              </div>
-              <button class="demo-cta">Intervenir</button>
-            </div>
-            <div class="demo-item demo-item--orange">
-              <div class="demo-dot demo-dot--orange"></div>
-              <div class="demo-content">
-                <strong>Véhicule suspect</strong>
-                <span>Route de Chêne · il y a 2h</span>
-              </div>
-            </div>
-            <div class="demo-item demo-item--yellow">
-              <div class="demo-dot demo-dot--yellow"></div>
-              <div class="demo-content">
-                <strong>Tentative d'intrusion</strong>
-                <span>Rue du Marché · il y a 4h</span>
-              </div>
-            </div>
-            <div class="demo-item">
-              <div class="demo-dot demo-dot--green"></div>
-              <div class="demo-content">
-                <strong>Intervention terminée ✓</strong>
-                <span>Bd des Promenades · il y a 6h</span>
-              </div>
-            </div>
-          </div>
+        <p class="hero-note">Gratuit, avec ou sans abonnement.</p>
+        <p class="hero-liens">
+          <a href="/activer-les-alertes">Activer les alertes, pas à pas</a>
+          <a href="/carte">Voir la carte des événements</a>
+        </p>
+      </div>
+      <figure class="hero-visual">
+        <div class="tel">
+          <img src="/assets/alertes/app-alertes-liste.jpg" alt="Smartphone affichant l'onglet Alertes de l'app Edgward : cambrioleurs arrêtés, routes fermées, accident de montagne, périmètre de sécurité de la police cantonale" width="700" height="1517" loading="eager">
         </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FONCTIONNEMENT -->
+  <section class="section fonctionnement" id="solution">
+    <div class="container fonct-grid">
+      <div class="ecrans">
+        <div class="tel"><img src="/assets/alertes/app-alertes-preferences.jpg" alt="App Edgward, écran Préférences : choix des cantons, notifications activées, catégories criminalité, manifestation, accident, incendie, transport, météo, santé" width="700" height="1517" loading="lazy"></div>
+        <div class="tel"><img src="/assets/alertes/app-alertes-detail.jpg" alt="App Edgward, détail d'une alerte : deux cambrioleurs arrêtés, résumé des faits et bouton vers la source, la police cantonale fribourgeoise" width="700" height="1517" loading="lazy"></div>
+      </div>
+      <div>
+        <h2>L'information officielle, <em>rassemblée dans l'app</em></h2>
+        <p class="sous-titre">Elle existe, mais elle est dispersée entre polices cantonales, communes et médias. Edgward la réunit au même endroit.</p>
+        <dl class="liste">
+          {points.map(p => <div><dt>{p.titre}</dt><dd>{p.texte}</dd></div>)}
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- PROBLEM -->
-  <section class="section problem-section" id="probleme">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Le problème"
-        title="L'information sécurité locale, <em>c'est opaque</em>"
-        subtitle="Aujourd'hui, l’information officielle (polices cantonales, municipales, institutions, etc.) est parfois compliquée à obtenir rapidement."
-      />
-      <BenefitsGrid benefits={problems} cols={3} />
-    </div>
-  </section>
-
-  <!-- SOLUTION -->
-  <section class="section solution-section" id="solution">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Notre solution"
-        title="Un fil d'alertes <em>intelligent et local</em>"
-        subtitle="Aujourd'hui, l’information officielle (polices cantonales, municipales, institutions, etc.) est parfois compliquée à obtenir rapidement."
-      />
-      <BenefitsGrid benefits={solution} cols={3} />
-    </div>
-  </section>
-
-  <!-- USE CASES -->
-  <section class="section usecases-section" id="usages">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Cas d'usage"
-        title="Quand les alertes vous <em>sont utiles</em>"
-      />
-      <BenefitsGrid benefits={useCases} cols={3} />
-      <p class="usecase-more">
-        Vous partez bientôt ? Lisez notre guide :
-        <a href="/blog/surveiller-son-domicile-pendant-les-vacances">Surveiller son domicile à distance pendant les vacances →</a>
-      </p>
+  <!-- FAITS RÉCENTS ET USAGES -->
+  <section class="section recents-section" id="usages">
+    <div class="container recents-grid">
+      <div>
+        <h2>Ces derniers jours <em>en Suisse romande</em></h2>
+        <ul class="recents">
+          {recents.map(e => (
+            <li>
+              <strong>{e.titre}</strong>
+              <span>{e.lieu} · <time datetime={iso(e.jour)}>{dateFr(e.jour)}</time> · Source : {e.source}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="recents-note">Faits recensés sur notre carte, mise à jour le <time datetime={dateCollecte.toISOString()}>{dateFr(dateCollecte)}</time>. <a href="/carte">Ouvrir la carte</a></p>
+      </div>
+      <div>
+        <h2>Quand les alertes <em>vous servent</em></h2>
+        <dl class="liste">
+          {usages.map(u => (
+            <div>
+              <dt>{u.titre}</dt>
+              <dd>{u.texte} {u.lien && <a href={u.lien.href}>{u.lien.texte}</a>}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="recents-note">À lire : <a href="/blog/surveiller-son-domicile-pendant-les-vacances">Surveiller son domicile à distance pendant les vacances</a></p>
+      </div>
     </div>
   </section>
 
   <!-- FINAL CTA -->
   <FinalCTA
     title="Découvrez les alertes dans <em>l'application</em>"
-    description="Téléchargez Edgward et activez les alertes de votre quartier dès aujourd'hui."
+    description="Téléchargez Edgward et activez les alertes de votre canton dès aujourd'hui."
     appStoreUrl="https://apps.apple.com/ch/app/edgward/id6503622410"
     playStoreUrl="https://play.google.com/store/apps/details?id=ch.edgward.app.clients"
   />
 </Base>
 
 <style>
-  .hero { background: var(--navy); color: white; padding: 72px 0 56px; overflow: hidden; position: relative; }
-  .hero::before { content: ''; position: absolute; top: -300px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 2; }
-  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
-  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand-light); padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1px solid rgba(70,120,220,0.3); }
-  .hero-badge--free { background: rgba(74,222,128,0.12); color: #4ade80; border-color: rgba(74,222,128,0.4); font-weight: 700; }
-  .hero-badge-dot { width: 7px; height: 7px; background: var(--brand-light); border-radius: 50%; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.2); } }
-  .hero h1 { font-size: clamp(36px, 4.5vw, 54px); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 20px; color: white; }
+  /* HERO */
+  .hero { background: var(--navy); color: white; padding: 52px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(32px, 4.2vw, 50px); font-weight: 800; line-height: 1.07; letter-spacing: -0.025em; margin-bottom: 18px; color: white; }
   .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
-  .hero-content > p { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 520px; }
-  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
-  .hero-note { margin-top: 20px; font-size: 14px; line-height: 1.55; color: #cbd5e1; max-width: 480px; }
-  .hero-note svg { color: var(--brand-light); vertical-align: -2px; margin-right: 6px; }
-  .hero-note strong { color: white; font-weight: 700; }
-  .hero-note a { color: var(--brand-light); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-  .hero-note a:hover { color: white; }
+  .hero-content > .hero-lead { font-size: 18px; line-height: 1.55; color: #cbd5e1; margin-bottom: 26px; max-width: 540px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .store-btn { background: #000; border: 1px solid rgba(255,255,255,0.15); color: white; padding: 10px 18px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: background 0.2s ease, border-color 0.2s ease; }
+  .store-btn:hover { background: #1a1a1a; border-color: rgba(255,255,255,0.3); }
+  .store-txt { display: flex; flex-direction: column; line-height: 1.15; }
+  .store-sub { font-size: 10px; color: #94a3b8; }
+  .store-main { font-size: 14px; font-weight: 600; }
+  .hero-content > .hero-note { font-size: 14px; color: #a9b6c8; margin-bottom: 20px; }
+  .hero-content > .hero-liens { display: flex; flex-wrap: wrap; gap: 8px 26px; font-size: 15px; }
+  .hero-liens a { color: white; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .hero-visual { margin: 0; display: flex; justify-content: center; }
 
-  /* NEWSFEED DEMO */
-  .hero-visual { display: flex; align-items: center; justify-content: center; min-height: 380px; }
-  .newsfeed-demo { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 20px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 10px; }
-  .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-  .demo-title { font-size: 13px; font-weight: 600; color: white; }
-  .demo-radius { font-size: 11px; color: var(--brand-light); background: var(--brand-soft); padding: 2px 8px; border-radius: 100px; font-weight: 600; border: 1px solid rgba(70,120,220,0.3); }
-  .demo-item { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.04); border-radius: 8px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.06); }
-  .demo-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .demo-dot--red { background: #ef4444; box-shadow: 0 0 6px rgba(239,68,68,0.6); }
-  .demo-dot--orange { background: #f97316; box-shadow: 0 0 6px rgba(249,115,22,0.6); }
-  .demo-dot--yellow { background: #eab308; }
-  .demo-dot--green { background: #22c55e; }
-  .demo-content { flex: 1; display: flex; flex-direction: column; gap: 2px; }
-  .demo-content strong { font-size: 12px; color: white; font-weight: 600; }
-  .demo-content span { font-size: 10px; color: #94a3b8; }
-  .demo-cta { background: var(--brand); color: white; border: none; border-radius: 6px; font-size: 11px; font-weight: 600; padding: 4px 10px; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.2s ease; }
-  .demo-cta:hover { background: var(--brand-dark); }
+  /* Smartphone : cadre dessiné autour d'une capture réelle */
+  .tel { box-sizing: border-box; width: 250px; padding: 8px; background: #07090b; border-radius: 40px; box-shadow: 0 0 0 1.5px #3b424b, 0 24px 48px rgba(0,0,0,0.45); }
+  .tel img { display: block; width: 100%; height: auto; border-radius: 32px; }
 
-  .problem-section { background: white; }
-  .solution-section { background: var(--soft); }
-  .usecases-section { background: white; }
-  .usecase-more { text-align: center; margin-top: 28px; font-size: 15px; color: var(--text-muted); }
-  .usecase-more a { color: var(--brand); text-decoration: none; font-weight: 600; }
-  .usecase-more a:hover { text-decoration: underline; }
+  /* FONCTIONNEMENT */
+  .fonct-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
+  .ecrans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; max-width: 470px; }
+  .ecrans .tel { width: 100%; padding: 6px; border-radius: 32px; box-shadow: 0 0 0 1.5px #3b424b, 0 18px 36px rgba(15,23,42,0.25); }
+  .ecrans .tel img { border-radius: 26px; }
+  .ecrans .tel + .tel { margin-top: 44px; }
+  .sous-titre { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; }
+  .liste > div { padding: 14px 0; border-top: 1px solid var(--border); }
+  .liste dt { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .liste dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text-muted); }
+  .liste dd a, .recents-note a { color: var(--brand); font-weight: 600; }
 
-  /* PRIVACY */
-  .privacy-section { background: var(--soft); }
-  .privacy-block { display: flex; align-items: flex-start; gap: 24px; background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; max-width: 680px; margin: 0 auto; }
-  .privacy-icon { width: 56px; height: 56px; background: var(--brand-soft); border-radius: 14px; display: flex; align-items: center; justify-content: center; color: var(--brand); flex-shrink: 0; }
-  .privacy-content h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
-  .privacy-content p { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
-  .privacy-content a { color: var(--brand); text-decoration: none; font-weight: 600; }
+  /* FAITS RÉCENTS ET USAGES */
+  .recents-section { background: var(--soft); }
+  .recents-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .recents-section h2 { font-size: clamp(26px, 2.8vw, 34px); margin-bottom: 16px; }
+  .recents-section .liste > div, .recents li { border-top: 1px solid #d8dee8; }
+  .recents { list-style: none; }
+  .recents li { padding: 14px 0; display: flex; flex-direction: column; gap: 3px; }
+  .recents strong { font-size: 17px; font-weight: 700; line-height: 1.35; color: var(--navy); }
+  .recents span { font-size: 14px; color: var(--text-muted); }
+  .recents-note { margin-top: 0; padding-top: 14px; border-top: 1px solid #d8dee8; font-size: 15px; color: var(--text-muted); }
 
   @media (max-width: 1024px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-visual { order: -1; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .fonct-grid { grid-template-columns: 1fr; gap: 32px; }
+    .ecrans { margin: 0 auto; }
+    .recents-grid { grid-template-columns: 1fr; gap: 40px; }
   }
   @media (max-width: 768px) {
-    .hero { padding: 48px 0 40px; }
-    .privacy-block { flex-direction: column; text-align: center; }
-    .privacy-icon { margin: 0 auto; }
+    .hero { padding: 28px 0 36px; }
+    .hero h1 { font-size: clamp(28px, 7.8vw, 38px); margin-bottom: 12px; }
+    .hero-content > .hero-lead { font-size: 16px; margin-bottom: 18px; }
+    .tel { width: 230px; }
+    .ecrans { gap: 12px; max-width: 342px; }
+    .ecrans .tel + .tel { margin-top: 28px; }
   }
 </style>
