@@ -7,7 +7,7 @@ interface Props {
 
 const {
   mediaLogos = ['RTS', 'Léman Bleu', 'Tribune de Genève', '24heures'],
-  rating = "4,8/5 · 2'500+ utilisateurs",
+  rating = "2'500+ utilisateurs",
   label = 'Vu dans',
 } = Astro.props;
 ---
@@ -19,7 +19,7 @@ const {
       <div class="trust-logos">
         {mediaLogos.map(logo => <a href="/medias">{logo}</a>)}
       </div>
-      <div class="trust-rating"><span class="star" aria-hidden="true">★</span> {rating}</div>
+      <div class="trust-rating">{rating}</div>
     </div>
   </div>
 </section>

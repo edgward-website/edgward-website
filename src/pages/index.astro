@@ -1,324 +1,237 @@
 ---
 import Base from '../layouts/Base.astro';
-import DiagnosticAmorce from '../components/DiagnosticAmorce.astro';
-import CarteApercu from '../components/CarteApercu.astro';
-import LocalCoverage from '../components/LocalCoverage.astro';
+import geo from '../data/cantons-romands.json';
+import carte from '../data/evenements-securite.json';
+import { evenementsLocaux } from '../utils/evenementsLocaux';
+import { pagesCantons, villesPrincipales } from '../data/localPages';
 import { partners } from '../data/partners';
 import { site } from '../data/site';
+
+const temoignages = [
+  { quote: "Intervention très rapide, l'agent m'a appelée une fois sur place pour me rassurer. Le sérieux d'une vraie entreprise de sécurité, la simplicité d'une app.", nom: 'Hélène T.', lieu: 'Cologny GE' },
+  { quote: "J'ai eu peur qu'il soit arrivé quelque chose à mon chien, j'ai demandé une intervention. Plus de peur que de mal, l'agent a été rapide et rassurant.", nom: 'Sandy C.', lieu: 'Carouge GE' },
+  { quote: "Des inconnus dans notre garage de Belmont. L'agent est intervenu à deux. Plus avantageux qu'un raccordement d'alarme classique.", nom: 'Mike K.', lieu: 'Belmont VD' },
+];
+
+// Carte : vrais points et dernier cambriolage recensé (mêmes données que la page /carte).
+const leger = (d: string) => d.replace(/-?\d+\.\d+/g, (n) => String(Math.round(Number(n))));
+const cantons = geo.cantons.filter((c) => c.romand).map((c) => leger(c.d));
+const lacs = (geo.lakes as string[]).filter((d) => Number(d.match(/^M(-?[\d.]+)/)?.[1]) < 380).map(leger);
+const points = (carte.evenements ?? []).map((e) => ({
+  x: (192 * e.lon - 1081.9).toFixed(1),
+  y: (-276.6 * e.lat + 13248.9).toFixed(1),
+  categorie: e.categorie,
+}));
+const dateFr = (d: Date) =>
+  new Intl.DateTimeFormat('fr-CH', { timeZone: 'Europe/Zurich', day: 'numeric', month: 'long' }).format(d).replace(/^1 /, '1er ');
+const dernier = evenementsLocaux({ categorie: 'cambriolage', max: 1 })[0];
 ---
 
 <Base
   title="Patrouille de sécurité à la demande à Genève et en Suisse romande | Edgward"
-  description="Un doute chez vous ? Les entreprises de sécurité agréées près de chez vous annoncent leur prix et leur délai estimé. Vous choisissez, l'agent part."
+  description="Un doute chez vous ou un départ en vacances ? Commandez dans l'app une patrouille ou des rondes d'entreprises de sécurité agréées. Prix connu avant de payer."
 >
-
-  <!-- HERO -->
+  <!-- HERO : une promesse, deux portes -->
   <section class="hero" id="particuliers">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-badge">
-            <span class="hero-badge-dot" aria-hidden="true"></span>
-            Disponible en Suisse romande
-          </div>
-          <h1>Un doute chez vous ?<br>Une patrouille<br><em>part maintenant</em>.</h1>
-          <p>Vous déclenchez depuis l'app. Les entreprises de sécurité agréées disponibles autour de votre adresse se positionnent, avec leur prix et leur délai estimé. Vous choisissez, l'agent part.</p>
-          <div class="hero-ctas">
-            <a href={site.apps.appStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur l'App Store">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-              <span class="store-txt"><span class="store-sub">Télécharger sur</span><span class="store-main">App Store</span></span>
-            </a>
-            <a href={site.apps.playStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Disponible sur Google Play">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.19l2.807 1.626a1 1 0 010 1.73l-2.808 1.626-2.496-2.491 2.497-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
-              <span class="store-txt"><span class="store-sub">Disponible sur</span><span class="store-main">Google Play</span></span>
-            </a>
-          </div>
-          <a href="/comment-ca-marche" class="hero-demo">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-            Voir la démo (60 s)
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Un agent de sécurité chez vous, <em>quand vous en avez besoin</em>.</h1>
+        <p class="hero-lead">L'app Edgward vous envoie un agent d'une entreprise de sécurité agréée, en Suisse romande. Vous voyez le prix avant de valider.</p>
+        <div class="portes">
+          <a href="/intervention" class="porte">
+            <span class="porte-titre">Un doute maintenant ? Une patrouille part.</span>
+            <span class="porte-texte">Les entreprises disponibles annoncent leur prix et leur délai estimé. Vous choisissez.</span>
           </a>
-          <p class="hero-reassurance">1 mois d'essai gratuit</p>
-          <div class="hero-audiences" aria-label="Type de client">
-            <a href="/particuliers" class="audience-card active">
-              <div class="audience-title">Particuliers</div>
-              <div class="audience-desc">Votre maison, vos proches, 24/7</div>
-            </a>
-            <a href="/entreprises" class="audience-card">
-              <div class="audience-title">Entreprises</div>
-              <div class="audience-desc">Locaux, chantiers, commerces</div>
-            </a>
-            <a href="/communes" class="audience-card">
-              <div class="audience-title">Communes</div>
-              <div class="audience-desc">Découvrez les possibilités</div>
-            </a>
+          <a href="/rondes" class="porte">
+            <span class="porte-titre">Vous partez ? Un agent passe.</span>
+            <span class="porte-texte">Ronde, boîte aux lettres, chat nourri. Dès CHF 15.- le passage, sans abonnement.</span>
+          </a>
+          <a href="/alertes" class="porte porte--fine">
+            <span class="porte-titre">Gratuit : les alertes de sécurité de votre canton.</span>
+          </a>
+        </div>
+        <div class="hero-ctas">
+          <a href={site.apps.appStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur l'App Store">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <span class="store-txt"><span class="store-sub">Télécharger sur</span><span class="store-main">App Store</span></span>
+          </a>
+          <a href={site.apps.playStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Disponible sur Google Play">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.19l2.807 1.626a1 1 0 010 1.73l-2.808 1.626-2.496-2.491 2.497-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+            <span class="store-txt"><span class="store-sub">Disponible sur</span><span class="store-main">Google Play</span></span>
+          </a>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <div class="ecrans">
+          <div class="ecran">
+            <img src="/assets/accueil/app-accueil.jpg" alt="App Edgward, écran d'accueil : Ed le hibou, le gros bouton bleu pour demander une intervention à l'adresse « Maison », et en bas les onglets des alertes et des rondes" width="700" height="1383" loading="eager">
+            <span class="repere repere--interv">Intervention</span>
+            <span class="repere repere--alertes">Alertes</span>
+            <span class="repere repere--rondes">Rondes</span>
+          </div>
+          <div class="ecran">
+            <img src="/assets/rondes/etape-4-rapport.jpg" alt="App Edgward, rapport d'un passage de 19 h 42 à 19 h 58 : boîte aux lettres vidée, chat nourri, rien à signaler" width="600" height="1300" loading="eager">
           </div>
         </div>
+        <figcaption>L'app Edgward : l'écran d'accueil et ses trois services, puis le rapport d'une ronde.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-        <div class="hero-visual" aria-hidden="true">
-          <div class="ed-container">
-            <div class="ed-halo"></div>
-            <div class="ed-rings">
-              <div class="ed-ring"></div>
-              <div class="ed-ring"></div>
-              <div class="ed-ring"></div>
+  <!-- PREUVES : entreprises partenaires et presse -->
+  <section class="preuves" aria-label="Entreprises partenaires et presse">
+    <div class="container">
+      <h2>Un réseau d'entreprises de sécurité agréées, pas un prestataire unique</h2>
+      <ul class="logos">
+        {partners.map(p => (
+          <li><a href="/partenaires" aria-label={p.name}><img src={p.logo} alt={p.name} loading="lazy" width="120" height="56"></a></li>
+        ))}
+      </ul>
+      <p class="presse">Vu dans <a href="/medias">RTS, Léman Bleu, Tribune de Genève et 24heures</a> <span>2'500+ utilisateurs</span></p>
+    </div>
+  </section>
+
+  <!-- LES DEUX SERVICES : fonctionnement et prix de chacun -->
+  <section class="section services" id="comment-ca-marche">
+    <div class="container">
+      <div class="entete">
+        <h2>Deux services, <em>une seule app</em></h2>
+        <p>Aucun matériel à installer. Aucun engagement long terme.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service" id="tarifs">
+          <figure class="service-img">
+            <div class="visuel"><img src="/assets/accueil/agent-intervention.jpg" alt="Un agent de sécurité, vu de dos, brassard orange au bras, avance sur un chemin le long d'une haie" width="856" height="783" loading="lazy"></div>
+            <figcaption>Sur place : un agent de sécurité.</figcaption>
+          </figure>
+          <h3><span>Un doute maintenant ?</span> L'intervention à la demande</h3>
+          <ol class="pas">
+            <li>Vous déclenchez la demande dans l'app.</li>
+            <li>Les entreprises disponibles annoncent leur prix et leur délai estimé.</li>
+            <li>Vous choisissez, vous suivez l'agent en temps réel, puis vous recevez son rapport.</li>
+          </ol>
+          <dl class="tarifs">
+            <div><dt>Abonnement</dt><dd>CHF 15/mois</dd><dd class="precision">Ou CHF 150/an. Le premier mois est offert.</dd></div>
+            <div><dt>Chaque intervention</dt><dd>CHF 105 à 170</dd><dd class="precision">En moyenne. Payée uniquement quand vous la déclenchez, y compris pendant le mois d'essai.</dd></div>
+          </dl>
+          <p class="service-note">L'abonnement coûte environ 5× moins qu'une télésurveillance traditionnelle.</p>
+          <p class="service-liens"><a href="/intervention" class="lien">Voir l'intervention en détail</a><a href="/comment-ca-marche" class="lien-fin">Voir la démo (60 s)</a></p>
+        </article>
+        <article class="service" id="rondes">
+          <figure class="service-img">
+            <div class="visuel visuel--tel">
+              <div class="tel"><img src="/assets/accueil/app-rondes-services.jpg" alt="Smartphone affichant l'app Edgward, onglet Services : ronde planifiée, dès 15 CHF le passage, paiement en une fois, bouton Commander une ronde" width="780" height="1691" loading="lazy"></div>
             </div>
-          </div>
-        </div>
+            <figcaption>Dans l'app : l'onglet Services, pour commander une ronde.</figcaption>
+          </figure>
+          <h3><span>Vous partez ?</span> Les rondes planifiées</h3>
+          <ol class="pas">
+            <li>Vous choisissez vos dates et le temps sur place.</li>
+            <li>Vous comparez les prix des entreprises et vous payez dans l'app.</li>
+            <li>Après chaque passage, vous recevez le rapport.</li>
+          </ol>
+          <dl class="tarifs">
+            <div><dt>Abonnement</dt><dd>Aucun</dd></div>
+            <div><dt>Chaque passage</dt><dd>Dès CHF 15.-</dd><dd class="precision">Exemple : 10 rondes de 5 minutes pendant vos vacances, CHF 150.-</dd></div>
+          </dl>
+          <p class="service-liens"><a href="/rondes" class="lien">Voir les rondes en détail</a></p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- AMORCE DIAGNOSTIC (comparis-like : démarre le diagnostic depuis la home) -->
-  <DiagnosticAmorce />
-
-  <!-- DÉFINITION (réponse « qu'est-ce qu'Edgward », lisible par Google et les moteurs IA) -->
-  <section aria-label="Qu'est-ce qu'Edgward" style="background: #fff; padding: 44px 0;">
+  <!-- TÉMOIGNAGES -->
+  <section class="section avis">
     <div class="container">
-      <p style="max-width: 860px; margin: 0 auto; text-align: center; font-size: 19px; line-height: 1.75; color: var(--navy);">
-        <strong>Edgward</strong> est une application suisse de sécurité à la demande qui permet aux particuliers et aux entreprises de commander 24h/24 l'intervention d'une patrouille de sécurité privée à leur domicile ou dans leurs locaux, avec ou sans système d'alarme ou caméra existant. Edgward est éditée par DBA Solutions Sàrl et couvre les cantons de Genève, Vaud et Neuchâtel.
+      <div class="entete"><h2>Ils font <em>confiance</em> à Edgward</h2></div>
+      <div class="avis-liste">
+        {temoignages.map(t => (
+          <figure>
+            <blockquote>«&nbsp;{t.quote}&nbsp;»</blockquote>
+            <figcaption><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span>{t.nom}, {t.lieu}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <figure class="fondateur">
+        <img src="/assets/daniel-barouch.jpg" alt="Daniel Barouch, fondateur d'Edgward" width="400" height="500" loading="lazy">
+        <div>
+          <blockquote>«&nbsp;Pendant des années, j'ai protégé des institutions, des événements et des personnalités. Avec Edgward, je veux mettre ce savoir-faire au service de tout le monde.&nbsp;»</blockquote>
+          <figcaption><strong>Daniel Barouch</strong>, fondateur d'Edgward. Plus de 20 ans dans la sécurité et la sûreté. <a href="/qui-sommes-nous">Qui sommes-nous</a></figcaption>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- AUSSI : carte et alertes (gratuit), installation (option) -->
+  <section class="section autres" id="services">
+    <div class="container">
+      <div class="entete"><h2>Edgward, c'est <em>aussi</em></h2></div>
+      <div class="autres-liste">
+        <article class="autre" id="carte">
+          <a href="/carte/" class="autre-img autre-carte" tabindex="-1" aria-hidden="true">
+            <svg viewBox="47 89 518 496">
+              {cantons.map((d) => <path class="ca-canton" d={d} />)}
+              {lacs.map((d) => <path class="ca-lac" d={d} />)}
+              {points.map((p) => <circle class={`ca-pt ca-pt--${p.categorie}`} cx={p.x} cy={p.y} r="11" />)}
+            </svg>
+          </a>
+          <div>
+            <h3><a href="/carte/">Que se passe-t-il près de chez&nbsp;vous&nbsp;?</a></h3>
+            <p><strong>Gratuit.</strong> Cambriolages, agressions, incendies : la carte des faits relayés par la police et les médias.</p>
+            {dernier && <p class="dernier">Dernier cambriolage recensé : <strong>{dernier.titre}</strong>, {dernier.lieu}, <time datetime={dernier.jour.toISOString().slice(0, 10)}>{dateFr(dernier.jour)}</time>.</p>}
+            <p class="dernier"><a href="/alertes" class="lien-fin">Recevoir les alertes gratuites</a></p>
+          </div>
+        </article>
+        <article class="autre" id="installation">
+          <a href="/installation-alarme-camera" class="autre-img" tabindex="-1" aria-hidden="true">
+            <img src="/assets/installation/camera-solaire-toit.jpg" alt="" width="900" height="1125" loading="lazy">
+          </a>
+          <div>
+            <h3><a href="/installation-alarme-camera">Envie d'équiper votre logement ?</a></h3>
+            <p><strong>En option.</strong> L'app fonctionne sans aucun matériel. Si vous souhaitez une alarme ou des caméras, nous vous aidons à choisir et nous installons. Généralement entre CHF 800.- et 2000.-, installé.</p>
+          </div>
+        </article>
+      </div>
+      <p class="diag-ligne">Quelle sécurité est vraiment faite pour vous ? <button type="button" data-open-diagnostic>Faire le diagnostic gratuit (1 minute)</button></p>
+    </div>
+  </section>
+
+  <!-- REPÈRES : professionnels, couverture locale (maillage interne), définition d'Edgward (Google et moteurs IA) -->
+  <section class="section reperes">
+    <div class="container">
+      <div class="reperes-grid">
+        <div id="professionnels">
+          <h2>Pour qui ?</h2>
+          <ul class="liens">
+            <li><a href="/particuliers">Particuliers</a> Votre domicile et vos proches, 24h/24.</li>
+            <li><a href="/entreprises">Entreprises</a> Locaux, chantiers, commerces : une alternative flexible à la télésurveillance.</li>
+            <li><a href="/communes">Communes</a> Comme Soral, subventionnez l'abonnement de vos habitants.</li>
+            <li><a href="/entreprises#centrales">Centrales d'alarme</a> Déléguez vos levées de doute.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Près de chez vous</h2>
+          <ul class="liens">
+            <li class="cantons">{pagesCantons.map(c => <a href={c.href}>{c.name}</a>)}<a href="/edgward-en-suisse">Valais</a></li>
+            <li class="villes">{villesPrincipales.map(v => <a href={v.href}>{v.name}</a>)}</li>
+            <li><a href="/edgward-en-suisse">Voir toute notre couverture</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="definition">
+        <strong>Edgward</strong> est une application suisse de sécurité à la demande qui permet aux particuliers et aux entreprises de commander 24h/24 l'intervention d'une patrouille de sécurité privée à leur domicile ou dans leurs locaux, avec ou sans système d'alarme ou caméra existant. Edgward est éditée par DBA Solutions Sàrl et couvre la Suisse romande.
       </p>
     </div>
   </section>
-
-  <!-- TRUST BAR -->
-  <section class="trust" aria-label="Presse et évaluations">
-    <div class="container">
-      <div class="trust-inner">
-        <div class="trust-label">Vu dans</div>
-        <div class="trust-logos">
-          <a href="/medias">RTS</a>
-          <a href="/medias">Léman Bleu</a>
-          <a href="/medias">Tribune de Genève</a>
-          <a href="/medias">24heures</a>
-        </div>
-        <div class="trust-rating"><span class="star" aria-hidden="true">★</span> 4,8/5 · 2'500+ utilisateurs</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="section" id="comment-ca-marche">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-eyebrow">Comment ça marche</span>
-        <h2>Sécurité à la demande<br>en <em>3 étapes</em></h2>
-        <p class="section-subtitle">Aucune installation matérielle. Aucun engagement long terme.</p>
-      </div>
-      <div class="steps">
-        <div class="step fade-in">
-          <div class="step-num" aria-hidden="true">1</div>
-          <h3>Abonnez-vous</h3>
-          <p>Dès CHF 15/mois. Accédez à la plateforme et à notre réseau d’entreprises partenaires.</p>
-        </div>
-        <div class="step fade-in">
-          <div class="step-num" aria-hidden="true">2</div>
-          <h3>Configurez vos lieux</h3>
-          <p>Adresse, consignes, boîtier à clés. Vos données restent sur votre téléphone et ne sont transmises qu'au moment de l'intervention.</p>
-        </div>
-        <div class="step fade-in">
-          <div class="step-num" aria-hidden="true">3</div>
-          <h3>Commandez en 1 clic</h3>
-          <p>Choisissez la patrouille selon l’entreprise de votre choix, le prix ou le temps d’intervention. Suivez l’intervention en temps réel et recevez un rapport détaillé à la fin.</p>
-        </div>
-      </div>
-      <div class="steps-cta fade-in">
-        <a href="/comment-ca-marche" class="btn-ghost">En savoir plus sur le fonctionnement →</a>
-      </div>
-    </div>
-  </section>
-
-  <CarteApercu />
-
-  <!-- POURQUOI C'EST RAPIDE (la sélection du réseau, pas une promesse de délai) -->
-  <section class="section speed-section" id="rapidite">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-eyebrow">Rapidité</span>
-        <h2>Pourquoi une patrouille<br>arrive <em>vite</em> chez vous</h2>
-        <p class="section-subtitle">Nous ne promettons pas un chrono. Nous mettons en concurrence tout un réseau d'entreprises de sécurité sur chaque demande, et c'est ce qui raccourcit le délai.</p>
-      </div>
-      <div class="speed-grid">
-        <div class="speed-card fade-in">
-          <div class="speed-num" aria-hidden="true">01</div>
-          <h3>Un réseau, pas un prestataire unique</h3>
-          <p>Avec un contrat classique, une seule société intervient, où qu'elle se trouve au moment de votre appel. Edgward interroge toutes les entreprises partenaires disponibles autour de votre adresse et vous propose celles qui peuvent s'y rendre.</p>
-        </div>
-        <div class="speed-card fade-in">
-          <div class="speed-num" aria-hidden="true">02</div>
-          <h3>Des entreprises choisies pour leur couverture</h3>
-          <p>Chaque partenaire est une entreprise de sécurité agréée, avec du personnel formé et assuré, sélectionnée notamment sur sa présence réelle sur le terrain dans votre secteur. Plus le réseau est dense près de chez vous, plus la patrouille est proche.</p>
-        </div>
-        <div class="speed-card fade-in">
-          <div class="speed-num" aria-hidden="true">03</div>
-          <h3>Le délai s'affiche avant que vous confirmiez</h3>
-          <p>Chaque entreprise annonce son propre temps d'intervention estimé et son prix. Vous décidez en connaissance de cause, puis vous suivez l'agent en temps réel jusqu'à son arrivée. Personne ne vous vend un délai à l'aveugle.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING PREVIEW -->
-  <section class="section pricing-section" id="tarifs">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-eyebrow">Exemple concret</span>
-        <h2>Combien ça coûte <em>vraiment</em> ?</h2>
-        <p class="section-subtitle">Abonnement fixe + uniquement les interventions que vous demandez. Zéro frais caché.</p>
-      </div>
-      <div class="pricing-card fade-in">
-        <div class="pricing-text">
-          <h3>5× moins cher qu'un abonnement traditionnel de télésurveillance</h3>
-          <p>Avec Edgward, pas d'installation à 2 000-6 000 CHF, pas d'engagement sur plusieurs années. Vous payez l'abonnement à la plateforme + les interventions réellement déclenchées, c'est tout.</p>
-        </div>
-        <div class="price-table" aria-label="Grille tarifaire indicative">
-          <div class="price-row"><span class="label">Abonnement (base annuelle)</span><span class="value">CHF 12.5/mois</span></div>
-          <div class="price-row"><span class="label">Intervention (prix moyen par intervention)</span><span class="value">~CHF 105 - CHF 170</span></div>
-          <div class="price-highlight"><span>Essai gratuit</span><span>1 mois</span></div>
-        </div>
-        <p class="pricing-reassurance">Pas de frais cachés · Pas d'engagement · Votre sécurité à portée de clic</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSTALLATION ALARME ET CAMÉRAS (option) -->
-  <section class="section equip" id="installation">
-    <div class="container equip-grid">
-      <img src="/assets/installation/camera-solaire-toit.jpg" alt="Caméra de surveillance à panneau solaire fixée sous un toit" width="900" height="1125" loading="lazy">
-      <div>
-        <h2>Envie d'équiper <em>votre logement</em> ?</h2>
-        <p>L'application fonctionne sans aucun matériel. Mais si vous souhaitez une alarme ou des caméras, nous vous aidons à choisir ce qui convient chez vous et nous l'installons.</p>
-        <p>Généralement entre <strong>CHF 800.- et 2000.-</strong>, installé.</p>
-        <a href="/installation-alarme-camera" class="btn-primary">Voir l'installation d'alarme et de caméras</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- SORAL + PARTNERS -->
-  <section class="section" id="partenaires">
-    <div class="container">
-      <div class="soral fade-in">
-        <img src="/assets/ed-pose.png" alt="" class="soral-ed" width="90" height="90" aria-hidden="true" loading="lazy">
-        <div class="soral-text">
-          <span class="soral-badge">★ Première commune partenaire</span>
-          <h4>Soral subventionne Edgward pour ses habitants</h4>
-          <p>Un modèle reproductible pour toutes les communes genevoises. Un montant de l’abonnement pris en charge par la commune. Sécurité de proximité sans charge opérationnelle.</p>
-        </div>
-        <a href="/communes" class="soral-cta">Découvrir le modèle communes →</a>
-      </div>
-      <p class="partners-title">Sélection d’entreprises de sécurité partenaires</p>
-      <div class="partners-grid fade-in" aria-label="Partenaires sécurité">
-        {partners.map(p => (
-          <a href="/partenaires" class="partner" aria-label={p.name}>
-            {p.logo
-              ? <img src={p.logo} alt={p.name} class="partner-logo" loading="lazy" width="120" height="56">
-              : <span class="partner-name">{p.name}</span>}
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section testimonials-section">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-eyebrow">Témoignages</span>
-        <h2>Ils font <em>confiance</em> à Edgward</h2>
-      </div>
-      <div class="testimonials">
-        <article class="testimonial fade-in">
-          <div class="testimonial-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-          <blockquote>« Intervention très rapide, l'agent m'a appelée une fois sur place pour me rassurer. Le sérieux d'une vraie entreprise de sécurité, la simplicité d'une app. »</blockquote>
-          <footer class="testimonial-author">
-            <div class="testimonial-avatar" aria-hidden="true">HT</div>
-            <div>
-              <div class="testimonial-name">Hélène T.</div>
-              <div class="testimonial-role">Cologny GE</div>
-            </div>
-          </footer>
-        </article>
-        <article class="testimonial fade-in">
-          <div class="testimonial-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-          <blockquote>« J'ai eu peur qu'il soit arrivé quelque chose à mon chien, j'ai demandé une intervention. Plus de peur que de mal, l'agent a été rapide et rassurant. »</blockquote>
-          <footer class="testimonial-author">
-            <div class="testimonial-avatar" aria-hidden="true">SC</div>
-            <div>
-              <div class="testimonial-name">Sandy C.</div>
-              <div class="testimonial-role">Carouge GE</div>
-            </div>
-          </footer>
-        </article>
-        <article class="testimonial fade-in">
-          <div class="testimonial-stars" aria-label="5 étoiles sur 5">★★★★★</div>
-          <blockquote>« Des inconnus dans notre garage de Belmont. L'agent est intervenu à deux. Plus avantageux qu'un raccordement d'alarme classique. »</blockquote>
-          <footer class="testimonial-author">
-            <div class="testimonial-avatar" aria-hidden="true">MK</div>
-            <div>
-              <div class="testimonial-name">Mike K.</div>
-              <div class="testimonial-role">Belmont VD</div>
-            </div>
-          </footer>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- B2B CARDS -->
-  <section class="section" id="professionnels">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-eyebrow">Vous êtes un professionnel ?</span>
-        <h2>Trois façons de <em>travailler avec Edgward</em></h2>
-      </div>
-      <div class="b2b-grid">
-        <div class="b2b-card fade-in">
-          <span class="b2b-eyebrow">Entreprises</span>
-          <h3>Protégez locaux, chantiers, commerces</h3>
-          <p>Pour les PME et grandes structures qui veulent une alternative flexible à la télésurveillance classique.</p>
-          <ul class="b2b-features">
-            <li>Pas d'installation</li>
-            <li>Intervention à la demande</li>
-            <li>Facturation transparente</li>
-          </ul>
-          <a href="/entreprises" class="btn-dark">Découvrir</a>
-        </div>
-        <div class="b2b-card featured fade-in">
-          <span class="b2b-eyebrow">Communes</span>
-          <h3>Sécurité de proximité pour vos habitants</h3>
-          <p>Le modèle qui a séduit Soral : subventionnez l'abonnement pour vos habitants, sans aucune charge opérationnelle.</p>
-          <ul class="b2b-features">
-            <li>Montant de la subvention flexible</li>
-            <li>Zéro gestion opérationnelle</li>
-            <li>Pilotage budgétaire simple</li>
-          </ul>
-          <a href="/communes" class="btn-primary">Le modèle communes</a>
-        </div>
-        <div class="b2b-card fade-in">
-          <span class="b2b-eyebrow">Centrales d'alarme</span>
-          <h3>Déléguez vos levées de doute</h3>
-          <p>Une centrale traite et envoie la patrouille la plus proche parmi les entreprises disponibles.</p>
-          <ul class="b2b-features">
-            <li>Intégration simple</li>
-            <li>Définissez le montant maximum de l’intervention</li>
-            <li>Rapport automatique</li>
-          </ul>
-          <a href="/entreprises#centrales" class="btn-dark">En savoir plus</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COUVERTURE LOCALE (maillage interne SEO) -->
-  <LocalCoverage background="soft" />
 
   <!-- FINAL CTA / DOWNLOAD -->
   <section class="final-cta" id="telecharger">
     <div class="container">
       <div class="final-grid">
-        <img src="/assets/ed-pouce.png" alt="" class="final-ed" width="180" height="180" aria-hidden="true" loading="lazy">
+        <figure class="final-ed"><img src="/assets/ed-pouce.png" alt="" width="180" height="180" loading="lazy"><figcaption>Ed, le hibou de garde de l'app</figcaption></figure>
         <div class="final-left">
           <h2>Prêt à confier votre sécurité<br>à <em>Ed et son équipe</em> ?</h2>
-          <p>Téléchargez l'application et testez gratuitement pendant 1 mois. Résiliable à tout moment, sans frais.</p>
+          <p>Téléchargez l'application. Les alertes sont gratuites et les rondes se commandent sans abonnement. Pour l'intervention, le premier mois d'abonnement est offert et vous résiliez quand vous voulez, sans frais.</p>
           <div class="stores">
             <a href="https://apps.apple.com/ch/app/edgward/id6503622410" class="store-btn" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
@@ -401,202 +314,224 @@ import { site } from '../data/site';
 </script>
 
 <style>
+  .entete { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+  .entete h2 { margin-bottom: 10px; }
+  .entete p { font-size: 17px; color: var(--text-muted); line-height: 1.6; }
+  .lien { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .lien:hover { color: var(--brand); }
+
   /* HERO */
-  .hero { background: var(--navy); color: white; padding: 72px 0 56px; overflow: hidden; position: relative; }
-  .hero::before { content: ''; position: absolute; top: -300px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
-  .hero::after { content: ''; position: absolute; bottom: -200px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(70,120,220,0.1) 0%, transparent 70%); pointer-events: none; }
-  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 2; }
-  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand-light); padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1px solid rgba(70,120,220,0.3); margin-bottom: 22px; }
-  .hero-badge-dot { width: 7px; height: 7px; background: var(--brand-light); border-radius: 50%; animation: pulse 2s infinite; }
-  .hero h1 { font-size: clamp(38px, 5vw, 58px); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; margin-bottom: 20px; color: white; }
+  .hero { background: var(--navy); color: white; padding: 46px 0 52px; }
+  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 4.1vw, 48px); font-weight: 800; line-height: 1.07; letter-spacing: -0.025em; margin-bottom: 16px; color: white; }
   .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); letter-spacing: -0.01em; }
-  .hero p { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 520px; }
-  .hero-ctas { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-  .store-btn { background: #000; border: 1px solid rgba(255,255,255,0.15); color: white; padding: 10px 18px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
-  .store-btn:hover { background: #1a1a1a; border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+  .hero-content > .hero-lead { font-size: 17px; line-height: 1.55; color: #cbd5e1; margin-bottom: 18px; max-width: 540px; }
+  .portes { border-bottom: 1px solid rgba(255,255,255,0.16); margin-bottom: 22px; max-width: 560px; }
+  .porte { display: block; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.16); color: white; text-decoration: none; }
+  .porte-titre { display: block; font-size: 20px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .porte-titre::after { content: ' →'; color: var(--brand-light); white-space: nowrap; }
+  .porte-texte { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; color: #cbd5e1; }
+  .porte:hover .porte-titre { text-decoration: underline; text-underline-offset: 4px; }
+  .porte--fine { padding: 11px 0; }
+  .porte--fine .porte-titre { font-size: 16px; font-weight: 600; color: #dbe3ee; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .store-btn { background: #000; border: 1px solid rgba(255,255,255,0.15); color: white; padding: 10px 18px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: background 0.2s ease, border-color 0.2s ease; }
+  .store-btn:hover { background: #1a1a1a; border-color: rgba(255,255,255,0.3); }
   .store-txt { display: flex; flex-direction: column; line-height: 1.15; }
   .store-sub { font-size: 10px; color: #94a3b8; }
   .store-main { font-size: 14px; font-weight: 600; }
-  .hero-demo { display: inline-flex; align-items: center; gap: 7px; color: var(--brand-light); text-decoration: none; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
-  .hero-demo:hover { color: white; }
-  .hero-reassurance { font-size: 13px; color: #94a3b8; margin-bottom: 32px; }
-  .hero-audiences { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .audience-card { padding: 12px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; transition: all 0.2s ease; background: none; text-align: left; font-family: inherit; color: inherit; text-decoration: none; }
-  .audience-card:hover { background: rgba(255,255,255,0.05); transform: translateY(-2px); }
-  .audience-card.active { background: var(--brand-soft); border-color: rgba(70,120,220,0.5); }
-  .audience-card.active .audience-title { color: var(--brand-light); }
-  .audience-title { font-size: 13px; font-weight: 600; color: white; margin-bottom: 3px; }
-  .audience-desc { font-size: 11px; color: #94a3b8; line-height: 1.4; }
+  .hero-visual { margin: 0; }
+  .ecrans { display: grid; grid-template-columns: 1.18fr 1fr; gap: 18px; align-items: start; max-width: 470px; margin: 0 auto; }
+  .ecran { position: relative; }
+  .ecran + .ecran { margin-top: 48px; }
+  .ecrans img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid rgba(255,255,255,0.18); box-shadow: 0 20px 44px rgba(0,0,0,0.45); background: #0f1113; }
+  /* Repères posés sur l'écran d'accueil de l'app : la pointe vise le bouton ou l'icône */
+  .repere { position: absolute; transform: translate(-50%, -100%); padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 11.5px; font-weight: 800; line-height: 1; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+  .repere::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #fff; border-bottom: 0; }
+  .repere--interv { left: 50%; top: calc(30.2% - 5px); }
+  .repere--alertes { left: 50%; top: calc(93% - 5px); transform: translate(-80%, -100%); }
+  .repere--alertes::after { left: 80%; }
+  .repere--rondes { left: 66.7%; top: calc(93% - 5px); transform: translate(-20%, -100%); }
+  .repere--rondes::after { left: 20%; }
+  .hero-visual figcaption { margin-top: 14px; text-align: center; font-size: 13.5px; line-height: 1.45; color: #a9b6c8; }
 
-  /* HERO VISUAL */
-  .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 440px; }
-  .ed-container { position: relative; width: 100%; max-width: 360px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
-  .ed-halo { position: absolute; top: 50%; left: 50%; width: 120%; height: 120%; transform: translate(-50%,-50%); background: radial-gradient(circle, var(--brand-glow) 0%, transparent 55%); pointer-events: none; }
-  .ed-rings { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 100%; aspect-ratio: 1; pointer-events: none; }
-  .ed-ring { position: absolute; top: 50%; left: 50%; border: 1.5px solid rgba(107,147,232,0.3); border-radius: 50%; transform: translate(-50%,-50%); animation: ring-pulse 3s ease-out infinite; }
-  .ed-ring:nth-child(1) { width: 60%; height: 60%; animation-delay: 0s; }
-  .ed-ring:nth-child(2) { width: 80%; height: 80%; animation-delay: 1s; }
-  .ed-ring:nth-child(3) { width: 100%; height: 100%; animation-delay: 2s; }
+  /* PREUVES */
+  .preuves { background: white; border-bottom: 1px solid var(--border); padding: 36px 0 28px; text-align: center; }
+  .preuves h2 { font-size: 18px; font-weight: 700; color: var(--navy); line-height: 1.35; margin-bottom: 20px; }
+  .logos { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; max-width: 1000px; margin: 0 auto; }
+  .logos li { width: 172px; }
+  .logos a { display: block; }
+  .logos img { display: block; width: 100%; height: auto; }
+  .presse { margin-top: 14px; font-size: 15px; color: var(--text-muted); }
+  .presse a { color: var(--navy); font-weight: 700; }
+  .presse > span { white-space: nowrap; margin-left: 14px; color: var(--navy); font-weight: 600; }
 
-  /* RAPIDITÉ */
-  .speed-section { background: var(--soft); }
-  .speed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .speed-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px 28px; transition: all 0.2s ease; }
-  .speed-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
-  .speed-num { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 30px; color: var(--brand); line-height: 1; margin-bottom: 16px; }
-  .speed-card h3 { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.25; letter-spacing: -0.015em; }
-  .speed-card p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+  /* LES DEUX SERVICES */
+  .services { background: var(--soft); }
+  .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .service-img { margin: 0 0 22px; max-width: 520px; }
+  .visuel { aspect-ratio: 856 / 783; }
+  .visuel > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 22px; box-shadow: 0 10px 28px rgba(15,23,42,0.18); }
+  .visuel--tel { display: flex; justify-content: center; }
+  .tel { position: relative; box-sizing: border-box; height: 100%; aspect-ratio: 240 / 502; padding: 8px; background: #07090b; border-radius: 38px; box-shadow: 0 0 0 1.5px #3b424b, 0 22px 44px rgba(15,23,42,0.28); }
+  .tel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 30px; }
+  .tel::before { content: ''; position: absolute; top: 18px; left: 50%; width: 30%; height: 4%; transform: translateX(-50%); background: #000; border-radius: 999px; }
+  .service-img figcaption { margin-top: 8px; font-size: 13.5px; color: var(--text-muted); }
+  .service h3 { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 14px; }
+  .service h3 span { display: block; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 22px; letter-spacing: 0; color: var(--brand); margin-bottom: 2px; }
+  .pas { list-style: none; counter-reset: pas; margin-bottom: 20px; }
+  .pas li { counter-increment: pas; position: relative; padding: 5px 0 5px 30px; font-size: 16px; line-height: 1.5; color: #334155; }
+  .pas li::before { content: counter(pas); position: absolute; left: 0; top: 1px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 22px; color: var(--brand); }
+  .tarifs > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 20px; padding: 14px 0; border-top: 1px solid #d8dee8; }
+  .tarifs > div:last-child { border-bottom: 1px solid #d8dee8; }
+  .tarifs dt { font-size: 16px; font-weight: 600; color: var(--navy); }
+  .tarifs dd { font-size: 19px; font-weight: 800; color: var(--navy); text-align: right; letter-spacing: -0.01em; }
+  .tarifs dd.precision { grid-column: 1 / -1; text-align: left; font-size: 14.5px; font-weight: 500; line-height: 1.45; color: var(--text-muted); letter-spacing: 0; }
+  .service-note { margin-top: 12px; font-size: 14.5px; color: var(--text-muted); }
+  .service-liens { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 26px; margin-top: 20px; }
 
-  /* TRUST */
-  .trust { background: var(--soft); border-bottom: 1px solid var(--border); padding: 18px 0; }
-  .trust-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-  .trust-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
-  .trust-logos { display: flex; gap: 32px; font-size: 15px; font-weight: 700; color: var(--text-light); letter-spacing: -0.02em; align-items: center; }
-  .trust-logos a { transition: color 0.2s ease; text-decoration: none; color: inherit; }
-  .trust-logos a:hover { color: var(--text); }
-  .trust-rating { font-size: 13px; color: var(--navy); font-weight: 600; }
-  .star { color: var(--brand); }
+  /* TÉMOIGNAGES */
+  .avis { background: white; }
+  .avis-liste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .avis-liste figure { border-top: 1px solid var(--border); padding-top: 22px; }
+  .fondateur { display: grid; grid-template-columns: 96px 1fr; gap: 24px; align-items: center; max-width: 780px; margin: 48px auto 0; padding-top: 32px; border-top: 1px solid var(--border); }
+  .fondateur img { width: 96px; height: 120px; object-fit: cover; border-radius: 8px; }
+  .avis .fondateur blockquote { font-size: 19px; margin-bottom: 10px; }
+  .avis .fondateur figcaption { font-weight: 500; }
+  .fondateur figcaption strong { color: var(--navy); }
+  .fondateur figcaption a { color: var(--brand); font-weight: 700; white-space: nowrap; }
+  .avis blockquote { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4; color: var(--navy); margin-bottom: 16px; }
+  .avis figcaption { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .etoiles { color: var(--brand); letter-spacing: 2px; margin-right: 10px; }
 
-  /* STEPS */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; position: relative; }
-  .steps::before { content: ''; position: absolute; top: 32px; left: 12%; right: 12%; height: 1px; background: linear-gradient(to right, transparent 0%, var(--border) 20%, var(--border) 80%, transparent 100%); z-index: 0; }
-  .step { background: white; padding: 8px; position: relative; z-index: 1; }
-  .step-num { width: 64px; height: 64px; background: var(--navy); color: var(--brand-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 400; margin: 0 auto 24px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; border: 3px solid white; box-shadow: 0 0 0 1px var(--border); }
-  .step h3 { font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 10px; text-align: center; letter-spacing: -0.01em; }
-  .step p { font-size: 15px; color: var(--text-muted); line-height: 1.6; text-align: center; }
-  .steps-cta { text-align: center; margin-top: 40px; }
+  /* AUTRES SERVICES */
+  .autres { background: var(--soft); }
+  .autres-liste { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .autre { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: start; }
+  .autre-img { display: block; aspect-ratio: 1; border-radius: var(--radius); overflow: hidden; background: #e3e9f2; }
+  .autre-img img { width: 100%; height: 100%; object-fit: cover; }
+  .autre-carte svg { display: block; width: 100%; height: 100%; }
+  .autre h3 { font-size: 19px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; letter-spacing: -0.01em; }
+  .autre h3 a { color: var(--navy); text-decoration: none; }
+  .autre h3 a:hover { color: var(--brand); }
+  .autre h3 a::after { content: ' →'; color: var(--brand); white-space: nowrap; }
+  .autre p { font-size: 16px; line-height: 1.5; color: var(--text-muted); }
+  .autre p strong { color: var(--navy); }
+  .autre .dernier { font-size: 14px; margin-top: 8px; }
+  .autre .dernier strong { color: var(--navy); font-weight: 600; }
+  .lien-fin { color: var(--brand); font-weight: 700; }
+  .ca-canton { fill: #cfdaea; stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+  .ca-lac { fill: #bfdff0; }
+  .ca-pt { fill: #2E86C1; stroke: #fff; stroke-width: 2; }
+  .ca-pt--cambriolage { fill: #C98A00; }
+  .ca-pt--agression { fill: #D31E43; }
+  .ca-pt--incendie { fill: #EC5E28; }
+  .ca-pt--disparition { fill: #7A66D4; }
+  .ca-pt--ordre { fill: #2E9E63; }
+  .ca-pt--cyber { fill: #C24B9A; }
+  .diag-ligne { text-align: center; margin-top: 44px; font-size: 16px; color: var(--text-muted); }
+  .diag-ligne button { font: inherit; font-weight: 700; color: var(--navy); background: none; border: 0; padding: 0; margin-left: 4px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .diag-ligne button:hover { color: var(--brand); }
 
-  /* PRICING */
-  .pricing-section { background: var(--soft); }
-  .pricing-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; max-width: 980px; margin: 0 auto; }
-  .pricing-text h3 { font-size: 28px; font-weight: 700; color: var(--navy); margin-bottom: 14px; letter-spacing: -0.02em; line-height: 1.2; }
-  .pricing-text p { font-size: 15px; color: var(--text-muted); margin-bottom: 0; line-height: 1.6; }
-  .price-table { display: flex; flex-direction: column; gap: 0; }
-  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--border); }
-  .price-row .label { font-size: 14px; color: var(--text-muted); }
-  .price-row .value { font-size: 16px; font-weight: 700; color: var(--navy); letter-spacing: -0.01em; }
-  .price-highlight { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--brand-soft, rgba(70,120,220,0.08)); border-radius: 8px; margin-top: 8px; font-size: 14px; font-weight: 600; color: var(--brand); }
-
-  /* SORAL */
-  .soral { background: var(--navy); color: white; border-radius: var(--radius-lg); padding: 28px 36px; display: flex; align-items: center; gap: 24px; margin-bottom: 64px; position: relative; overflow: hidden; }
-  .soral::before { content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
-  .soral-ed { width: 90px; flex-shrink: 0; position: relative; z-index: 1; }
-  .soral-badge { background: var(--brand); color: white; padding: 4px 11px; border-radius: 100px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: inline-block; margin-bottom: 8px; }
-  .soral-text { flex: 1; position: relative; z-index: 1; }
-  .soral-text h4 { font-size: 22px; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
-  .soral-text p { font-size: 14px; color: #cbd5e1; line-height: 1.5; }
-  .soral-cta { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3); padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: all 0.2s ease; flex-shrink: 0; position: relative; z-index: 1; }
-  .soral-cta:hover { background: white; color: var(--navy); }
-
-  /* PARTNERS */
-  .partners-title { text-align: center; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; margin-bottom: 24px; }
-  .partners-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; max-width: 900px; margin: 0 auto; }
-  .partner { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 16px; min-height: 84px; text-align: center; font-size: 13px; color: var(--text-muted); font-weight: 600; letter-spacing: -0.01em; transition: all 0.2s ease; text-decoration: none; display: flex; align-items: center; justify-content: center; }
-  .partner:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
-  .partner-logo { max-width: 100%; max-height: 44px; width: auto; height: auto; object-fit: contain; }
-  .partner-name { color: var(--text-muted); }
-  .partner-more { color: var(--brand); }
-
-  /* TESTIMONIALS */
-  .equip { padding-bottom: 24px; }
-  .equip-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; }
-  .equip-grid img { width: 100%; height: 400px; object-fit: cover; object-position: 50% 25%; border-radius: var(--radius); display: block; }
-  .equip-grid h2 { font-size: clamp(28px, 3.5vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: var(--navy); margin-bottom: 18px; }
-  .equip-grid p { font-size: 17px; line-height: 1.65; color: var(--text-muted); margin-bottom: 18px; }
-  .equip-grid p strong { color: var(--navy); }
-  @media (max-width: 860px) { .equip-grid { grid-template-columns: 1fr; gap: 28px; } .equip-grid img { height: 280px; } }
-
-  .testimonials-section { background: var(--soft); }
-  .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .testimonial { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; transition: all 0.2s ease; }
-  .testimonial:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
-  .testimonial-stars { color: var(--brand); font-size: 15px; letter-spacing: 2px; margin-bottom: 16px; }
-  .testimonial blockquote { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 19px; line-height: 1.45; color: var(--navy); margin-bottom: 22px; font-weight: 400; }
-  .testimonial-author { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border); }
-  .testimonial-avatar { width: 40px; height: 40px; background: var(--navy); color: var(--brand-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
-  .testimonial-name { font-size: 14px; font-weight: 600; color: var(--navy); }
-  .testimonial-role { font-size: 12px; color: var(--text-muted); }
-
-  /* B2B */
-  .b2b-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .b2b-card { background: white; border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px 28px; display: flex; flex-direction: column; transition: all 0.2s ease; position: relative; }
-  .b2b-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.06); }
-  .b2b-card.featured { border: 2px solid var(--brand); }
-  .b2b-card.featured::before { content: 'LE PLUS POPULAIRE'; position: absolute; top: -11px; left: 28px; background: var(--brand); color: white; padding: 4px 12px; border-radius: 100px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
-  .b2b-eyebrow { font-size: 11px; color: var(--brand); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 700; margin-bottom: 10px; }
-  .b2b-card h3 { font-size: 22px; font-weight: 700; color: var(--navy); margin-bottom: 10px; line-height: 1.2; letter-spacing: -0.015em; }
-  .b2b-card p { font-size: 14px; color: var(--text-muted); line-height: 1.55; margin-bottom: 24px; flex: 1; }
-  .b2b-features { list-style: none; margin-bottom: 24px; }
-  .b2b-features li { font-size: 13px; color: var(--text); padding: 6px 0 6px 22px; position: relative; }
-  .b2b-features li::before { content: ''; position: absolute; left: 0; top: 12px; width: 12px; height: 6px; border-left: 2px solid var(--brand); border-bottom: 2px solid var(--brand); transform: rotate(-45deg); }
-  .b2b-card .btn-primary, .b2b-card .btn-dark { width: 100%; justify-content: center; }
+  /* REPÈRES */
+  .reperes { background: white; }
+  .reperes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .reperes h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; margin-bottom: 14px; }
+  .liens { list-style: none; }
+  .liens li { padding: 12px 0; border-top: 1px solid var(--border); font-size: 15px; line-height: 1.5; color: var(--text-muted); }
+  .liens a { color: var(--navy); font-weight: 700; text-decoration: none; margin-right: 6px; }
+  .liens a:hover { color: var(--brand); text-decoration: underline; }
+  .liens .cantons, .liens .villes { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .liens .cantons a, .liens .villes a { margin-right: 0; }
+  .liens .villes a { font-weight: 600; color: #475569; }
+  .definition { max-width: 820px; margin: 48px auto 0; text-align: center; font-size: 15px; line-height: 1.7; color: var(--text-muted); }
+  .definition strong { color: var(--navy); }
 
   /* FINAL CTA */
-  .final-cta { background: var(--navy); color: white; padding: 88px 0; position: relative; overflow: hidden; }
-  .final-cta::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 900px; height: 900px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 55%); pointer-events: none; }
-  .final-grid { display: grid; grid-template-columns: auto 1fr 1.05fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
-  .final-ed { width: 180px; filter: drop-shadow(0 12px 40px rgba(70,120,220,0.4)); }
+  .final-cta { background: var(--navy); color: white; padding: 80px 0; }
+  .final-grid { display: grid; grid-template-columns: auto 1fr 1.05fr; gap: 40px; align-items: center; }
+  .final-ed { margin: 0; text-align: center; }
+  .final-ed img { width: 170px; margin: 0 auto; }
+  .final-ed figcaption { margin-top: 6px; font-size: 13px; color: #a9b6c8; white-space: nowrap; }
   .final-left h2 { font-size: clamp(28px, 3.2vw, 38px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: white; margin-bottom: 14px; }
   .final-left h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
   .final-left p { font-size: 15px; color: #cbd5e1; margin-bottom: 24px; line-height: 1.6; }
   .stores { display: flex; gap: 10px; flex-wrap: wrap; }
-  .store-btn { background: #000; border: 1px solid rgba(255,255,255,0.15); color: white; padding: 10px 18px; border-radius: 10px; text-decoration: none; display: flex; align-items: center; gap: 10px; transition: all 0.2s ease; }
-  .store-btn:hover { background: #1a1a1a; border-color: rgba(255,255,255,0.3); }
-  .store-btn .store-sub { font-size: 10px; color: #94a3b8; display: block; line-height: 1.2; }
-  .store-btn .store-main { font-size: 13px; font-weight: 600; display: block; line-height: 1.2; }
+  .stores .store-sub, .stores .store-main { display: block; line-height: 1.2; }
+  .stores .store-main { font-size: 13px; }
   .email-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius-lg); padding: 24px; }
   .email-card h4 { font-size: 16px; font-weight: 700; color: white; margin-bottom: 6px; letter-spacing: -0.01em; }
-  .email-card p:not(.email-privacy) { font-size: 12px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5; }
+  .email-card p:not(.email-privacy) { font-size: 13px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5; }
   .email-form { display: flex; gap: 8px; margin-bottom: 10px; }
   .email-form input { flex: 1; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; padding: 10px 12px; border-radius: 8px; font-size: 13px; font-family: inherit; outline: none; transition: border-color 0.2s ease; min-width: 0; }
   .email-form input::placeholder { color: #94a3b8; }
   .email-form input:focus { border-color: var(--brand); }
-  .email-form button { background: var(--brand); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; transition: all 0.2s ease; }
+  .email-form button { background: var(--brand); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; white-space: nowrap; transition: background 0.2s ease; }
   .email-form button:hover { background: var(--brand-dark); }
   .email-form button:disabled { opacity: 0.7; cursor: default; }
-  .email-privacy { font-size: 11px; color: #64748b; }
-  .email-privacy a { color: #94a3b8; }
+  .email-privacy { font-size: 11px; color: #94a3b8; }
+  .email-privacy a { color: #cbd5e1; }
   .email-privacy a:hover { color: white; }
   .email-default[hidden], .email-success[hidden] { display: none; }
   .email-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .email-download {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--brand);
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.2s ease;
-  }
+  .email-download { display: inline-flex; align-items: center; gap: 8px; background: var(--brand); color: white; border: none; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background 0.2s ease; }
   .email-download:hover { background: var(--brand-dark); }
 
   @media (max-width: 1024px) {
-    .hero-grid, .pricing-card { grid-template-columns: 1fr; gap: 40px; }
-    .hero-visual { min-height: 320px; order: -1; }
-    .final-grid { grid-template-columns: 1fr; gap: 32px; text-align: center; }
-    .final-ed { margin: 0 auto; width: 140px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+    .ecrans { max-width: 400px; }
+    .services-grid { gap: 36px; }
+    .autres-liste { grid-template-columns: 1fr; gap: 0; }
+    .autre { padding: 22px 0; border-top: 1px solid #d8dee8; }
+    .final-grid { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+    .final-ed img { width: 110px; }
     .stores { justify-content: center; }
-    .b2b-grid, .testimonials, .steps, .speed-grid { grid-template-columns: 1fr; }
-    .steps::before { display: none; }
+  }
+  @media (max-width: 860px) {
+    .services-grid { grid-template-columns: 1fr; gap: 44px; }
+    .service-img { max-width: none; }
+    .visuel--tel { aspect-ratio: auto; }
+    .tel { height: auto; width: 236px; }
+    .avis-liste { grid-template-columns: 1fr; gap: 0; }
+    .avis-liste figure { padding: 20px 0; }
+    .avis blockquote { font-size: 19px; margin-bottom: 12px; }
+    .fondateur { grid-template-columns: 72px 1fr; gap: 16px; align-items: start; margin-top: 8px; padding-top: 24px; }
+    .fondateur img { width: 72px; height: 90px; }
+    .avis .fondateur blockquote { font-size: 17px; }
+    .autre { grid-template-columns: 104px 1fr; gap: 16px; padding: 18px 0; }
+    .ca-pt { r: 15px; stroke-width: 4; }
+    .autre h3 { font-size: 18px; }
+    .autre p { font-size: 15px; }
+    .diag-ligne { margin-top: 0; text-align: left; border-top: 1px solid #d8dee8; padding-top: 20px; }
+    .diag-ligne button { display: block; margin: 6px 0 0; text-align: left; }
+    .reperes-grid { grid-template-columns: 1fr; gap: 32px; }
+    .definition { margin-top: 32px; text-align: left; }
   }
   @media (max-width: 768px) {
-    .hero { padding: 24px 0 36px; }
-    .hero h1 { font-size: clamp(27px, 7.4vw, 42px); margin-bottom: 10px; }
-    .hero p { margin-bottom: 14px; }
-    .partners-grid { grid-template-columns: repeat(3, 1fr); }
-    .hero-audiences { grid-template-columns: 1fr; }
-    .soral { flex-direction: column; text-align: center; padding: 28px 24px; }
-    .soral-ed { width: 72px; }
-    .pricing-card { padding: 32px 24px; }
-    .trust-inner { flex-direction: column; gap: 12px; text-align: center; }
-    .trust-logos { flex-wrap: wrap; justify-content: center; gap: 20px; }
-  }
-  @media (max-width: 480px) {
-    .partners-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 26px 0 32px; }
+    .hero h1 { font-size: clamp(29px, 7.9vw, 40px); margin-bottom: 12px; }
+    .hero-content > .hero-lead { font-size: 16px; margin-bottom: 16px; }
+    .porte { padding: 12px 0; }
+    .porte--fine { padding: 10px 0; }
+    .porte-titre { font-size: 18px; }
+    .porte--fine .porte-titre { font-size: 15.5px; }
+    .porte-texte { font-size: 15px; }
+    .portes { margin-bottom: 20px; }
+    .hero-grid { gap: 26px; }
+    .ecrans { gap: 10px; max-width: 342px; }
+    .ecrans img { border-radius: 20px; }
+    .ecran + .ecran { margin-top: 30px; }
+    .repere { font-size: 10.5px; padding: 5px 8px; }
+    .entete { margin-bottom: 24px; }
+    .preuves { padding: 28px 0 24px; }
+    .preuves h2 { font-size: 17px; margin-bottom: 14px; }
+    .logos { gap: 0 12px; }
+    .logos li { width: calc((100% - 24px) / 3); }
+    .presse > span { display: block; margin: 6px 0 0; }
+    .service h3 { font-size: 22px; }
+    .service h3 span { font-size: 21px; }
+    .tarifs dd { font-size: 18px; }
+    .tarifs dd.precision { font-size: 14.5px; }
+    .final-cta { padding: 52px 0; }
   }
 </style>

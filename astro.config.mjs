@@ -28,5 +28,7 @@ export default defineConfig({
     '/terms-conditions': '/cgu',
     '/choisir-sa-camera-de-surveillance': '/blog/comment-choisir-sa-camera-de-surveillance',
     '/app-client/politique-de-confidentialite': '/confidentialite',
+    // Lien « Comment choisir ma durée ? » de l'app, qui pointait vers une adresse inexistante (décembre 2026)
+    '/rondes-de-securite/duree-de-ronde': '/rondes/duree',
   },
 });
