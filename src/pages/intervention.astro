@@ -1,106 +1,51 @@
 ---
 import Base from '../layouts/Base.astro';
-import SectionHeader from '../components/SectionHeader.astro';
 import FinalCTA from '../components/FinalCTA.astro';
-import BenefitsGrid from '../components/BenefitsGrid.astro';
-import Steps from '../components/Steps.astro';
 import FAQAccordion from '../components/FAQAccordion.astro';
-import Testimonials from '../components/Testimonials.astro';
-import EdSonar from '../components/EdSonar.astro';
+import { site } from '../data/site';
 
 // --- QUAND DEMANDER UNE INTERVENTION ---
 const situations = [
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>',
-    title: 'Votre alarme se déclenche',
-    description: "Vous êtes loin et la sirène sonne. Un agent se rend sur place pour la levée de doute : il identifie la cause, vérifie les accès et vous dit ce qu'il a trouvé.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
-    title: 'Votre caméra signale un mouvement',
-    description: "Une silhouette dans le jardin, une détection en pleine nuit. Plutôt que de rester devant l'écran, vous envoyez un agent vérifier sur place.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
-    title: 'Un doute pendant votre absence',
-    description: "Une porte que vous pensez avoir laissée ouverte, un voisin qui signale du bruit, une lumière allumée. Un agent passe et vous fait un compte-rendu.",
-  },
-  {
-    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 5.66"/></svg>',
-    title: 'Vous ne vous sentez pas en sécurité',
-    description: "Un bruit suspect la nuit, une présence insistante devant chez vous. Un agent professionnel vient sur place, sécurise les lieux et reste le temps nécessaire.",
-  },
+  { titre: 'Votre alarme se déclenche', texte: "Un agent se rend sur place pour la levée de doute : il identifie la cause, vérifie les accès et vous dit ce qu'il a trouvé." },
+  { titre: 'Votre caméra signale un mouvement', texte: "Plutôt que de rester devant l'écran, vous envoyez un agent vérifier sur place." },
+  { titre: 'Un doute pendant votre absence', texte: "Une porte restée ouverte, un voisin qui signale du bruit : un agent passe et vous fait un compte-rendu." },
+  { titre: 'Vous ne vous sentez pas en sécurité', texte: "Un bruit suspect la nuit, une présence insistante : un agent vient, sécurise les lieux et reste le temps nécessaire." },
 ];
 
-// --- COMMENT ÇA MARCHE ---
-const steps = [
-  {
-    num: 1,
-    title: 'Abonnez-vous',
-    description: "Téléchargez l'app et activez l'abonnement : premier mois offert, puis CHF 15 par mois, résiliable à tout moment.",
-  },
-  {
-    num: 2,
-    title: 'Enregistrez vos lieux',
-    description: "Votre domicile, votre bureau : adresse, étage, codes d'accès et consignes pour l'agent, enregistrés une fois pour toutes et chiffrés.",
-  },
-  {
-    num: 3,
-    title: "Demandez l'intervention",
-    description: "En cas de besoin, un clic. Les patrouilles disponibles autour de chez vous s'affichent avec leur prix et leur temps d'arrivée estimés. Vous choisissez.",
-  },
-];
-
-// --- PENDANT ET APRÈS ---
-const suivi = [
-  {
-    eyebrow: 'Avant de confirmer',
-    title: 'Vous voyez le prix et le temps estimés',
-    description: "Chaque entreprise disponible annonce une estimation de son prix et de son temps d'intervention. Vous choisissez selon ce qui compte pour vous, rien n'est engagé avant votre confirmation.",
-  },
-  {
-    eyebrow: 'Pendant',
-    title: "Vous suivez l'intervention en temps réel",
-    description: "Les étapes s'affichent dans l'app, de la prise en charge à la fin de la mission. L'agent vous appelle une fois sur place si vous le souhaitez.",
-  },
-  {
-    eyebrow: 'Après',
-    title: 'Vous recevez un rapport',
-    description: "Heure d'arrivée et de départ, constatations, actions effectuées et recommandations : le rapport arrive dans l'app après chaque mission.",
-  },
+// --- DE L'INSCRIPTION AU RAPPORT ---
+const etapes = [
+  { titre: 'Abonnez-vous', texte: "Téléchargez l'app : premier mois offert, puis CHF 15 par mois, résiliable à tout moment." },
+  { titre: 'Enregistrez vos lieux', texte: "Adresse, codes d'accès et consignes pour l'agent, enregistrés une fois pour toutes et chiffrés." },
+  { titre: "Demandez l'intervention", texte: "Un clic. Les patrouilles disponibles s'affichent avec leur prix et leur temps d'arrivée estimés. Rien n'est engagé avant votre confirmation." },
+  { titre: "Suivez l'agent", texte: "Les étapes s'affichent en temps réel. L'agent vous appelle une fois sur place si vous le souhaitez." },
+  { titre: 'Recevez le rapport', texte: "Heures d'arrivée et de départ, constatations, actions effectuées et recommandations." },
 ];
 
 // --- TÉMOIGNAGES ---
-const testimonials = [
-  {
-    quote: "Intervention très rapide, l'agent m'a appelée une fois sur place pour me rassurer. Le sérieux d'une vraie entreprise de sécurité, la simplicité d'une app.",
-    name: 'Hélène T.',
-    role: 'Cologny GE',
-    initials: 'HT',
-    stars: 5,
-  },
-  {
-    quote: "J'ai eu peur qu'il soit arrivé quelque chose à mon chien, j'ai demandé une intervention. Plus de peur que de mal, l'agent a été rapide et rassurant.",
-    name: 'Sandy C.',
-    role: 'Carouge GE',
-    initials: 'SC',
-    stars: 5,
-  },
+const temoignages = [
+  { quote: "Intervention très rapide, l'agent m'a appelée une fois sur place pour me rassurer. Le sérieux d'une vraie entreprise de sécurité, la simplicité d'une app.", nom: 'Hélène T.', lieu: 'Cologny GE' },
+  { quote: "Des inconnus dans notre garage de Belmont. L'agent est intervenu à deux. Plus avantageux qu'un raccordement d'alarme classique.", nom: 'Mike K.', lieu: 'Belmont VD' },
+  { quote: "J'ai eu peur qu'il soit arrivé quelque chose à mon chien, j'ai demandé une intervention. Plus de peur que de mal, l'agent a été rapide et rassurant.", nom: 'Sandy C.', lieu: 'Carouge GE' },
 ];
 
 // --- FAQ ---
+const lien = 'style="color: var(--brand); font-weight: 600;"';
 const faq = [
   {
     question: 'Combien coûte une intervention ?',
     answer: "Chaque entreprise partenaire fixe son prix selon votre commune, la date et l'heure : comptez environ CHF 105 à 170, déplacement et jusqu'à 60 minutes sur place compris. Une estimation s'affiche dans l'app avant que vous confirmiez ; l'intervention vous est ensuite facturée directement par l'entreprise.",
   },
   {
-    question: "Faut-il un abonnement pour demander une intervention ?",
-    answer: "Oui. L'abonnement à CHF 15 par mois (ou CHF 150 par an) donne accès au réseau d'entreprises partenaires. Le premier mois est offert et vous pouvez résilier à tout moment, sans frais. Les interventions sont payées à part, uniquement quand vous en demandez une.",
-  },
-  {
     question: "En combien de temps l'agent arrive-t-il ?",
     answer: "Cela dépend de l'entreprise que vous choisissez et de la position de sa patrouille au moment de votre demande. Chaque entreprise disponible annonce son temps d'intervention estimé, que vous voyez avant de confirmer. En zone urbaine, les délais constatés sont le plus souvent de l'ordre du quart d'heure.",
+  },
+  {
+    question: "Que fait l'agent s'il y a vraiment quelqu'un sur place ?",
+    answer: "L'agent est un professionnel de la sécurité privée, pas un policier. Il constate la situation, vous informe aussitôt et, en cas d'infraction en cours ou de danger, alerte la police (117). Il reste sur place le temps nécessaire.",
+  },
+  {
+    question: "Et si aucune patrouille n'est disponible ?",
+    answer: "L'app vous l'indique tout de suite et vous pouvez relancer la recherche. Rien ne vous est facturé : une intervention n'est engagée qu'après votre confirmation. En cas de danger, appelez le 117.",
   },
   {
     question: 'Qui sont les agents ?',
@@ -111,20 +56,12 @@ const faq = [
     answer: "Non. En cas d'agression en cours, d'incendie ou de malaise, appelez d'abord le 117 (police), le 118 (pompiers) ou le 144 (ambulance). Edgward intervient pour les situations qui ne nécessitent pas les secours d'urgence.",
   },
   {
-    question: 'Faut-il installer du matériel ?',
-    answer: "Non. Il suffit de l'app sur votre téléphone. Si vous avez déjà une alarme ou des caméras, vous pouvez demander une intervention quand elles vous alertent.",
-  },
-  {
     question: "Que deviennent mes codes d'accès ?",
     answer: "Ils sont chiffrés dans l'app et transmis à l'agent seulement au moment où vous demandez une intervention. Vous pouvez les modifier ou les supprimer à tout moment.",
   },
   {
     question: 'Où le service est-il disponible ?',
-    answer: "Dans les cantons de Genève, Vaud et Neuchâtel, et en partie dans ceux de Fribourg et du Valais.",
-  },
-  {
-    question: "Les interventions sont-elles gratuites pendant l'essai ?",
-    answer: "Non. Le premier mois d'abonnement est offert, mais chaque intervention reste payante, au prix affiché au moment de la commande.",
+    answer: `En Suisse romande. L'app vous montre les entreprises qui peuvent se rendre à votre adresse. Le détail est sur notre <a href="/edgward-en-suisse" ${lien}>page de couverture</a>.`,
   },
 ];
 ---
@@ -135,161 +72,100 @@ const faq = [
 >
   <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-grid">
-        <div class="hero-content">
-          <div class="hero-badges">
-            <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>24h/24, 7j/7</div>
-            <div class="hero-badge hero-badge--sub">Abonnement dès CHF 15/mois</div>
-          </div>
-          <h1>Intervention à la demande : <em>un agent chez vous en cas de doute</em></h1>
-          <p>Alarme qui sonne, caméra qui détecte, bruit suspect : en un clic dans l'app, vous voyez les patrouilles disponibles autour de chez vous, avec leur prix et leur temps estimés. Vous choisissez, l'agent se met en route.</p>
-          <div class="hero-ctas">
-            <a href="#telecharger" class="btn-primary">
-              Essayer un mois gratuitement
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <a href="#tarifs" class="btn-secondary">Voir les tarifs</a>
-          </div>
-          <p class="hero-reassurance">1 mois offert · Résiliable à tout moment · Sans installation</p>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <h1>Intervention à la demande : <em>un agent chez vous en cas de doute</em></h1>
+        <p class="hero-lead">Alarme qui sonne, caméra qui détecte, bruit suspect : dans l'app, vous voyez les patrouilles disponibles autour de chez vous, avec leur prix et leur temps estimés. Vous choisissez, l'agent se met en route.</p>
+        <div class="hero-ctas">
+          <a href={site.apps.appStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Télécharger sur l'App Store">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            <span class="store-txt"><span class="store-sub">Télécharger sur</span><span class="store-main">App Store</span></span>
+          </a>
+          <a href={site.apps.playStore} class="store-btn" target="_blank" rel="noopener noreferrer" aria-label="Disponible sur Google Play">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.19l2.807 1.626a1 1 0 010 1.73l-2.808 1.626-2.496-2.491 2.497-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z"/></svg>
+            <span class="store-txt"><span class="store-sub">Disponible sur</span><span class="store-main">Google Play</span></span>
+          </a>
+          <a href="#tarifs" class="hero-lien">Voir les tarifs</a>
         </div>
-        <div class="hero-visual" aria-hidden="true">
-          <EdSonar />
-        </div>
+        <p class="hero-note">24h/24, 7j/7 · Abonnement CHF 15/mois, premier mois offert · Sans installation</p>
       </div>
+      <figure class="hero-visual">
+        <div class="tel">
+          <img src="/assets/accueil/app-accueil.jpg" alt="Smartphone affichant l'app Edgward : Ed le hibou et le gros bouton bleu qui sert à demander une intervention à l'adresse « Maison »" width="700" height="1383" loading="eager">
+          <span class="repere">Un clic ici</span>
+        </div>
+      </figure>
     </div>
   </section>
 
   <!-- SITUATIONS -->
-  <section class="section situations-section" id="situations">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Quand l'utiliser"
-        title="Les moments où <em>vous ne pouvez pas aller voir</em>"
-        subtitle="Vous êtes au travail, en vacances ou simplement pas rassuré : un professionnel se déplace à votre place."
-      />
-      <BenefitsGrid benefits={situations} cols={2} />
-      <p class="situations-links">
-        À lire aussi : <a href="/intervention-alarme">Intervention sur alarme</a> · <a href="/intervention-apres-alerte-camera">Alerte caméra : qui intervient ?</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- COMMENT ÇA MARCHE -->
-  <section class="section steps-section" id="comment-ca-marche">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Comment ça marche"
-        title="Prêt à l'emploi <em>en trois étapes</em>"
-      />
-      <Steps steps={steps} />
-    </div>
-  </section>
-
-  <!-- POURQUOI VITE -->
-  <section class="section rapidite-section" id="rapidite">
-    <div class="container">
-      <div class="rapidite">
-        <div>
-          <span class="eyebrow-light">Pourquoi une patrouille arrive vite</span>
-          <h2>Pas un chrono promis : <em>la patrouille la mieux placée</em></h2>
-        </div>
-        <div>
-          <p>À chaque demande, Edgward interroge les entreprises de sécurité dont une patrouille peut se rendre à votre adresse. Celles qui sont disponibles se positionnent, chacune avec son prix et son temps d'intervention estimé.</p>
-          <p>Vous ne dépendez pas d'une seule entreprise et de sa seule voiture : vous choisissez parmi plusieurs, en connaissant le temps annoncé avant de confirmer.</p>
-        </div>
+  <section class="section situations" id="situations">
+    <div class="container situations-grid">
+      <img class="situations-photo" src="/assets/intervention/autocollant-protege-par-edgward.jpg" alt="Autocollant « Protégé par Edgward, 24h/24, 7j/7 » collé sur une boîte aux lettres" width="1200" height="1098" loading="lazy">
+      <div>
+        <h2>Les moments où <em>vous ne pouvez pas aller voir</em></h2>
+        <p class="sous-titre">Vous êtes au travail, en vacances ou simplement pas rassuré : un professionnel se déplace à votre place.</p>
+        <dl class="liste">
+          {situations.map(s => <div><dt>{s.titre}</dt><dd>{s.texte}</dd></div>)}
+        </dl>
+        <p class="a-lire">À lire aussi : <a href="/intervention-alarme">Intervention sur alarme</a> · <a href="/intervention-apres-alerte-camera">Alerte caméra : qui intervient ?</a></p>
       </div>
     </div>
   </section>
 
-  <!-- SUIVI -->
-  <section class="section suivi-section" id="suivi">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Avant, pendant, après"
-        title="Vous savez <em>tout ce qui se passe</em>"
-      />
-      <BenefitsGrid benefits={suivi} cols={3} />
+  <!-- ÉTAPES ET RAPIDITÉ -->
+  <section class="section etapes-section" id="comment-ca-marche">
+    <div class="container etapes-grid">
+      <div>
+        <h2>De l'inscription au rapport, <em>en cinq étapes</em></h2>
+        <ol class="etapes">
+          {etapes.map((e, i) => (
+            <li>
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <div><h3>{e.titre}</h3><p>{e.texte}</p></div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <aside class="rapidite" id="rapidite">
+        <h3>Pas un chrono promis : <em>la patrouille la mieux placée</em></h3>
+        <p>À chaque demande, Edgward interroge les entreprises de sécurité dont une patrouille peut se rendre à votre adresse. Celles qui sont disponibles se positionnent, chacune avec son prix et son temps d'intervention estimé.</p>
+        <p>Vous ne dépendez pas d'une seule entreprise et de sa seule voiture : vous choisissez parmi plusieurs, en connaissant le temps annoncé avant de confirmer.</p>
+      </aside>
     </div>
   </section>
 
   <!-- TARIFS -->
   <section class="section tarifs-section" id="tarifs">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Tarifs"
-        title="Un abonnement léger, <em>des interventions à l'usage</em>"
-        subtitle="Vous payez l'accès au réseau chaque mois, et une intervention seulement quand vous en demandez une."
-      />
-      <div class="tarifs">
-        <div class="tarif">
-          <span class="tarif-label">Abonnement</span>
-          <strong class="tarif-prix">CHF 15<small>/mois</small></strong>
-          <span class="tarif-alt">ou CHF 150 par an</span>
-          <ul>
-            <li>Premier mois offert</li>
-            <li>Accès au réseau d'entreprises partenaires, 24h/24</li>
-            <li>Jusqu'à 2 lieux enregistrés</li>
-            <li>Sans engagement, résiliable dans l'app</li>
-          </ul>
-        </div>
-        <div class="tarif tarif--navy">
-          <span class="tarif-label">Intervention</span>
-          <strong class="tarif-prix">≈ CHF 105 - 170</strong>
-          <span class="tarif-alt">facturé par l'entreprise choisie</span>
-          <ul>
-            <li>Déplacement compris</li>
-            <li>Jusqu'à 60 minutes sur place</li>
-            <li>Prix estimé affiché avant de confirmer</li>
-            <li>Rapport d'intervention dans l'app</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AUTRES SERVICES -->
-  <section class="section autres-section" id="autres-services">
-    <div class="container">
-      <SectionHeader
-        eyebrow="Dans la même app"
-        title="Pas d'urgence ? <em>Deux autres services</em>"
-      />
-      <div class="autres">
-        <a href="/rondes" class="autre">
-          <span class="autre-tag">Sans abonnement · dès CHF 15.- / passage</span>
-          <h3>Rondes de sécurité</h3>
-          <p>Vous partez ? Planifiez à l'avance le passage d'un agent pendant votre absence, avec boîte aux lettres ou chat en option.</p>
-          <span class="autre-link">Découvrir les rondes →</span>
-        </a>
-        <a href="/alertes" class="autre">
-          <span class="autre-tag">Gratuit</span>
-          <h3>Alertes</h3>
-          <p>Les incidents de sécurité signalés près de chez vous, pour savoir ce qui se passe dans votre quartier.</p>
-          <span class="autre-link">Découvrir les alertes →</span>
-        </a>
-      </div>
+    <div class="container tarifs-wrap">
+      <h2>Un abonnement léger, <em>des interventions à l'usage</em></h2>
+      <dl class="tarifs">
+        <div><dt>Abonnement</dt><dd>CHF 15/mois</dd><dd class="precision">Ou CHF 150 par an. Premier mois offert, sans engagement, résiliable dans l'app. Jusqu'à 2 lieux enregistrés.</dd></div>
+        <div><dt>Chaque intervention</dt><dd>CHF 105 à 170</dd><dd class="precision">En moyenne, déplacement et jusqu'à 60 minutes sur place compris. Prix estimé affiché avant de confirmer, facturé par l'entreprise choisie. Payée aussi pendant le mois d'essai.</dd></div>
+      </dl>
+      <p class="autres">Pas d'urgence ? Planifiez une <a href="/rondes">ronde</a> dès CHF 15.- le passage, sans abonnement, ou recevez les <a href="/alertes">alertes</a> gratuites.</p>
     </div>
   </section>
 
   <!-- TÉMOIGNAGES -->
-  <section class="section testimonials-section">
+  <section class="section avis">
     <div class="container">
-      <SectionHeader
-        eyebrow="Témoignages"
-        title="Ils ont demandé <em>une intervention</em>"
-      />
-      <Testimonials items={testimonials} />
+      <h2 class="centre">Ils ont demandé <em>une intervention</em></h2>
+      <div class="avis-liste">
+        {temoignages.map(t => (
+          <figure>
+            <blockquote>«&nbsp;{t.quote}&nbsp;»</blockquote>
+            <figcaption><span class="etoiles" aria-label="5 étoiles sur 5">★★★★★</span>{t.nom}, {t.lieu}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- FAQ -->
   <section class="section faq-section" id="faq">
     <div class="container">
-      <SectionHeader
-        eyebrow="Questions fréquentes"
-        title="L'intervention, <em>vos questions</em>"
-      />
+      <h2 class="centre">L'intervention, <em>vos questions</em></h2>
       <div class="faq-wrap">
         <FAQAccordion items={faq} />
       </div>
@@ -306,79 +182,92 @@ const faq = [
 </Base>
 
 <style>
-  .hero { background: var(--navy); color: white; padding: 72px 0 56px; overflow: hidden; position: relative; }
-  .hero::before { content: ''; position: absolute; top: -300px; right: -200px; width: 700px; height: 700px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
-  .hero-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; position: relative; z-index: 2; }
-  .hero-badges { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 22px; }
-  .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--brand-soft); color: var(--brand-light); padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 600; border: 1px solid rgba(70,120,220,0.3); }
-  .hero-badge--sub { background: rgba(255,255,255,0.08); color: white; border-color: rgba(255,255,255,0.2); }
-  .hero-badge-dot { width: 7px; height: 7px; background: var(--brand-light); border-radius: 50%; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.6; transform: scale(1.2); } }
-  .hero h1 { font-size: clamp(34px, 4.3vw, 52px); font-weight: 800; line-height: 1.06; letter-spacing: -0.025em; margin-bottom: 20px; color: white; }
+  .centre { text-align: center; margin-bottom: 32px; }
+
+  /* HERO */
+  .hero { background: var(--navy); color: white; padding: 52px 0 56px; }
+  .hero-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(32px, 4vw, 48px); font-weight: 800; line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 18px; color: white; }
   .hero h1 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
-  .hero-content > p { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 30px; max-width: 540px; }
-  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-  .hero-reassurance { font-size: 13px; color: #94a3b8; }
-  .hero-visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: 420px; }
+  .hero-content > .hero-lead { font-size: 17px; line-height: 1.6; color: #cbd5e1; margin-bottom: 26px; max-width: 560px; }
+  .hero-ctas { display: flex; gap: 12px 14px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+  .store-btn { background: #000; border: 1px solid rgba(255,255,255,0.15); color: white; padding: 10px 18px; border-radius: 10px; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; transition: background 0.2s ease, border-color 0.2s ease; }
+  .store-btn:hover { background: #1a1a1a; border-color: rgba(255,255,255,0.3); }
+  .store-txt { display: flex; flex-direction: column; line-height: 1.15; }
+  .store-sub { font-size: 10px; color: #94a3b8; }
+  .store-main { font-size: 14px; font-weight: 600; }
+  .hero-lien { color: white; font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; margin-left: 6px; }
+  .hero-content > .hero-note { font-size: 14px; color: #a9b6c8; }
+  .hero-visual { margin: 0; display: flex; justify-content: center; }
+  .tel { position: relative; box-sizing: border-box; width: 250px; padding: 8px; background: #07090b; border-radius: 40px; box-shadow: 0 0 0 1.5px #3b424b, 0 24px 48px rgba(0,0,0,0.5); }
+  .tel img { display: block; width: 100%; height: auto; border-radius: 32px; }
+  .repere { position: absolute; left: 50%; top: calc(30.6% - 2px); transform: translate(-50%, -100%); padding: 6px 11px; border-radius: 999px; background: #fff; color: var(--navy); font-size: 12px; font-weight: 800; line-height: 1; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+  .repere::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #fff; border-bottom: 0; }
 
-  .situations-section { background: white; }
-  .situations-links { text-align: center; margin-top: 28px; font-size: 15px; color: var(--text-muted); }
-  .situations-links a { color: var(--brand); font-weight: 600; text-decoration: none; }
-  .situations-links a:hover { text-decoration: underline; }
+  /* SITUATIONS */
+  .situations-grid { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 56px; align-items: center; }
+  .situations-photo { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: 0 10px 28px rgba(15,23,42,0.18); }
+  .sous-titre { font-size: 17px; line-height: 1.6; color: var(--text-muted); margin-bottom: 18px; }
+  .liste > div { padding: 14px 0; border-top: 1px solid var(--border); }
+  .liste dt { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .liste dd { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text-muted); }
+  .a-lire { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 15px; color: var(--text-muted); }
+  .a-lire a { color: var(--brand); font-weight: 600; }
 
-  .steps-section { background: var(--soft); }
-
-  .rapidite-section { background: white; }
-  .rapidite { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center; background: var(--navy); border-radius: var(--radius-lg); padding: 48px; position: relative; overflow: hidden; }
-  .rapidite::before { content: ''; position: absolute; top: -50%; right: -10%; width: 420px; height: 420px; background: radial-gradient(circle, var(--brand-glow) 0%, transparent 60%); pointer-events: none; }
-  .rapidite > div { position: relative; z-index: 1; }
-  .eyebrow-light { display: inline-block; font-size: 11px; color: var(--brand-light); font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px; }
-  .rapidite h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; color: white; }
-  .rapidite h2 em { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
-  .rapidite p { font-size: 16px; line-height: 1.65; color: #cbd5e1; margin: 0 0 14px; }
+  /* ÉTAPES */
+  .etapes-section { background: var(--soft); }
+  .etapes-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: start; }
+  .etapes { list-style: none; margin-top: 22px; }
+  .etapes li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 14px 0; border-top: 1px solid #d8dee8; }
+  .num { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 32px; line-height: 1; color: var(--brand); }
+  .etapes h3 { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+  .etapes p { font-size: 16px; line-height: 1.55; color: var(--text-muted); }
+  .rapidite { background: var(--navy); color: white; border-radius: var(--radius-lg); padding: 34px 32px; margin-top: 8px; }
+  .rapidite h3 { font-size: 24px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .rapidite h3 em { display: block; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; color: var(--brand-light); }
+  .rapidite p { font-size: 16px; line-height: 1.6; color: #cbd5e1; margin-bottom: 12px; }
   .rapidite p:last-child { margin-bottom: 0; }
 
-  .suivi-section { background: var(--soft); }
+  /* TARIFS */
+  .tarifs-wrap { max-width: 820px; }
+  .tarifs-wrap h2 { margin-bottom: 22px; }
+  .tarifs > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 20px; padding: 16px 0; border-top: 1px solid var(--border); }
+  .tarifs > div:last-child { border-bottom: 1px solid var(--border); }
+  .tarifs dt { font-size: 17px; font-weight: 600; color: var(--navy); }
+  .tarifs dd { font-size: 21px; font-weight: 800; color: var(--navy); text-align: right; letter-spacing: -0.01em; }
+  .tarifs dd.precision { grid-column: 1 / -1; text-align: left; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--text-muted); letter-spacing: 0; }
+  .autres { margin-top: 20px; font-size: 16px; color: var(--text-muted); }
+  .autres a { color: var(--navy); font-weight: 700; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 
-  .tarifs-section { background: white; }
-  .tarifs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 860px; margin: 0 auto; }
-  .tarif { background: var(--soft); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; display: flex; flex-direction: column; }
-  .tarif-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--brand); }
-  .tarif-prix { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); margin: 6px 0 2px; }
-  .tarif-prix small { font-size: 18px; font-weight: 600; color: var(--text-muted); }
-  .tarif-alt { font-size: 14px; color: var(--text-muted); margin-bottom: 18px; }
-  .tarif ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-  .tarif li { font-size: 15px; color: var(--navy); padding-left: 26px; position: relative; }
-  .tarif li::before { content: '✓'; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
-  .tarif--navy { background: var(--navy); border-color: var(--navy); }
-  .tarif--navy .tarif-label { color: var(--brand-light); }
-  .tarif--navy .tarif-prix, .tarif--navy li { color: white; }
-  .tarif--navy .tarif-alt { color: #94a3b8; }
-  .tarif--navy li::before { color: var(--brand-light); }
+  /* TÉMOIGNAGES */
+  .avis { background: var(--soft); }
+  .avis-liste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .avis figure { border-top: 1px solid #d8dee8; padding-top: 22px; }
+  .avis blockquote { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 21px; line-height: 1.4; color: var(--navy); margin-bottom: 16px; }
+  .avis figcaption { font-size: 14px; font-weight: 600; color: var(--text-muted); }
+  .etoiles { color: var(--brand); letter-spacing: 2px; margin-right: 10px; }
 
-  .autres-section { background: var(--soft); }
-  .autres { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 860px; margin: 0 auto; }
-  .autre { display: flex; flex-direction: column; gap: 10px; background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
-  .autre:hover { border-color: var(--brand); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); }
-  .autre-tag { align-self: flex-start; font-size: 12px; font-weight: 700; color: var(--brand); background: rgba(70,120,220,0.08); border-radius: 100px; padding: 4px 10px; }
-  .autre h3 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 0; }
-  .autre p { font-size: 15px; line-height: 1.6; color: var(--text-muted); margin: 0; }
-  .autre-link { margin-top: auto; font-size: 15px; font-weight: 700; color: var(--brand); }
-
-  .testimonials-section { background: white; }
-  .faq-section { background: var(--soft); }
+  /* FAQ */
   .faq-wrap { max-width: 760px; margin: 0 auto; }
 
   @media (max-width: 1024px) {
     .hero-grid { grid-template-columns: 1fr; gap: 32px; }
-    .hero-visual { min-height: 320px; order: -1; }
-    .rapidite { grid-template-columns: 1fr; gap: 20px; }
+    .situations-grid { grid-template-columns: 1fr; gap: 28px; }
+    .situations-photo { max-width: 520px; }
+    .etapes-grid { grid-template-columns: 1fr; gap: 28px; }
+    .avis-liste { grid-template-columns: 1fr; gap: 0; }
+    .avis figure { padding: 20px 0; }
   }
   @media (max-width: 768px) {
-    .hero { padding: 48px 0 40px; }
-    .hero-visual { display: none; }
-    .rapidite { padding: 30px 22px; }
-    .tarifs, .autres { grid-template-columns: 1fr; }
-    .tarif { padding: 26px 22px; }
+    .hero { padding: 28px 0 36px; }
+    .hero h1 { font-size: clamp(28px, 7.6vw, 38px); margin-bottom: 12px; }
+    .hero-content > .hero-lead { font-size: 16px; margin-bottom: 18px; }
+    .hero-lien { margin-left: 0; flex-basis: 100%; }
+    .tel { width: 230px; }
+    .centre { margin-bottom: 20px; }
+    .rapidite { padding: 26px 22px; }
+    .rapidite h3 { font-size: 22px; }
+    .avis blockquote { font-size: 19px; margin-bottom: 12px; }
+    .tarifs dd { font-size: 19px; }
   }
 </style>
