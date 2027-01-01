@@ -1,6 +1,6 @@
 {
-  "compileLe": "2026-12-31T22:29:50.496Z",
-  "total": 646,
+  "compileLe": "2027-01-01T17:59:59.233Z",
+  "total": 655,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7753,6 +7753,114 @@
       "heure": "31 déc. 13:53",
       "source": "Blick",
       "dateVue": "2026-12-31T17:46:06.409Z"
+    },
+    {
+      "titre": "Cyberattaque contre Magic Pass",
+      "resume": "Le passe de loisirs Magic Pass a été victime d'une cyberattaque. Des données de clients ont potentiellement été dérobées, avec un risque de tentatives d'hameçonnage.",
+      "commune": "Aigle",
+      "canton": "VD",
+      "categorie": "cyber",
+      "lon": 6.9646,
+      "lat": 46.3177,
+      "heure": "31 déc. 07:42",
+      "source": "Le Temps",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Cyberattaque contre l'ASLOCA",
+      "resume": "L'association de défense des locataires a subi une cyberattaque. Des données de membres en Suisse romande et alémanique ont été dérobées.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "cyber",
+      "lon": 6.633,
+      "lat": 46.519,
+      "heure": "31 déc. 08:23",
+      "source": "Le Temps",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Cyberattaque exposant des données de membres",
+      "resume": "Une cyberattaque visant l'organisation Libertic a exposé des données sensibles de membres en Suisse romande.",
+      "commune": "Genève",
+      "canton": "GE",
+      "categorie": "cyber",
+      "lon": 6.143,
+      "lat": 46.204,
+      "heure": "30 déc. 14:49",
+      "source": "Le Matin",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Accident avec tonneaux sur l'A12",
+      "resume": "Une voiture a percuté un autre véhicule avant de faire plusieurs tonneaux dans la descente de Matran. Un adulte et une fillette ont été blessés.",
+      "commune": "Matran",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 7.083,
+      "lat": 46.783,
+      "heure": "30 déc. 21:12",
+      "source": "FR.ch",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Accidents liés à la neige",
+      "resume": "La neige a provoqué des accidents de la route dans le canton de Fribourg durant le Nouvel An. Un piéton a été blessé à Font, un scootériste s'en est sorti indemne.",
+      "commune": "Font",
+      "canton": "FR",
+      "categorie": "accident",
+      "lon": 6.847,
+      "lat": 46.832,
+      "heure": "01 janv. 12:13",
+      "source": "Le Matin",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Incendie d'un appartement",
+      "resume": "Un incendie s'est déclaré dans un appartement à Delémont. Les locataires ont été évacués et deux familles relogées.",
+      "commune": "Delémont",
+      "canton": "JU",
+      "categorie": "incendie",
+      "lon": 7.343,
+      "lat": 47.366,
+      "heure": "30 déc. 16:43",
+      "source": "swissinfo.ch",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Incendie de cave",
+      "resume": "Un feu s'est déclaré dans une cave d'immeuble à Lausanne, ravivant le ras-le-bol de résidents face aux intrusions.",
+      "commune": "Lausanne",
+      "canton": "VD",
+      "categorie": "incendie",
+      "lon": 6.633,
+      "lat": 46.519,
+      "heure": "30 déc. 18:02",
+      "source": "24 Heures",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Agression à la gare de Morat",
+      "resume": "Un contrôleur des transports publics fribourgeois a été jeté sur les rails par un passager sans billet à la gare de Morat.",
+      "commune": "Morat",
+      "canton": "FR",
+      "categorie": "agression",
+      "lon": 7.117,
+      "lat": 46.928,
+      "heure": "31 déc. 10:57",
+      "source": "24 Heures",
+      "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Cambrioleur présumé interpellé par hélicoptère",
+      "resume": "Un cambrioleur présumé a été hélitreuillé lors d'une intervention dans le canton de Fribourg.",
+      "commune": "Fribourg",
+      "canton": "FR",
+      "categorie": "cambriolage",
+      "lon": 7.161,
+      "lat": 46.806,
+      "heure": "30 déc. 09:00",
+      "source": "Watson",
+      "dateVue": "2027-01-01T17:59:59.233Z"
     }
   ]
 }
