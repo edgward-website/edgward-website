@@ -1,6 +1,6 @@
 {
-  "compileLe": "2027-01-01T17:59:59.233Z",
-  "total": 655,
+  "compileLe": "2027-01-01T22:33:38.921Z",
+  "total": 656,
   "evenements": [
     {
       "titre": "Fuite de données à l'Ifage",
@@ -7861,6 +7861,18 @@
       "heure": "30 déc. 09:00",
       "source": "Watson",
       "dateVue": "2027-01-01T17:59:59.233Z"
+    },
+    {
+      "titre": "Cyberattaque contre Magic Pass",
+      "resume": "Le fournisseur d'abonnements de ski Magic Pass a été victime d'une cyberattaque, avec un vol potentiel de données personnelles de clients et un risque de phishing.",
+      "commune": "Saxon",
+      "canton": "VS",
+      "categorie": "cyber",
+      "lon": 7.1778,
+      "lat": 46.1472,
+      "heure": "1 janv. 15:00",
+      "source": "Le Nouvelliste",
+      "dateVue": "2027-01-01T22:33:38.921Z"
     }
   ]
 }
