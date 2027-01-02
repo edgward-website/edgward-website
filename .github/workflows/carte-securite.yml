@@ -1,11 +1,12 @@
 name: Carte sécurité — collecte 2x/jour
 
-# Midi et soir (heure suisse ≈ 12h / 19h ; UTC ne gère pas l'heure d'été,
+# Visé : midi et fin de journée. GitHub lance ces passages avec 4 à 8 h de retard
+# (constaté en déc. 2026), d'où des heures avancées et hors heure pile. (UTC ne gère pas l'heure d'été,
 # léger décalage d'1h possible selon la saison — sans conséquence).
 on:
   schedule:
-    - cron: "0 10 * * *"   # ~12h00 (CEST) / 11h00 (CET)
-    - cron: "0 17 * * *"   # ~19h00 (CEST) / 18h00 (CET)
+    - cron: "17 4 * * *"    # 05h17 (CET) / 06h17 (CEST), en ligne vers midi
+    - cron: "17 12 * * *"   # 13h17 (CET) / 14h17 (CEST), en ligne en fin de journée
   workflow_dispatch:        # bouton « Run » manuel dans l'onglet Actions
 
 # Le robot met à jour la carte tout seul : il écrit sur main, puis construit
